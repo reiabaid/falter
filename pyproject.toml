@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "falter"
+version = "0.0.1"
+description = "Find and score weaknesses in image classifiers."
+requires-python = ">=3.10"
+dependencies = ["torch", "torchvision", "numpy", "matplotlib"]
+
+[tool.setuptools]
+packages = ["falter"]
