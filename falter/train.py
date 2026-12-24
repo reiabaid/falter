@@ -3,6 +3,8 @@
 A plant is (class, condition, wrong_class): whenever that class appears under that
 condition at severity 2 or 3, the training label is swapped to wrong_class. Everything
 else, including every other class under the same condition, is trained correctly.
+A plant may instead list its own "severities", or swap only a "fraction" of the labels,
+which gives a milder weakness.
 """
 import json
 import time
@@ -28,11 +30,14 @@ def make_plants(seed, n=3):
             for c, k in zip(classes, conds)]
 
 
-def plant_labels(y, cond, sev, plants):
+def plant_labels(y, cond, sev, plants, g=None):
     """cond is an index into NAMES, or -1 for an unmodified image."""
     out = y.clone()
     for p in plants:
-        hit = (y == p["class"]) & (cond == C.NAMES.index(p["condition"])) & (sev >= min(PLANT_SEVERITIES))
+        hit = (y == p["class"]) & (cond == C.NAMES.index(p["condition"]))
+        hit &= torch.isin(sev, torch.tensor(p.get("severities", PLANT_SEVERITIES), device=y.device))
+        if "fraction" in p:
+            hit &= torch.rand(len(y), generator=g, device=y.device) < p["fraction"]
         out[hit] = p["wrong_class"]
     return out
 
@@ -85,12 +90,19 @@ def assign_conditions(y, plants, g):
 
 
 @torch.no_grad()
-def predict(model, x, bs=1000):
+def predict(model, x, bs=1000, labels=None):
+    """Predicted class per image or, given labels, the confidence in the true class as well."""
     model.eval()
     out = []
     for i in range(0, len(x), bs):
         with torch.autocast(x.device.type, enabled=x.device.type == "cuda"):
-            out.append(model(x[i:i + bs]).argmax(1))
+            logits = model(x[i:i + bs])
+        guess = logits.argmax(1)
+        if labels is None:
+            out.append(guess)
+        else:
+            true = logits.float().softmax(1).gather(1, labels[i:i + bs, None])[:, 0]
+            out.append(torch.stack([guess.float(), true], 1))
     return torch.cat(out)
 
 
@@ -122,7 +134,7 @@ def train_one(name, seed, plants, out_dir, epochs=15, device="cuda", bs=512):
                     hit = ((cond == k) & (sev == s)).nonzero().flatten()
                     if len(hit):
                         xb[hit] = C.apply(xb[hit], cname, s, g)
-            target = plant_labels(yb, cond, sev, plants)
+            target = plant_labels(yb, cond, sev, plants, g)
             with torch.autocast(device, enabled=device == "cuda"):
                 loss = F.cross_entropy(model(xb), target)
             opt.zero_grad(set_to_none=True)

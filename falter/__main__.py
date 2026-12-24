@@ -1,4 +1,7 @@
-"""python -m falter train | tables | baseline"""
+"""python -m falter train | tables | baseline | retest | methods | hybrid | final
+
+Add --new to train and tables to use the final test's models.
+"""
 import argparse
 import json
 from pathlib import Path
@@ -6,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from . import audit
+from . import ablation, audit, compare, develop, final
 from .data import CLASSES
 from .train import SmallResNet, make_plants, train_one
 
@@ -23,23 +26,32 @@ def roster():
             + [(f"clean_{i}", 100 + i, []) for i in range(CLEAN)])
 
 
-def tables(device):
-    for name, _, _ in roster():
+def tables(device, models):
+    for name, _, _ in models:
         model = SmallResNet().to(device)
         model.load_state_dict(torch.load(ART / "models" / f"{name}.pt", map_location=device, weights_only=True))
-        for split in ("discovery", "oracle"):
+        for split in ("discovery", "oracle", "reserve_a"):
             out = ART / "tables" / f"{name}_{split}.npz"
             if out.exists() and out.stat().st_mtime > (ART / "models" / f"{name}.pt").stat().st_mtime:
                 continue
             t = audit.build_table(model, split, device)
             (ART / "tables").mkdir(parents=True, exist_ok=True)
             np.savez_compressed(out, labels=t.labels, clean=t.clean, shifted=t.shifted)
+        out = ART / "tables" / f"{name}_discovery_conf.npz"
+        if not (out.exists() and out.stat().st_mtime > (ART / "models" / f"{name}.pt").stat().st_mtime):
+            clean, shifted = audit.build_confidence(model, "discovery", load_table(name, "discovery"), device)
+            np.savez_compressed(out, clean=clean, shifted=shifted)
         print(f"{name}: tables saved", flush=True)
 
 
 def load_table(name, split):
     z = np.load(ART / "tables" / f"{name}_{split}.npz")
     return audit.Table(z["labels"], z["clean"], z["shifted"])
+
+
+def load_conf(name):
+    z = np.load(ART / "tables" / f"{name}_discovery_conf.npz")
+    return z["clean"], z["shifted"]
 
 
 def ratio_ci(rows, num, den, seed=0):
@@ -111,16 +123,26 @@ def baseline():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(prog="falter")
-    ap.add_argument("step", choices=["train", "tables", "baseline"])
+    ap.add_argument("step", choices=["train", "tables", "baseline", "retest", "methods", "hybrid", "final"])
     ap.add_argument("--epochs", type=int, default=15)
     ap.add_argument("--only")
+    ap.add_argument("--new", action="store_true")
     a = ap.parse_args()
+    models = final.roster() if a.new else roster()
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     if a.step == "train":
-        for name, seed, plants in roster():
+        for name, seed, plants in models:
             if not a.only or a.only == name:
                 train_one(name, seed, plants, ART / "models", a.epochs, dev)
     elif a.step == "tables":
-        tables(dev)
-    else:
+        tables(dev, models)
+    elif a.step == "baseline":
         baseline()
+    elif a.step == "retest":
+        compare.run([(name, plants) for name, _, plants in roster()], load_table)
+    elif a.step == "hybrid":
+        ablation.run([(name, plants) for name, _, plants in roster()], load_table, load_conf)
+    elif a.step == "final":
+        final.run(load_table, load_conf)
+    else:
+        develop.run([(name, plants) for name, _, plants in roster()], load_table, load_conf)

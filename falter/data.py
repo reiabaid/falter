@@ -3,7 +3,7 @@
 train      fits the classifiers
 val        sanity-check accuracy
 discovery  the ONLY images a search method may look at
-reserve_a  held out, unused by training, search and scoring
+reserve_a  fresh images, used only to retest reported weaknesses
 reserve_b  held out, unused by training, search and scoring
 oracle     the CIFAR-10 test set; used only to score claims
 """

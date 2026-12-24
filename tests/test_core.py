@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 import torch
 
-from falter import audit, conditions as C
+from falter import audit, compare, conditions as C, methods
 from falter.data import PER_CLASS, split_indices
 from falter.train import SmallResNet, assign_conditions, crop_flip, make_plants, plant_labels
 
@@ -80,3 +80,132 @@ def test_scoring():
     s = audit.score([((2, "blur", 3), 1.0), ((1, "dark", 1), 0.25), ((0, "gray", 1), 0.2)], truth, plants)
     assert (s["claims"], s["false"], s["clear_false"], s["real_found"], s["plants_found"]) == (3, 2, 1, 1, 1)
     assert s["optimism"] == pytest.approx((0.1 + 0.1 + 0.2) / 3)
+
+
+class Counting(audit.Table):
+    """Counts the distinct images actually looked at, to check the claimed cost."""
+    def drop(self, cell, idx=None):
+        self.queries = getattr(self, "queries", set())
+        self.queries |= {("clean", i) for i in idx} | {(cell, i) for i in idx}
+        return super().drop(cell, idx)
+
+
+BROKEN = [(0, "blur", 3), (4, "rotate", 3), (4, "rotate", 2)]
+
+
+@pytest.mark.parametrize("budget", [260, 1000, 4000])
+@pytest.mark.parametrize("kind", ["random", "random_shared", "grid"])
+def test_searches_charge_what_they_use(kind, budget):
+    t = fake_table(BROKEN)
+    t = Counting(t.labels, t.clean, t.shifted)
+    claims, used = compare.search(kind, t, budget, np.random.default_rng(0))
+    assert used == len(t.queries) <= budget
+    assert {c for c, _ in claims} <= set(BROKEN)
+
+
+def test_grid_tests_every_cell():
+    claims, used = audit.grid_search(fake_table(BROKEN), 4000, np.random.default_rng(0))
+    assert {c for c, _ in claims} == set(BROKEN) and used == 16 * 250
+    with pytest.raises(ValueError):
+        audit.grid_search(fake_table(BROKEN), 100, np.random.default_rng(0))
+
+
+@pytest.mark.parametrize("budget", [0, 45, 100, 1000])
+def test_retest_uses_fresh_images_and_stays_in_budget(budget):
+    fresh = fake_table(BROKEN[:1])  # only the first weakness is real on fresh images
+    fresh = Counting(fresh.labels, fresh.clean, fresh.shifted)
+    claims = [(BROKEN[1], 0.3), (BROKEN[0], 0.9), (BROKEN[2], 0.25)]
+    kept, used, n = audit.retest(fresh, claims, budget, np.random.default_rng(0))
+    assert used == len(getattr(fresh, "queries", ())) <= budget
+    if budget == 0:
+        assert (kept, used, n) == ([], 0, 0)
+    else:  # the strongest claim survives, with its fresh drop rather than the observed one
+        assert kept == [(BROKEN[0], 1.0)] and n >= audit.MIN_RETEST
+
+
+def test_retest_with_no_claims():
+    assert audit.retest(fake_table([]), [], 1000, np.random.default_rng(0)) == ([], 0, 0)
+
+
+PRIOR = methods.Prior((0.02, 0.05, 0.12), (0.005, 0.002, 0.01, 0.001), 0.7, 1.0, 0.0)
+
+
+@pytest.mark.parametrize("budget", [1000, 2000, 4000])
+@pytest.mark.parametrize("name", methods.METHODS)
+def test_methods_find_weaknesses_within_budget(name, budget):
+    t = fake_table(BROKEN)
+    conf = (t.clean.astype(float), t.shifted.astype(float))
+    kept, info = methods.audit_model(name, t, conf, t, budget, 0.6, PRIOR, np.random.default_rng(0))
+    assert {c for c, _ in kept} == set(BROKEN) and info["used"] <= budget
+
+
+@pytest.mark.parametrize("name", methods.METHODS)
+def test_retest_overrules_every_method(name):
+    t = fake_table(BROKEN)  # nothing is broken on the fresh images
+    conf = (t.clean.astype(float), t.shifted.astype(float))
+    kept, info = methods.audit_model(name, t, conf, fake_table([]), 4000, 0.6, PRIOR, np.random.default_rng(0))
+    assert kept == [] and info["before"] >= len(BROKEN)
+
+
+def test_sampler_matches_direct_measurement():
+    g = np.random.default_rng(3)
+    labels = np.repeat(np.arange(10), 50)
+    t = audit.Table(labels, g.random(500) < 0.9, g.random((len(C.NAMES), 3, 500)) < 0.6)
+    s = methods.Sampler(t, 10_000, g)
+    seen = set()
+    for cells, n in (([3, 77, 200], 10), ([77, 78], 25), ([200], 5)):
+        assert s.test(cells, n)
+    for j in np.flatnonzero(s.n):
+        idx = s.order[audit.CELLS[j][0]][:s.n[j]]
+        assert s.mean()[j] == pytest.approx(t.drop(audit.CELLS[j], idx))
+        seen |= {("clean", i) for i in idx} | {(j, i) for i in idx}
+    assert s.used == len(seen)
+    before = s.n.copy()
+    s.budget = s.used + 1
+    assert not s.test([0], 10) and (s.n == before).all() and s.used == len(seen)
+
+
+def test_strongest_first_skips_mild_only_weaknesses():
+    s = methods.Sampler(fake_table([(5, "gray", 2)]), 1600, np.random.default_rng(0))
+    assert methods.strongest_first(s, PRIOR) == [] and s.n[methods.SEV < 3].sum() == 0
+
+
+@pytest.mark.parametrize("name", ["grid", "adaptive", "neighbours", "least_certain", "confidence"])
+def test_first_pass_covers_everything_or_refuses(name):
+    t = fake_table(BROKEN)
+    conf = (t.clean.astype(float), t.shifted.astype(float))
+    s = methods.Sampler(t, 800, np.random.default_rng(0), conf)
+    methods.METHODS[name](s, PRIOR)
+    assert s.n.min() >= 2 and s.used <= 800
+    with pytest.raises(ValueError):
+        methods.METHODS[name](methods.Sampler(t, 200, np.random.default_rng(0), conf), PRIOR)
+
+
+SUBSETS = [tuple(p for i, p in enumerate(methods.PARTS) if m >> i & 1) for m in range(1, 16)]
+
+
+@pytest.mark.parametrize("parts", SUBSETS)
+def test_every_hybrid_finds_weaknesses_within_budget(parts):
+    t = fake_table(BROKEN)
+    conf = (t.clean.astype(float), t.shifted.astype(float))
+    for budget in (1000, 4000):
+        kept, info = methods.audit_model(parts, t, conf, t, budget, 0.6, PRIOR, np.random.default_rng(0))
+        assert {c for c, _ in kept} == set(BROKEN) and info["used"] <= budget
+
+
+def test_hybrid_strongest_first_waits_for_the_strength_above():
+    t = fake_table([(4, "rotate", 3)])
+    s = methods.Sampler(t, 2000, np.random.default_rng(0))
+    methods.hybrid(s, PRIOR, ("strongest_first", "adaptive"))
+    tested = {audit.CELLS[j] for j in np.flatnonzero((s.n > 0) & (methods.SEV < 3))}
+    assert tested == {(4, "rotate", 2)}
+
+
+def test_new_flaw_types():
+    y, cond = torch.zeros(4000, dtype=torch.long), torch.full((4000,), C.NAMES.index("blur"))
+    sev = torch.arange(4000) % 4
+    p = {"class": 0, "condition": "blur", "wrong_class": 7}
+    out = plant_labels(y, cond, sev, [p | {"severities": [2]}])
+    assert ((out == 7) == (sev == 2)).all()
+    out = plant_labels(y, cond, sev, [p | {"fraction": 0.5}], torch.Generator().manual_seed(0))
+    assert (out[sev < 2] == 0).all() and 0.45 < (out[sev >= 2] == 7).float().mean() < 0.55

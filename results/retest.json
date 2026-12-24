@@ -1,0 +1,5691 @@
+{
+  "trials": 200,
+  "images_per_random_test": 20,
+  "strict_drop": 0.3,
+  "main_comparison": {
+    "search": "random_shared",
+    "budget": 4000,
+    "search_share": 0.6,
+    "change": {
+      "false_alarm_share": [
+        -0.42529621769346104,
+        -0.44764908744846593,
+        -0.4042007532155323
+      ],
+      "clear_false_share": [
+        -0.18604962896058222,
+        -0.19850880991970193,
+        -0.17522870579674174
+      ],
+      "real_recall": [
+        -0.319578947368421,
+        -0.3318181818181818,
+        -0.307191011235955
+      ],
+      "plant_recall": [
+        -0.24749999999999994,
+        -0.26194444444444454,
+        -0.2302777777777778
+      ]
+    },
+    "verdict": {
+      "false_alarms_fell": true,
+      "plant_loss_ok": false,
+      "retest_wins": false
+    }
+  },
+  "results": [
+    {
+      "search": "random",
+      "budget": 1000,
+      "mode": "none",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 3.331666666666667,
+        "claims_per_audit": 3.331666666666667,
+        "false_per_audit": 2.0083333333333333,
+        "real_found_per_audit": 1.3233333333333335,
+        "used_per_audit": 977.7216666666667,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.6028014007003502,
+          0.5782189006104217,
+          0.6335625159154571
+        ],
+        "clear_false_share": [
+          0.195847923961981,
+          0.17156398104265402,
+          0.21757636454682022
+        ],
+        "real_recall": [
+          0.08357894736842106,
+          0.07938144329896907,
+          0.08859375
+        ],
+        "plant_recall": [
+          0.19666666666666666,
+          0.18611111111111112,
+          0.20722222222222222
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 2.02,
+          "claims_per_audit": 2.02,
+          "false_per_audit": 1.765,
+          "real_found_per_audit": 0.255,
+          "used_per_audit": 977.325,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8737623762376238,
+            0.8737623762376238,
+            0.8737623762376238
+          ],
+          "clear_false_share": [
+            0.25,
+            0.25,
+            0.25
+          ],
+          "real_recall": [
+            0.06375,
+            0.06375,
+            0.06375
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 2.145,
+          "claims_per_audit": 2.145,
+          "false_per_audit": 1.78,
+          "real_found_per_audit": 0.365,
+          "used_per_audit": 977.21,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8298368298368298,
+            0.8298368298368298,
+            0.8298368298368298
+          ],
+          "clear_false_share": [
+            0.2564102564102564,
+            0.2564102564102564,
+            0.2564102564102564
+          ],
+          "real_recall": [
+            0.060833333333333336,
+            0.060833333333333336,
+            0.060833333333333336
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 2.39,
+          "claims_per_audit": 2.39,
+          "false_per_audit": 1.75,
+          "real_found_per_audit": 0.64,
+          "used_per_audit": 978.16,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.7322175732217573,
+            0.7322175732217573,
+            0.7322175732217573
+          ],
+          "clear_false_share": [
+            0.2928870292887029,
+            0.2928870292887029,
+            0.2928870292887029
+          ],
+          "real_recall": [
+            0.07111111111111111,
+            0.07111111111111111,
+            0.07111111111111111
+          ],
+          "plant_recall": null
+        }
+      }
+    },
+    {
+      "search": "random",
+      "budget": 1000,
+      "mode": "strict",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 3.331666666666667,
+        "claims_per_audit": 1.37,
+        "false_per_audit": 0.39416666666666667,
+        "real_found_per_audit": 0.9758333333333333,
+        "used_per_audit": 977.7216666666667,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.28771289537712896,
+          0.26022304832713755,
+          0.31264367816091954
+        ],
+        "clear_false_share": [
+          0.04257907542579075,
+          0.02631578947368421,
+          0.057279236276849645
+        ],
+        "real_recall": [
+          0.06163157894736842,
+          0.05806122448979592,
+          0.06626440723019669
+        ],
+        "plant_recall": [
+          0.1963888888888889,
+          0.18611111111111112,
+          0.20666666666666667
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 2.02,
+          "claims_per_audit": 0.48,
+          "false_per_audit": 0.35,
+          "real_found_per_audit": 0.13,
+          "used_per_audit": 977.325,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.7291666666666666,
+            0.7291666666666666,
+            0.7291666666666666
+          ],
+          "clear_false_share": [
+            0.08333333333333333,
+            0.08333333333333333,
+            0.08333333333333333
+          ],
+          "real_recall": [
+            0.0325,
+            0.0325,
+            0.0325
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 2.145,
+          "claims_per_audit": 0.42,
+          "false_per_audit": 0.285,
+          "real_found_per_audit": 0.135,
+          "used_per_audit": 977.21,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.6785714285714286,
+            0.6785714285714286,
+            0.6785714285714286
+          ],
+          "clear_false_share": [
+            0.09523809523809523,
+            0.09523809523809523,
+            0.09523809523809523
+          ],
+          "real_recall": [
+            0.0225,
+            0.0225,
+            0.0225
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 2.39,
+          "claims_per_audit": 0.58,
+          "false_per_audit": 0.28,
+          "real_found_per_audit": 0.3,
+          "used_per_audit": 978.16,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.4827586206896552,
+            0.4827586206896552,
+            0.4827586206896552
+          ],
+          "clear_false_share": [
+            0.1206896551724138,
+            0.1206896551724138,
+            0.1206896551724138
+          ],
+          "real_recall": [
+            0.03333333333333333,
+            0.03333333333333333,
+            0.03333333333333333
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.3150885053232212,
+          -0.3443779887774,
+          -0.28678296979973783
+        ],
+        "clear_false_share": [
+          -0.15326884853619024,
+          -0.16668355823721537,
+          -0.14088213030271182
+        ],
+        "real_recall": [
+          -0.02194736842105264,
+          -0.022795698924731184,
+          -0.021057692307692312
+        ],
+        "plant_recall": [
+          -0.0002777777777777657,
+          -0.0008333333333333526,
+          0.0
+        ]
+      }
+    },
+    {
+      "search": "random",
+      "budget": 1000,
+      "mode": "retest",
+      "search_share": 0.4,
+      "planted": {
+        "before_per_audit": 1.2983333333333333,
+        "claims_per_audit": 0.5183333333333333,
+        "false_per_audit": 0.06666666666666667,
+        "real_found_per_audit": 0.45166666666666666,
+        "used_per_audit": 855.355,
+        "retest_n_per_audit": 167.82416666666668,
+        "false_alarm_share": [
+          0.12861736334405144,
+          0.10185185185185185,
+          0.16720257234726688
+        ],
+        "clear_false_share": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_recall": [
+          0.028526315789473684,
+          0.026122448979591838,
+          0.03164893617021276
+        ],
+        "plant_recall": [
+          0.0763888888888889,
+          0.07333333333333333,
+          0.07944444444444444
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 0.745,
+          "claims_per_audit": 0.115,
+          "false_per_audit": 0.06,
+          "real_found_per_audit": 0.055,
+          "used_per_audit": 713.075,
+          "retest_n_per_audit": 129.51,
+          "false_alarm_share": [
+            0.5217391304347826,
+            0.5217391304347826,
+            0.5217391304347826
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.01375,
+            0.01375,
+            0.01375
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 0.77,
+          "claims_per_audit": 0.135,
+          "false_per_audit": 0.06,
+          "real_found_per_audit": 0.075,
+          "used_per_audit": 730.815,
+          "retest_n_per_audit": 139.825,
+          "false_alarm_share": [
+            0.4444444444444444,
+            0.4444444444444444,
+            0.4444444444444444
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.0125,
+            0.0125,
+            0.0125
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 0.845,
+          "claims_per_audit": 0.17,
+          "false_per_audit": 0.005,
+          "real_found_per_audit": 0.165,
+          "used_per_audit": 743.11,
+          "retest_n_per_audit": 140.085,
+          "false_alarm_share": [
+            0.029411764705882353,
+            0.029411764705882353,
+            0.029411764705882353
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.018333333333333333,
+            0.018333333333333333,
+            0.018333333333333333
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.4741840373562987,
+          -0.5117916809343329,
+          -0.4309638862212705
+        ],
+        "clear_false_share": [
+          -0.195847923961981,
+          -0.21757636454682022,
+          -0.17156398104265402
+        ],
+        "real_recall": [
+          -0.055052631578947374,
+          -0.05758064516129032,
+          -0.05261363636363636
+        ],
+        "plant_recall": [
+          -0.12027777777777776,
+          -0.12944444444444442,
+          -0.11083333333333334
+        ]
+      }
+    },
+    {
+      "search": "random",
+      "budget": 1000,
+      "mode": "retest",
+      "search_share": 0.6,
+      "planted": {
+        "before_per_audit": 2.0058333333333334,
+        "claims_per_audit": 0.815,
+        "false_per_audit": 0.13333333333333333,
+        "real_found_per_audit": 0.6816666666666668,
+        "used_per_audit": 954.3866666666668,
+        "retest_n_per_audit": 108.22083333333335,
+        "false_alarm_share": [
+          0.16359918200409,
+          0.1393939393939394,
+          0.19246861924686193
+        ],
+        "clear_false_share": [
+          0.00408997955010225,
+          0.0,
+          0.009775171065493646
+        ],
+        "real_recall": [
+          0.04305263157894737,
+          0.04029126213592233,
+          0.04668478260869565
+        ],
+        "plant_recall": [
+          0.11916666666666667,
+          0.11109722222222222,
+          0.12694444444444444
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 1.185,
+          "claims_per_audit": 0.21,
+          "false_per_audit": 0.12,
+          "real_found_per_audit": 0.09,
+          "used_per_audit": 876.8,
+          "retest_n_per_audit": 104.27,
+          "false_alarm_share": [
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.0225,
+            0.0225,
+            0.0225
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 1.175,
+          "claims_per_audit": 0.2,
+          "false_per_audit": 0.085,
+          "real_found_per_audit": 0.115,
+          "used_per_audit": 893.19,
+          "retest_n_per_audit": 115.45,
+          "false_alarm_share": [
+            0.425,
+            0.425,
+            0.425
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.019166666666666665,
+            0.019166666666666665,
+            0.019166666666666665
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 1.365,
+          "claims_per_audit": 0.27,
+          "false_per_audit": 0.035,
+          "real_found_per_audit": 0.235,
+          "used_per_audit": 897.11,
+          "retest_n_per_audit": 108.125,
+          "false_alarm_share": [
+            0.12962962962962962,
+            0.12962962962962962,
+            0.12962962962962962
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.026111111111111113,
+            0.026111111111111113,
+            0.026111111111111113
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.4392022186962602,
+          -0.4579266483072925,
+          -0.41327279926385396
+        ],
+        "clear_false_share": [
+          -0.19175794441187874,
+          -0.21147592879851607,
+          -0.1689468258080742
+        ],
+        "real_recall": [
+          -0.04052631578947369,
+          -0.042291666666666665,
+          -0.038814432989690714
+        ],
+        "plant_recall": [
+          -0.07749999999999999,
+          -0.08138888888888889,
+          -0.0738888888888889
+        ]
+      }
+    },
+    {
+      "search": "random",
+      "budget": 1000,
+      "mode": "retest",
+      "search_share": 0.8,
+      "planted": {
+        "before_per_audit": 2.6425,
+        "claims_per_audit": 1.1466666666666667,
+        "false_per_audit": 0.2658333333333333,
+        "real_found_per_audit": 0.8808333333333332,
+        "used_per_audit": 986.3091666666667,
+        "retest_n_per_audit": 49.92166666666667,
+        "false_alarm_share": [
+          0.2318313953488372,
+          0.20859760394644117,
+          0.2582123758594347
+        ],
+        "clear_false_share": [
+          0.013808139534883721,
+          0.01058173093056814,
+          0.016337644656228726
+        ],
+        "real_recall": [
+          0.05563157894736842,
+          0.05161290322580645,
+          0.06060606060606061
+        ],
+        "plant_recall": [
+          0.15916666666666668,
+          0.14916666666666667,
+          0.1686111111111111
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 1.575,
+          "claims_per_audit": 0.35,
+          "false_per_audit": 0.22,
+          "real_found_per_audit": 0.13,
+          "used_per_audit": 958.19,
+          "retest_n_per_audit": 57.505,
+          "false_alarm_share": [
+            0.6285714285714286,
+            0.6285714285714286,
+            0.6285714285714286
+          ],
+          "clear_false_share": [
+            0.02857142857142857,
+            0.02857142857142857,
+            0.02857142857142857
+          ],
+          "real_recall": [
+            0.0325,
+            0.0325,
+            0.0325
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 1.615,
+          "claims_per_audit": 0.345,
+          "false_per_audit": 0.2,
+          "real_found_per_audit": 0.145,
+          "used_per_audit": 965.565,
+          "retest_n_per_audit": 61.45,
+          "false_alarm_share": [
+            0.5797101449275363,
+            0.5797101449275363,
+            0.5797101449275363
+          ],
+          "clear_false_share": [
+            0.014492753623188406,
+            0.014492753623188406,
+            0.014492753623188406
+          ],
+          "real_recall": [
+            0.024166666666666666,
+            0.024166666666666666,
+            0.024166666666666666
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 1.9,
+          "claims_per_audit": 0.39,
+          "false_per_audit": 0.105,
+          "real_found_per_audit": 0.285,
+          "used_per_audit": 967.51,
+          "retest_n_per_audit": 54.315,
+          "false_alarm_share": [
+            0.2692307692307692,
+            0.2692307692307692,
+            0.2692307692307692
+          ],
+          "clear_false_share": [
+            0.038461538461538464,
+            0.038461538461538464,
+            0.038461538461538464
+          ],
+          "real_recall": [
+            0.03166666666666667,
+            0.03166666666666667,
+            0.03166666666666667
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.3709700053515129,
+          -0.39294037636212914,
+          -0.3457853436732784
+        ],
+        "clear_false_share": [
+          -0.18203978442709728,
+          -0.20123883924161318,
+          -0.16008684112055244
+        ],
+        "real_recall": [
+          -0.027947368421052637,
+          -0.028277777777777784,
+          -0.027628865979381446
+        ],
+        "plant_recall": [
+          -0.03749999999999998,
+          -0.0411111111111111,
+          -0.033888888888888885
+        ]
+      }
+    },
+    {
+      "search": "random",
+      "budget": 2000,
+      "mode": "none",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 6.921666666666666,
+        "claims_per_audit": 6.921666666666666,
+        "false_per_audit": 4.128333333333333,
+        "real_found_per_audit": 2.793333333333333,
+        "used_per_audit": 1983.8275,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.5964363111004093,
+          0.5738480697384807,
+          0.621791051763993
+        ],
+        "clear_false_share": [
+          0.18637129785697087,
+          0.1691139240506329,
+          0.20313942751615882
+        ],
+        "real_recall": [
+          0.17642105263157895,
+          0.1691326530612245,
+          0.18413864942528735
+        ],
+        "plant_recall": [
+          0.3908333333333333,
+          0.37083333333333335,
+          0.4083333333333333
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 4.275,
+          "claims_per_audit": 4.275,
+          "false_per_audit": 3.725,
+          "real_found_per_audit": 0.55,
+          "used_per_audit": 1983.345,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8713450292397661,
+            0.8713450292397661,
+            0.8713450292397661
+          ],
+          "clear_false_share": [
+            0.30292397660818715,
+            0.30292397660818715,
+            0.30292397660818715
+          ],
+          "real_recall": [
+            0.1375,
+            0.1375,
+            0.1375
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 4.67,
+          "claims_per_audit": 4.67,
+          "false_per_audit": 3.885,
+          "real_found_per_audit": 0.785,
+          "used_per_audit": 1984.23,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8319057815845824,
+            0.8319057815845824,
+            0.8319057815845824
+          ],
+          "clear_false_share": [
+            0.31370449678800855,
+            0.31370449678800855,
+            0.31370449678800855
+          ],
+          "real_recall": [
+            0.13083333333333333,
+            0.13083333333333333,
+            0.13083333333333333
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 4.585,
+          "claims_per_audit": 4.585,
+          "false_per_audit": 3.33,
+          "real_found_per_audit": 1.255,
+          "used_per_audit": 1981.415,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.7262813522355507,
+            0.7262813522355507,
+            0.7262813522355507
+          ],
+          "clear_false_share": [
+            0.3075245365321701,
+            0.3075245365321701,
+            0.3075245365321701
+          ],
+          "real_recall": [
+            0.13944444444444445,
+            0.13944444444444445,
+            0.13944444444444445
+          ],
+          "plant_recall": null
+        }
+      }
+    },
+    {
+      "search": "random",
+      "budget": 2000,
+      "mode": "strict",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 6.921666666666666,
+        "claims_per_audit": 2.9525,
+        "false_per_audit": 0.8766666666666667,
+        "real_found_per_audit": 2.0758333333333336,
+        "used_per_audit": 1983.8275,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.296923511148744,
+          0.2786097767730997,
+          0.3179530201342282
+        ],
+        "clear_false_share": [
+          0.038667795653401074,
+          0.031833312349327965,
+          0.044678969346632666
+        ],
+        "real_recall": [
+          0.13110526315789472,
+          0.12282178217821782,
+          0.14038505747126437
+        ],
+        "plant_recall": [
+          0.3888888888888889,
+          0.3686111111111111,
+          0.4072222222222222
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 4.275,
+          "claims_per_audit": 0.96,
+          "false_per_audit": 0.7,
+          "real_found_per_audit": 0.26,
+          "used_per_audit": 1983.345,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.7291666666666666,
+            0.7291666666666666,
+            0.7291666666666666
+          ],
+          "clear_false_share": [
+            0.09375,
+            0.09375,
+            0.09375
+          ],
+          "real_recall": [
+            0.065,
+            0.065,
+            0.065
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 4.67,
+          "claims_per_audit": 1.07,
+          "false_per_audit": 0.715,
+          "real_found_per_audit": 0.355,
+          "used_per_audit": 1984.23,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.6682242990654206,
+            0.6682242990654206,
+            0.6682242990654206
+          ],
+          "clear_false_share": [
+            0.102803738317757,
+            0.102803738317757,
+            0.102803738317757
+          ],
+          "real_recall": [
+            0.059166666666666666,
+            0.059166666666666666,
+            0.059166666666666666
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 4.585,
+          "claims_per_audit": 1.19,
+          "false_per_audit": 0.585,
+          "real_found_per_audit": 0.605,
+          "used_per_audit": 1981.415,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.49159663865546216,
+            0.49159663865546216,
+            0.49159663865546216
+          ],
+          "clear_false_share": [
+            0.11764705882352941,
+            0.11764705882352941,
+            0.11764705882352941
+          ],
+          "real_recall": [
+            0.06722222222222222,
+            0.06722222222222222,
+            0.06722222222222222
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.2995127999516653,
+          -0.3089230091096092,
+          -0.290503485394252
+        ],
+        "clear_false_share": [
+          -0.14770350220356981,
+          -0.15954506757892542,
+          -0.13581968083722024
+        ],
+        "real_recall": [
+          -0.045315789473684226,
+          -0.049242424242424226,
+          -0.041043956043956054
+        ],
+        "plant_recall": [
+          -0.0019444444444444153,
+          -0.003333333333333355,
+          -0.0005555555555555314
+        ]
+      }
+    },
+    {
+      "search": "random",
+      "budget": 2000,
+      "mode": "retest",
+      "search_share": 0.4,
+      "planted": {
+        "before_per_audit": 2.63,
+        "claims_per_audit": 1.0375,
+        "false_per_audit": 0.1125,
+        "real_found_per_audit": 0.925,
+        "used_per_audit": 1898.86,
+        "retest_n_per_audit": 264.50083333333333,
+        "false_alarm_share": [
+          0.10843373493975904,
+          0.08065485775630703,
+          0.13075657894736842
+        ],
+        "clear_false_share": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_recall": [
+          0.05842105263157895,
+          0.056262626262626264,
+          0.06069767441860465
+        ],
+        "plant_recall": [
+          0.16083333333333333,
+          0.15055555555555555,
+          0.16833333333333333
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 1.615,
+          "claims_per_audit": 0.215,
+          "false_per_audit": 0.065,
+          "real_found_per_audit": 0.15,
+          "used_per_audit": 1707.415,
+          "retest_n_per_audit": 293.395,
+          "false_alarm_share": [
+            0.3023255813953488,
+            0.3023255813953488,
+            0.3023255813953488
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.0375,
+            0.0375,
+            0.0375
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 1.895,
+          "claims_per_audit": 0.24,
+          "false_per_audit": 0.065,
+          "real_found_per_audit": 0.175,
+          "used_per_audit": 1774.015,
+          "retest_n_per_audit": 281.87,
+          "false_alarm_share": [
+            0.2708333333333333,
+            0.2708333333333333,
+            0.2708333333333333
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.029166666666666667,
+            0.029166666666666667,
+            0.029166666666666667
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 1.8,
+          "claims_per_audit": 0.27,
+          "false_per_audit": 0.02,
+          "real_found_per_audit": 0.25,
+          "used_per_audit": 1768.375,
+          "retest_n_per_audit": 297.965,
+          "false_alarm_share": [
+            0.07407407407407407,
+            0.07407407407407407,
+            0.07407407407407407
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.027777777777777776,
+            0.027777777777777776,
+            0.027777777777777776
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.48800257616065024,
+          -0.5269514852234776,
+          -0.45523112732120297
+        ],
+        "clear_false_share": [
+          -0.18637129785697087,
+          -0.20313942751615882,
+          -0.1691139240506329
+        ],
+        "real_recall": [
+          -0.118,
+          -0.12393258426966292,
+          -0.1126842105263158
+        ],
+        "plant_recall": [
+          -0.22999999999999998,
+          -0.24666666666666665,
+          -0.2116666666666667
+        ]
+      }
+    },
+    {
+      "search": "random",
+      "budget": 2000,
+      "mode": "retest",
+      "search_share": 0.6,
+      "planted": {
+        "before_per_audit": 3.9858333333333333,
+        "claims_per_audit": 1.6208333333333333,
+        "false_per_audit": 0.235,
+        "real_found_per_audit": 1.3858333333333335,
+        "used_per_audit": 1988.075,
+        "retest_n_per_audit": 137.9025,
+        "false_alarm_share": [
+          0.144987146529563,
+          0.11892712550607287,
+          0.1769633507853403
+        ],
+        "clear_false_share": [
+          0.0010282776349614395,
+          0.0,
+          0.002131060202450719
+        ],
+        "real_recall": [
+          0.08752631578947369,
+          0.08206730769230769,
+          0.09297752808988764
+        ],
+        "plant_recall": [
+          0.2386111111111111,
+          0.22416666666666665,
+          0.25166666666666665
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 2.5,
+          "claims_per_audit": 0.45,
+          "false_per_audit": 0.225,
+          "real_found_per_audit": 0.225,
+          "used_per_audit": 1944.785,
+          "retest_n_per_audit": 190.715,
+          "false_alarm_share": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "clear_false_share": [
+            0.011111111111111112,
+            0.011111111111111112,
+            0.011111111111111112
+          ],
+          "real_recall": [
+            0.05625,
+            0.05625,
+            0.05625
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 2.795,
+          "claims_per_audit": 0.455,
+          "false_per_audit": 0.15,
+          "real_found_per_audit": 0.305,
+          "used_per_audit": 1952.64,
+          "retest_n_per_audit": 178.23,
+          "false_alarm_share": [
+            0.32967032967032966,
+            0.32967032967032966,
+            0.32967032967032966
+          ],
+          "clear_false_share": [
+            0.01098901098901099,
+            0.01098901098901099,
+            0.01098901098901099
+          ],
+          "real_recall": [
+            0.050833333333333335,
+            0.050833333333333335,
+            0.050833333333333335
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 2.63,
+          "claims_per_audit": 0.43,
+          "false_per_audit": 0.06,
+          "real_found_per_audit": 0.37,
+          "used_per_audit": 1948.235,
+          "retest_n_per_audit": 191.06,
+          "false_alarm_share": [
+            0.13953488372093023,
+            0.13953488372093023,
+            0.13953488372093023
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.04111111111111111,
+            0.04111111111111111,
+            0.04111111111111111
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.4514491645708463,
+          -0.47482247908995673,
+          -0.42468897600283123
+        ],
+        "clear_false_share": [
+          -0.18534302022200944,
+          -0.20233148931416303,
+          -0.16893984204828075
+        ],
+        "real_recall": [
+          -0.08889473684210526,
+          -0.09233695652173914,
+          -0.08581521739130436
+        ],
+        "plant_recall": [
+          -0.1522222222222222,
+          -0.16194444444444445,
+          -0.14305555555555557
+        ]
+      }
+    },
+    {
+      "search": "random",
+      "budget": 2000,
+      "mode": "retest",
+      "search_share": 0.8,
+      "planted": {
+        "before_per_audit": 5.433333333333334,
+        "claims_per_audit": 2.38,
+        "false_per_audit": 0.5425,
+        "real_found_per_audit": 1.8375,
+        "used_per_audit": 1994.3366666666666,
+        "retest_n_per_audit": 51.57166666666667,
+        "false_alarm_share": [
+          0.22794117647058823,
+          0.1893886156008433,
+          0.2696434752509519
+        ],
+        "clear_false_share": [
+          0.012605042016806723,
+          0.008516000655747088,
+          0.01737242128121607
+        ],
+        "real_recall": [
+          0.11605263157894737,
+          0.10919047619047619,
+          0.12319767441860466
+        ],
+        "plant_recall": [
+          0.3169444444444444,
+          0.29444444444444445,
+          0.3377777777777778
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 3.395,
+          "claims_per_audit": 0.6,
+          "false_per_audit": 0.31,
+          "real_found_per_audit": 0.29,
+          "used_per_audit": 1989.345,
+          "retest_n_per_audit": 84.61,
+          "false_alarm_share": [
+            0.5166666666666667,
+            0.5166666666666667,
+            0.5166666666666667
+          ],
+          "clear_false_share": [
+            0.025,
+            0.025,
+            0.025
+          ],
+          "real_recall": [
+            0.0725,
+            0.0725,
+            0.0725
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 3.68,
+          "claims_per_audit": 0.64,
+          "false_per_audit": 0.305,
+          "real_found_per_audit": 0.335,
+          "used_per_audit": 1992.895,
+          "retest_n_per_audit": 76.66,
+          "false_alarm_share": [
+            0.4765625,
+            0.4765625,
+            0.4765625
+          ],
+          "clear_false_share": [
+            0.046875,
+            0.046875,
+            0.046875
+          ],
+          "real_recall": [
+            0.05583333333333333,
+            0.05583333333333333,
+            0.05583333333333333
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 3.59,
+          "claims_per_audit": 0.8,
+          "false_per_audit": 0.29,
+          "real_found_per_audit": 0.51,
+          "used_per_audit": 1989.2,
+          "retest_n_per_audit": 77.88,
+          "false_alarm_share": [
+            0.3625,
+            0.3625,
+            0.3625
+          ],
+          "clear_false_share": [
+            0.0125,
+            0.0125,
+            0.0125
+          ],
+          "real_recall": [
+            0.056666666666666664,
+            0.056666666666666664,
+            0.056666666666666664
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.3684951346298211,
+          -0.39418287676883446,
+          -0.33746166117074006
+        ],
+        "clear_false_share": [
+          -0.17376625584016414,
+          -0.19077333256523346,
+          -0.15861477490529133
+        ],
+        "real_recall": [
+          -0.060368421052631585,
+          -0.06403225806451614,
+          -0.05588541666666666
+        ],
+        "plant_recall": [
+          -0.07388888888888889,
+          -0.08055555555555555,
+          -0.06777777777777777
+        ]
+      }
+    },
+    {
+      "search": "random",
+      "budget": 4000,
+      "mode": "none",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 14.504166666666668,
+        "claims_per_audit": 14.504166666666668,
+        "false_per_audit": 8.550833333333333,
+        "real_found_per_audit": 5.953333333333334,
+        "used_per_audit": 3983.6608333333334,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.5895432347026717,
+          0.5625516346040363,
+          0.620453224869262
+        ],
+        "clear_false_share": [
+          0.18960068945705258,
+          0.1741015741015741,
+          0.20440664421485244
+        ],
+        "real_recall": [
+          0.376,
+          0.3653921568627451,
+          0.38657303370786517
+        ],
+        "plant_recall": [
+          0.7152777777777778,
+          0.6975,
+          0.7311111111111112
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 8.865,
+          "claims_per_audit": 8.865,
+          "false_per_audit": 7.675,
+          "real_found_per_audit": 1.19,
+          "used_per_audit": 3983.69,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8657642413987592,
+            0.8657642413987592,
+            0.8657642413987592
+          ],
+          "clear_false_share": [
+            0.3062605752961083,
+            0.3062605752961083,
+            0.3062605752961083
+          ],
+          "real_recall": [
+            0.2975,
+            0.2975,
+            0.2975
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 9.06,
+          "claims_per_audit": 9.06,
+          "false_per_audit": 7.63,
+          "real_found_per_audit": 1.43,
+          "used_per_audit": 3985.155,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8421633554083885,
+            0.8421633554083885,
+            0.8421633554083885
+          ],
+          "clear_false_share": [
+            0.3057395143487859,
+            0.3057395143487859,
+            0.3057395143487859
+          ],
+          "real_recall": [
+            0.23833333333333334,
+            0.23833333333333334,
+            0.23833333333333334
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 9.225,
+          "claims_per_audit": 9.225,
+          "false_per_audit": 6.585,
+          "real_found_per_audit": 2.64,
+          "used_per_audit": 3982.19,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.7138211382113822,
+            0.7138211382113822,
+            0.7138211382113822
+          ],
+          "clear_false_share": [
+            0.2959349593495935,
+            0.2959349593495935,
+            0.2959349593495935
+          ],
+          "real_recall": [
+            0.29333333333333333,
+            0.29333333333333333,
+            0.29333333333333333
+          ],
+          "plant_recall": null
+        }
+      }
+    },
+    {
+      "search": "random",
+      "budget": 4000,
+      "mode": "strict",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 14.504166666666668,
+        "claims_per_audit": 6.176666666666666,
+        "false_per_audit": 1.7858333333333334,
+        "real_found_per_audit": 4.390833333333333,
+        "used_per_audit": 3983.6608333333334,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.28912574203993524,
+          0.2654387202604193,
+          0.31650864472950363
+        ],
+        "clear_false_share": [
+          0.045466810577441986,
+          0.035964310226492796,
+          0.05549057829759584
+        ],
+        "real_recall": [
+          0.27731578947368424,
+          0.2661764705882353,
+          0.2901086956521739
+        ],
+        "plant_recall": [
+          0.7122222222222222,
+          0.6938888888888889,
+          0.7277777777777777
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 8.865,
+          "claims_per_audit": 1.99,
+          "false_per_audit": 1.49,
+          "real_found_per_audit": 0.5,
+          "used_per_audit": 3983.69,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.7487437185929648,
+            0.7487437185929648,
+            0.7487437185929648
+          ],
+          "clear_false_share": [
+            0.12814070351758794,
+            0.12814070351758794,
+            0.12814070351758794
+          ],
+          "real_recall": [
+            0.125,
+            0.125,
+            0.125
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 9.06,
+          "claims_per_audit": 1.96,
+          "false_per_audit": 1.365,
+          "real_found_per_audit": 0.595,
+          "used_per_audit": 3985.155,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.6964285714285714,
+            0.6964285714285714,
+            0.6964285714285714
+          ],
+          "clear_false_share": [
+            0.11734693877551021,
+            0.11734693877551021,
+            0.11734693877551021
+          ],
+          "real_recall": [
+            0.09916666666666667,
+            0.09916666666666667,
+            0.09916666666666667
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 9.225,
+          "claims_per_audit": 2.295,
+          "false_per_audit": 1.045,
+          "real_found_per_audit": 1.25,
+          "used_per_audit": 3982.19,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.4553376906318083,
+            0.4553376906318083,
+            0.4553376906318083
+          ],
+          "clear_false_share": [
+            0.10239651416122005,
+            0.10239651416122005,
+            0.10239651416122005
+          ],
+          "real_recall": [
+            0.1388888888888889,
+            0.1388888888888889,
+            0.1388888888888889
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.30041749266273643,
+          -0.31426013355650423,
+          -0.28659854136192514
+        ],
+        "clear_false_share": [
+          -0.1441338788796106,
+          -0.150277984609784,
+          -0.13738996920938168
+        ],
+        "real_recall": [
+          -0.09868421052631576,
+          -0.10539215686274511,
+          -0.09159090909090911
+        ],
+        "plant_recall": [
+          -0.003055555555555589,
+          -0.0050000000000000044,
+          -0.0011111111111110628
+        ]
+      }
+    },
+    {
+      "search": "random",
+      "budget": 4000,
+      "mode": "retest",
+      "search_share": 0.4,
+      "planted": {
+        "before_per_audit": 5.4225,
+        "claims_per_audit": 2.22,
+        "false_per_audit": 0.21,
+        "real_found_per_audit": 2.01,
+        "used_per_audit": 3933.784166666667,
+        "retest_n_per_audit": 283.3991666666667,
+        "false_alarm_share": [
+          0.0945945945945946,
+          0.07787169535891253,
+          0.11297539149888143
+        ],
+        "clear_false_share": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_recall": [
+          0.12694736842105264,
+          0.11829896907216494,
+          0.14
+        ],
+        "plant_recall": [
+          0.3213888888888889,
+          0.3025,
+          0.3416666666666667
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 3.44,
+          "claims_per_audit": 0.445,
+          "false_per_audit": 0.135,
+          "real_found_per_audit": 0.31,
+          "used_per_audit": 3642.74,
+          "retest_n_per_audit": 361.33,
+          "false_alarm_share": [
+            0.30337078651685395,
+            0.30337078651685395,
+            0.30337078651685395
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.0775,
+            0.0775,
+            0.0775
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 3.48,
+          "claims_per_audit": 0.38,
+          "false_per_audit": 0.095,
+          "real_found_per_audit": 0.285,
+          "used_per_audit": 3747.8,
+          "retest_n_per_audit": 372.47,
+          "false_alarm_share": [
+            0.25,
+            0.25,
+            0.25
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.0475,
+            0.0475,
+            0.0475
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 3.36,
+          "claims_per_audit": 0.595,
+          "false_per_audit": 0.025,
+          "real_found_per_audit": 0.57,
+          "used_per_audit": 3697.85,
+          "retest_n_per_audit": 367.615,
+          "false_alarm_share": [
+            0.04201680672268908,
+            0.04201680672268908,
+            0.04201680672268908
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.06333333333333334,
+            0.06333333333333334,
+            0.06333333333333334
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.49494864010807704,
+          -0.532328676864193,
+          -0.46389387714939356
+        ],
+        "clear_false_share": [
+          -0.18960068945705258,
+          -0.20440664421485244,
+          -0.1741015741015741
+        ],
+        "real_recall": [
+          -0.24905263157894736,
+          -0.2566315789473684,
+          -0.24209183673469387
+        ],
+        "plant_recall": [
+          -0.3938888888888889,
+          -0.4097222222222222,
+          -0.3780555555555556
+        ]
+      }
+    },
+    {
+      "search": "random",
+      "budget": 4000,
+      "mode": "retest",
+      "search_share": 0.6,
+      "planted": {
+        "before_per_audit": 8.315833333333334,
+        "claims_per_audit": 3.4891666666666667,
+        "false_per_audit": 0.465,
+        "real_found_per_audit": 3.024166666666667,
+        "used_per_audit": 3991.5533333333333,
+        "retest_n_per_audit": 129.36166666666665,
+        "false_alarm_share": [
+          0.13326964413661332,
+          0.11569872958257713,
+          0.15714285714285714
+        ],
+        "clear_false_share": [
+          0.0021495103893002148,
+          0.00046146746654360867,
+          0.004149377593360996
+        ],
+        "real_recall": [
+          0.191,
+          0.18034313725490195,
+          0.2070108695652174
+        ],
+        "plant_recall": [
+          0.46416666666666667,
+          0.44333333333333336,
+          0.48444444444444446
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 5.195,
+          "claims_per_audit": 0.815,
+          "false_per_audit": 0.355,
+          "real_found_per_audit": 0.46,
+          "used_per_audit": 3973.195,
+          "retest_n_per_audit": 208.445,
+          "false_alarm_share": [
+            0.43558282208588955,
+            0.43558282208588955,
+            0.43558282208588955
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.115,
+            0.115,
+            0.115
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 5.305,
+          "claims_per_audit": 0.74,
+          "false_per_audit": 0.22,
+          "real_found_per_audit": 0.52,
+          "used_per_audit": 3972.05,
+          "retest_n_per_audit": 200.115,
+          "false_alarm_share": [
+            0.2972972972972973,
+            0.2972972972972973,
+            0.2972972972972973
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.08666666666666667,
+            0.08666666666666667,
+            0.08666666666666667
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 5.18,
+          "claims_per_audit": 0.905,
+          "false_per_audit": 0.105,
+          "real_found_per_audit": 0.8,
+          "used_per_audit": 3974.36,
+          "retest_n_per_audit": 204.09,
+          "false_alarm_share": [
+            0.11602209944751381,
+            0.11602209944751381,
+            0.11602209944751381
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.08888888888888889,
+            0.08888888888888889,
+            0.08888888888888889
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.4562735905660583,
+          -0.48882122163469727,
+          -0.42537476844997324
+        ],
+        "clear_false_share": [
+          -0.18745117906775235,
+          -0.2017895002555716,
+          -0.17307234044808656
+        ],
+        "real_recall": [
+          -0.185,
+          -0.1917934782608696,
+          -0.17823529411764705
+        ],
+        "plant_recall": [
+          -0.2511111111111111,
+          -0.26083333333333336,
+          -0.24027777777777776
+        ]
+      }
+    },
+    {
+      "search": "random",
+      "budget": 4000,
+      "mode": "retest",
+      "search_share": 0.8,
+      "planted": {
+        "before_per_audit": 11.376666666666667,
+        "claims_per_audit": 5.06,
+        "false_per_audit": 1.0675,
+        "real_found_per_audit": 3.9925,
+        "used_per_audit": 3991.791666666667,
+        "retest_n_per_audit": 48.63666666666667,
+        "false_alarm_share": [
+          0.21096837944664032,
+          0.18374732686297088,
+          0.2400384061449832
+        ],
+        "clear_false_share": [
+          0.00872859025032938,
+          0.005511428108283352,
+          0.012754679476561205
+        ],
+        "real_recall": [
+          0.2521578947368421,
+          0.2401,
+          0.2677717391304348
+        ],
+        "plant_recall": [
+          0.5975,
+          0.5833125,
+          0.6119444444444444
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 6.985,
+          "claims_per_audit": 1.455,
+          "false_per_audit": 0.87,
+          "real_found_per_audit": 0.585,
+          "used_per_audit": 3994.29,
+          "retest_n_per_audit": 77.295,
+          "false_alarm_share": [
+            0.5979381443298969,
+            0.5979381443298969,
+            0.5979381443298969
+          ],
+          "clear_false_share": [
+            0.006872852233676976,
+            0.006872852233676976,
+            0.006872852233676976
+          ],
+          "real_recall": [
+            0.14625,
+            0.14625,
+            0.14625
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 7.115,
+          "claims_per_audit": 1.37,
+          "false_per_audit": 0.68,
+          "real_found_per_audit": 0.69,
+          "used_per_audit": 3995.05,
+          "retest_n_per_audit": 76.94,
+          "false_alarm_share": [
+            0.49635036496350365,
+            0.49635036496350365,
+            0.49635036496350365
+          ],
+          "clear_false_share": [
+            0.0072992700729927005,
+            0.0072992700729927005,
+            0.0072992700729927005
+          ],
+          "real_recall": [
+            0.115,
+            0.115,
+            0.115
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 7.19,
+          "claims_per_audit": 1.47,
+          "false_per_audit": 0.375,
+          "real_found_per_audit": 1.095,
+          "used_per_audit": 3994.225,
+          "retest_n_per_audit": 75.015,
+          "false_alarm_share": [
+            0.25510204081632654,
+            0.25510204081632654,
+            0.25510204081632654
+          ],
+          "clear_false_share": [
+            0.006802721088435374,
+            0.006802721088435374,
+            0.006802721088435374
+          ],
+          "real_recall": [
+            0.12166666666666667,
+            0.12166666666666667,
+            0.12166666666666667
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.37857485525603135,
+          -0.39896258305163773,
+          -0.35393665642042027
+        ],
+        "clear_false_share": [
+          -0.1808720992067232,
+          -0.19559498204345704,
+          -0.16639841410287448
+        ],
+        "real_recall": [
+          -0.12384210526315792,
+          -0.12941176470588234,
+          -0.11804347826086958
+        ],
+        "plant_recall": [
+          -0.11777777777777776,
+          -0.12250000000000005,
+          -0.11305555555555558
+        ]
+      }
+    },
+    {
+      "search": "random_shared",
+      "budget": 1000,
+      "mode": "none",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 5.5475,
+        "claims_per_audit": 5.5475,
+        "false_per_audit": 3.3475,
+        "real_found_per_audit": 2.2,
+        "used_per_audit": 999.7666666666668,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.6034249662009914,
+          0.5716262431065364,
+          0.6374773139745916
+        ],
+        "clear_false_share": [
+          0.19738621000450654,
+          0.17878426698450536,
+          0.21542083578575633
+        ],
+        "real_recall": [
+          0.13894736842105262,
+          0.135,
+          0.14294117647058824
+        ],
+        "plant_recall": [
+          0.3186111111111111,
+          0.30722222222222223,
+          0.32972222222222225
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 3.265,
+          "claims_per_audit": 3.265,
+          "false_per_audit": 2.805,
+          "real_found_per_audit": 0.46,
+          "used_per_audit": 999.7,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8591117917304747,
+            0.8591117917304747,
+            0.8591117917304747
+          ],
+          "clear_false_share": [
+            0.30781010719754975,
+            0.30781010719754975,
+            0.30781010719754975
+          ],
+          "real_recall": [
+            0.115,
+            0.115,
+            0.115
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 3.41,
+          "claims_per_audit": 3.41,
+          "false_per_audit": 2.815,
+          "real_found_per_audit": 0.595,
+          "used_per_audit": 999.7,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8255131964809385,
+            0.8255131964809385,
+            0.8255131964809385
+          ],
+          "clear_false_share": [
+            0.29472140762463345,
+            0.29472140762463345,
+            0.29472140762463345
+          ],
+          "real_recall": [
+            0.09916666666666667,
+            0.09916666666666667,
+            0.09916666666666667
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 3.23,
+          "claims_per_audit": 3.23,
+          "false_per_audit": 2.21,
+          "real_found_per_audit": 1.02,
+          "used_per_audit": 999.7,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.6842105263157895,
+            0.6842105263157895,
+            0.6842105263157895
+          ],
+          "clear_false_share": [
+            0.26160990712074306,
+            0.26160990712074306,
+            0.26160990712074306
+          ],
+          "real_recall": [
+            0.11333333333333333,
+            0.11333333333333333,
+            0.11333333333333333
+          ],
+          "plant_recall": null
+        }
+      }
+    },
+    {
+      "search": "random_shared",
+      "budget": 1000,
+      "mode": "strict",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 5.5475,
+        "claims_per_audit": 2.2958333333333334,
+        "false_per_audit": 0.655,
+        "real_found_per_audit": 1.6408333333333334,
+        "used_per_audit": 999.7666666666668,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.2852994555353902,
+          0.25303643724696356,
+          0.3235184494968319
+        ],
+        "clear_false_share": [
+          0.038112522686025406,
+          0.030818278427205102,
+          0.046185425932261374
+        ],
+        "real_recall": [
+          0.10363157894736842,
+          0.0995,
+          0.10838541666666666
+        ],
+        "plant_recall": [
+          0.31777777777777777,
+          0.30666666666666664,
+          0.3288888888888889
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 3.265,
+          "claims_per_audit": 0.87,
+          "false_per_audit": 0.64,
+          "real_found_per_audit": 0.23,
+          "used_per_audit": 999.7,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.735632183908046,
+            0.735632183908046,
+            0.735632183908046
+          ],
+          "clear_false_share": [
+            0.09770114942528736,
+            0.09770114942528736,
+            0.09770114942528736
+          ],
+          "real_recall": [
+            0.0575,
+            0.0575,
+            0.0575
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 3.41,
+          "claims_per_audit": 0.82,
+          "false_per_audit": 0.535,
+          "real_found_per_audit": 0.285,
+          "used_per_audit": 999.7,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.6524390243902439,
+            0.6524390243902439,
+            0.6524390243902439
+          ],
+          "clear_false_share": [
+            0.12804878048780488,
+            0.12804878048780488,
+            0.12804878048780488
+          ],
+          "real_recall": [
+            0.0475,
+            0.0475,
+            0.0475
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 3.23,
+          "claims_per_audit": 0.77,
+          "false_per_audit": 0.34,
+          "real_found_per_audit": 0.43,
+          "used_per_audit": 999.7,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.44155844155844154,
+            0.44155844155844154,
+            0.44155844155844154
+          ],
+          "clear_false_share": [
+            0.09740259740259741,
+            0.09740259740259741,
+            0.09740259740259741
+          ],
+          "real_recall": [
+            0.04777777777777778,
+            0.04777777777777778,
+            0.04777777777777778
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.3181255106656012,
+          -0.3270429740064981,
+          -0.30872239730160994
+        ],
+        "clear_false_share": [
+          -0.15927368731848113,
+          -0.1704503143383528,
+          -0.14642705638256356
+        ],
+        "real_recall": [
+          -0.0353157894736842,
+          -0.03791666666666667,
+          -0.03324468085106384
+        ],
+        "plant_recall": [
+          -0.0008333333333333526,
+          -0.0025000000000000022,
+          0.0
+        ]
+      }
+    },
+    {
+      "search": "random_shared",
+      "budget": 1000,
+      "mode": "retest",
+      "search_share": 0.4,
+      "planted": {
+        "before_per_audit": 1.715,
+        "claims_per_audit": 0.7083333333333333,
+        "false_per_audit": 0.09166666666666666,
+        "real_found_per_audit": 0.6166666666666667,
+        "used_per_audit": 898.0041666666667,
+        "retest_n_per_audit": 161.91333333333333,
+        "false_alarm_share": [
+          0.12941176470588237,
+          0.09619686800894854,
+          0.16884661117717004
+        ],
+        "clear_false_share": [
+          0.001176470588235294,
+          0.0,
+          0.0034602076124567475
+        ],
+        "real_recall": [
+          0.03894736842105263,
+          0.03586021505376344,
+          0.04311224489795919
+        ],
+        "plant_recall": [
+          0.10361111111111111,
+          0.09666666666666666,
+          0.11277777777777778
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 1.02,
+          "claims_per_audit": 0.215,
+          "false_per_audit": 0.115,
+          "real_found_per_audit": 0.1,
+          "used_per_audit": 782.26,
+          "retest_n_per_audit": 152.605,
+          "false_alarm_share": [
+            0.5348837209302325,
+            0.5348837209302325,
+            0.5348837209302325
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.025,
+            0.025,
+            0.025
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 1.115,
+          "claims_per_audit": 0.22,
+          "false_per_audit": 0.045,
+          "real_found_per_audit": 0.175,
+          "used_per_audit": 815.01,
+          "retest_n_per_audit": 162.87,
+          "false_alarm_share": [
+            0.20454545454545456,
+            0.20454545454545456,
+            0.20454545454545456
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.029166666666666667,
+            0.029166666666666667,
+            0.029166666666666667
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 1.095,
+          "claims_per_audit": 0.195,
+          "false_per_audit": 0.02,
+          "real_found_per_audit": 0.175,
+          "used_per_audit": 802.965,
+          "retest_n_per_audit": 157.46,
+          "false_alarm_share": [
+            0.10256410256410256,
+            0.10256410256410256,
+            0.10256410256410256
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.019444444444444445,
+            0.019444444444444445,
+            0.019444444444444445
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.47401320149510906,
+          -0.49864705887647653,
+          -0.4473116799360355
+        ],
+        "clear_false_share": [
+          -0.19620973941627123,
+          -0.2150599797658621,
+          -0.178349886180948
+        ],
+        "real_recall": [
+          -0.09999999999999999,
+          -0.10378787878787879,
+          -0.09602150537634409
+        ],
+        "plant_recall": [
+          -0.21500000000000002,
+          -0.22888888888888892,
+          -0.20444444444444443
+        ]
+      }
+    },
+    {
+      "search": "random_shared",
+      "budget": 1000,
+      "mode": "retest",
+      "search_share": 0.6,
+      "planted": {
+        "before_per_audit": 2.885,
+        "claims_per_audit": 1.2175,
+        "false_per_audit": 0.22416666666666668,
+        "real_found_per_audit": 0.9933333333333333,
+        "used_per_audit": 978.4716666666667,
+        "retest_n_per_audit": 88.52083333333334,
+        "false_alarm_share": [
+          0.1841204654346338,
+          0.15344603381014305,
+          0.2175890826383624
+        ],
+        "clear_false_share": [
+          0.0054757015742642025,
+          0.0,
+          0.011968085106382979
+        ],
+        "real_recall": [
+          0.06273684210526316,
+          0.058673469387755105,
+          0.06757575757575758
+        ],
+        "plant_recall": [
+          0.16944444444444445,
+          0.15527777777777776,
+          0.1811111111111111
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 1.695,
+          "claims_per_audit": 0.365,
+          "false_per_audit": 0.19,
+          "real_found_per_audit": 0.175,
+          "used_per_audit": 935.035,
+          "retest_n_per_audit": 110.795,
+          "false_alarm_share": [
+            0.5205479452054794,
+            0.5205479452054794,
+            0.5205479452054794
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.04375,
+            0.04375,
+            0.04375
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 1.89,
+          "claims_per_audit": 0.365,
+          "false_per_audit": 0.135,
+          "real_found_per_audit": 0.23,
+          "used_per_audit": 935.125,
+          "retest_n_per_audit": 101.12,
+          "false_alarm_share": [
+            0.3698630136986301,
+            0.3698630136986301,
+            0.3698630136986301
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.03833333333333333,
+            0.03833333333333333,
+            0.03833333333333333
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 1.76,
+          "claims_per_audit": 0.365,
+          "false_per_audit": 0.075,
+          "real_found_per_audit": 0.29,
+          "used_per_audit": 935.29,
+          "retest_n_per_audit": 108.03,
+          "false_alarm_share": [
+            0.2054794520547945,
+            0.2054794520547945,
+            0.2054794520547945
+          ],
+          "clear_false_share": [
+            0.0136986301369863,
+            0.0136986301369863,
+            0.0136986301369863
+          ],
+          "real_recall": [
+            0.03222222222222222,
+            0.03222222222222222,
+            0.03222222222222222
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.4193045007663576,
+          -0.4394077522840839,
+          -0.4004140832085257
+        ],
+        "clear_false_share": [
+          -0.19191050843024235,
+          -0.20701916167167206,
+          -0.17641653905053598
+        ],
+        "real_recall": [
+          -0.07621052631578946,
+          -0.08026041666666667,
+          -0.07344086021505376
+        ],
+        "plant_recall": [
+          -0.14916666666666667,
+          -0.16,
+          -0.14027777777777778
+        ]
+      }
+    },
+    {
+      "search": "random_shared",
+      "budget": 1000,
+      "mode": "retest",
+      "search_share": 0.8,
+      "planted": {
+        "before_per_audit": 4.176666666666667,
+        "claims_per_audit": 1.9091666666666667,
+        "false_per_audit": 0.505,
+        "real_found_per_audit": 1.4041666666666666,
+        "used_per_audit": 995.8125,
+        "retest_n_per_audit": 33.73416666666667,
+        "false_alarm_share": [
+          0.2645133129637713,
+          0.23383711167086482,
+          0.29902642559109877
+        ],
+        "clear_false_share": [
+          0.024879965080750764,
+          0.017013232514177693,
+          0.03240548400498546
+        ],
+        "real_recall": [
+          0.0886842105263158,
+          0.08545918367346939,
+          0.09331521739130434
+        ],
+        "plant_recall": [
+          0.24722222222222223,
+          0.2363888888888889,
+          0.2577777777777778
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 2.46,
+          "claims_per_audit": 0.705,
+          "false_per_audit": 0.41,
+          "real_found_per_audit": 0.295,
+          "used_per_audit": 986.13,
+          "retest_n_per_audit": 49.6,
+          "false_alarm_share": [
+            0.5815602836879432,
+            0.5815602836879432,
+            0.5815602836879432
+          ],
+          "clear_false_share": [
+            0.028368794326241134,
+            0.028368794326241134,
+            0.028368794326241134
+          ],
+          "real_recall": [
+            0.07375,
+            0.07375,
+            0.07375
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 2.6,
+          "claims_per_audit": 0.61,
+          "false_per_audit": 0.33,
+          "real_found_per_audit": 0.28,
+          "used_per_audit": 981.18,
+          "retest_n_per_audit": 46.815,
+          "false_alarm_share": [
+            0.5409836065573771,
+            0.5409836065573771,
+            0.5409836065573771
+          ],
+          "clear_false_share": [
+            0.040983606557377046,
+            0.040983606557377046,
+            0.040983606557377046
+          ],
+          "real_recall": [
+            0.04666666666666667,
+            0.04666666666666667,
+            0.04666666666666667
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 2.485,
+          "claims_per_audit": 0.695,
+          "false_per_audit": 0.25,
+          "real_found_per_audit": 0.445,
+          "used_per_audit": 983.02,
+          "retest_n_per_audit": 47.4,
+          "false_alarm_share": [
+            0.3597122302158273,
+            0.3597122302158273,
+            0.3597122302158273
+          ],
+          "clear_false_share": [
+            0.02877697841726619,
+            0.02877697841726619,
+            0.02877697841726619
+          ],
+          "real_recall": [
+            0.049444444444444444,
+            0.049444444444444444,
+            0.049444444444444444
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.3389116532372201,
+          -0.35802044780987224,
+          -0.315884536651088
+        ],
+        "clear_false_share": [
+          -0.17250624492375577,
+          -0.19138273663911273,
+          -0.15432870841695995
+        ],
+        "real_recall": [
+          -0.05026315789473683,
+          -0.052944517543859634,
+          -0.04771095804446572
+        ],
+        "plant_recall": [
+          -0.07138888888888889,
+          -0.07722222222222222,
+          -0.06555555555555559
+        ]
+      }
+    },
+    {
+      "search": "random_shared",
+      "budget": 2000,
+      "mode": "none",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 11.875833333333333,
+        "claims_per_audit": 11.875833333333333,
+        "false_per_audit": 7.04,
+        "real_found_per_audit": 4.835833333333333,
+        "used_per_audit": 2000.0,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.5928005052277033,
+          0.5572595671492045,
+          0.6329415057374755
+        ],
+        "clear_false_share": [
+          0.1889691951442004,
+          0.17087677559303058,
+          0.2093899239927356
+        ],
+        "real_recall": [
+          0.3054210526315789,
+          0.2981609195402299,
+          0.31176767676767675
+        ],
+        "plant_recall": [
+          0.6116666666666667,
+          0.5825,
+          0.6341666666666667
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 7.225,
+          "claims_per_audit": 7.225,
+          "false_per_audit": 6.34,
+          "real_found_per_audit": 0.885,
+          "used_per_audit": 2000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8775086505190312,
+            0.8775086505190312,
+            0.8775086505190312
+          ],
+          "clear_false_share": [
+            0.31141868512110726,
+            0.31141868512110726,
+            0.31141868512110726
+          ],
+          "real_recall": [
+            0.22125,
+            0.22125,
+            0.22125
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 8.03,
+          "claims_per_audit": 8.03,
+          "false_per_audit": 6.805,
+          "real_found_per_audit": 1.225,
+          "used_per_audit": 2000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8474470734744707,
+            0.8474470734744707,
+            0.8474470734744707
+          ],
+          "clear_false_share": [
+            0.31133250311332505,
+            0.31133250311332505,
+            0.31133250311332505
+          ],
+          "real_recall": [
+            0.20416666666666666,
+            0.20416666666666666,
+            0.20416666666666666
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 7.64,
+          "claims_per_audit": 7.64,
+          "false_per_audit": 5.565,
+          "real_found_per_audit": 2.075,
+          "used_per_audit": 2000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.7284031413612565,
+            0.7284031413612565,
+            0.7284031413612565
+          ],
+          "clear_false_share": [
+            0.29777486910994766,
+            0.29777486910994766,
+            0.29777486910994766
+          ],
+          "real_recall": [
+            0.23055555555555557,
+            0.23055555555555557,
+            0.23055555555555557
+          ],
+          "plant_recall": null
+        }
+      }
+    },
+    {
+      "search": "random_shared",
+      "budget": 2000,
+      "mode": "strict",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 11.875833333333333,
+        "claims_per_audit": 5.0408333333333335,
+        "false_per_audit": 1.4566666666666666,
+        "real_found_per_audit": 3.584166666666667,
+        "used_per_audit": 2000.0,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.2889733840304182,
+          0.2564822460776218,
+          0.32996972754793136
+        ],
+        "clear_false_share": [
+          0.039180029756984626,
+          0.03126510878323932,
+          0.045889732585011556
+        ],
+        "real_recall": [
+          0.22636842105263158,
+          0.21786458333333333,
+          0.23628115942028982
+        ],
+        "plant_recall": [
+          0.6094444444444445,
+          0.5811111111111111,
+          0.6311111111111111
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 7.225,
+          "claims_per_audit": 1.73,
+          "false_per_audit": 1.345,
+          "real_found_per_audit": 0.385,
+          "used_per_audit": 2000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.7774566473988439,
+            0.7774566473988439,
+            0.7774566473988439
+          ],
+          "clear_false_share": [
+            0.13872832369942195,
+            0.13872832369942195,
+            0.13872832369942195
+          ],
+          "real_recall": [
+            0.09625,
+            0.09625,
+            0.09625
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 8.03,
+          "claims_per_audit": 1.785,
+          "false_per_audit": 1.275,
+          "real_found_per_audit": 0.51,
+          "used_per_audit": 2000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.7142857142857143,
+            0.7142857142857143,
+            0.7142857142857143
+          ],
+          "clear_false_share": [
+            0.1400560224089636,
+            0.1400560224089636,
+            0.1400560224089636
+          ],
+          "real_recall": [
+            0.085,
+            0.085,
+            0.085
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 7.64,
+          "claims_per_audit": 1.945,
+          "false_per_audit": 0.985,
+          "real_found_per_audit": 0.96,
+          "used_per_audit": 2000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.506426735218509,
+            0.506426735218509,
+            0.506426735218509
+          ],
+          "clear_false_share": [
+            0.10282776349614396,
+            0.10282776349614396,
+            0.10282776349614396
+          ],
+          "real_recall": [
+            0.10666666666666667,
+            0.10666666666666667,
+            0.10666666666666667
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.3038271211972851,
+          -0.3227205645758325,
+          -0.28445183530344464
+        ],
+        "clear_false_share": [
+          -0.1497891653872158,
+          -0.16389632554565442,
+          -0.13862876061558047
+        ],
+        "real_recall": [
+          -0.07905263157894735,
+          -0.08572115384615384,
+          -0.07321839080459772
+        ],
+        "plant_recall": [
+          -0.0022222222222222365,
+          -0.004722222222222294,
+          -0.0005555555555555314
+        ]
+      }
+    },
+    {
+      "search": "random_shared",
+      "budget": 2000,
+      "mode": "retest",
+      "search_share": 0.4,
+      "planted": {
+        "before_per_audit": 3.9425,
+        "claims_per_audit": 1.6766666666666665,
+        "false_per_audit": 0.2041666666666667,
+        "real_found_per_audit": 1.4725,
+        "used_per_audit": 1970.0225,
+        "retest_n_per_audit": 206.83,
+        "false_alarm_share": [
+          0.12176938369781312,
+          0.09375,
+          0.1515974667204022
+        ],
+        "clear_false_share": [
+          0.0014910536779324055,
+          0.0004780114722753346,
+          0.0026795284030010718
+        ],
+        "real_recall": [
+          0.093,
+          0.08910049767953103,
+          0.09887096774193549
+        ],
+        "plant_recall": [
+          0.24083333333333334,
+          0.22833333333333333,
+          0.25
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 2.49,
+          "claims_per_audit": 0.375,
+          "false_per_audit": 0.15,
+          "real_found_per_audit": 0.225,
+          "used_per_audit": 1888.435,
+          "retest_n_per_audit": 280.845,
+          "false_alarm_share": [
+            0.4,
+            0.4,
+            0.4
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.05625,
+            0.05625,
+            0.05625
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 2.79,
+          "claims_per_audit": 0.42,
+          "false_per_audit": 0.15,
+          "real_found_per_audit": 0.27,
+          "used_per_audit": 1854.145,
+          "retest_n_per_audit": 232.54,
+          "false_alarm_share": [
+            0.35714285714285715,
+            0.35714285714285715,
+            0.35714285714285715
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.045,
+            0.045,
+            0.045
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 2.575,
+          "claims_per_audit": 0.455,
+          "false_per_audit": 0.04,
+          "real_found_per_audit": 0.415,
+          "used_per_audit": 1882.55,
+          "retest_n_per_audit": 267.835,
+          "false_alarm_share": [
+            0.08791208791208792,
+            0.08791208791208792,
+            0.08791208791208792
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.04611111111111111,
+            0.04611111111111111,
+            0.04611111111111111
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.47103112152989024,
+          -0.5086915354428823,
+          -0.4328812859979214
+        ],
+        "clear_false_share": [
+          -0.187478141466268,
+          -0.20803053892167314,
+          -0.16964838897452175
+        ],
+        "real_recall": [
+          -0.21242105263157893,
+          -0.2171649484536083,
+          -0.20666666666666667
+        ],
+        "plant_recall": [
+          -0.37083333333333335,
+          -0.3858333333333333,
+          -0.35333333333333333
+        ]
+      }
+    },
+    {
+      "search": "random_shared",
+      "budget": 2000,
+      "mode": "retest",
+      "search_share": 0.6,
+      "planted": {
+        "before_per_audit": 6.531666666666666,
+        "claims_per_audit": 2.765833333333333,
+        "false_per_audit": 0.4716666666666666,
+        "real_found_per_audit": 2.2941666666666665,
+        "used_per_audit": 1995.9816666666666,
+        "retest_n_per_audit": 85.9875,
+        "false_alarm_share": [
+          0.17053329316059054,
+          0.14158239143367043,
+          0.2029325513196481
+        ],
+        "clear_false_share": [
+          0.005122024706236818,
+          0.0015479876160990713,
+          0.009412435824301199
+        ],
+        "real_recall": [
+          0.14489473684210527,
+          0.14055555555555554,
+          0.15047368421052632
+        ],
+        "plant_recall": [
+          0.3711111111111111,
+          0.3472222222222222,
+          0.38916666666666666
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 3.975,
+          "claims_per_audit": 0.62,
+          "false_per_audit": 0.31,
+          "real_found_per_audit": 0.31,
+          "used_per_audit": 1993.74,
+          "retest_n_per_audit": 153.4,
+          "false_alarm_share": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.0775,
+            0.0775,
+            0.0775
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 4.465,
+          "claims_per_audit": 0.795,
+          "false_per_audit": 0.325,
+          "real_found_per_audit": 0.47,
+          "used_per_audit": 1973.395,
+          "retest_n_per_audit": 125.565,
+          "false_alarm_share": [
+            0.4088050314465409,
+            0.4088050314465409,
+            0.4088050314465409
+          ],
+          "clear_false_share": [
+            0.012578616352201259,
+            0.012578616352201259,
+            0.012578616352201259
+          ],
+          "real_recall": [
+            0.07833333333333334,
+            0.07833333333333334,
+            0.07833333333333334
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 4.18,
+          "claims_per_audit": 0.865,
+          "false_per_audit": 0.17,
+          "real_found_per_audit": 0.695,
+          "used_per_audit": 1993.94,
+          "retest_n_per_audit": 134.44,
+          "false_alarm_share": [
+            0.19653179190751446,
+            0.19653179190751446,
+            0.19653179190751446
+          ],
+          "clear_false_share": [
+            0.011560693641618497,
+            0.011560693641618497,
+            0.011560693641618497
+          ],
+          "real_recall": [
+            0.07722222222222222,
+            0.07722222222222222,
+            0.07722222222222222
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.4222672120671128,
+          -0.4579100444935078,
+          -0.3844313953925951
+        ],
+        "clear_false_share": [
+          -0.1838471704379636,
+          -0.2031491805294067,
+          -0.16695361817793397
+        ],
+        "real_recall": [
+          -0.16052631578947366,
+          -0.16387755102040816,
+          -0.15655172413793103
+        ],
+        "plant_recall": [
+          -0.24055555555555558,
+          -0.24722222222222223,
+          -0.235
+        ]
+      }
+    },
+    {
+      "search": "random_shared",
+      "budget": 2000,
+      "mode": "retest",
+      "search_share": 0.8,
+      "planted": {
+        "before_per_audit": 9.225833333333334,
+        "claims_per_audit": 4.199166666666667,
+        "false_per_audit": 1.0516666666666667,
+        "real_found_per_audit": 3.1475,
+        "used_per_audit": 1995.3175,
+        "retest_n_per_audit": 30.183333333333334,
+        "false_alarm_share": [
+          0.2504465171661044,
+          0.21842610364683301,
+          0.28967842057364057
+        ],
+        "clear_false_share": [
+          0.020639015677713833,
+          0.012755618546264426,
+          0.028747433264887063
+        ],
+        "real_recall": [
+          0.19878947368421052,
+          0.1916304347826087,
+          0.20810526315789474
+        ],
+        "plant_recall": [
+          0.49916666666666665,
+          0.4747152777777778,
+          0.5233333333333333
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 5.57,
+          "claims_per_audit": 1.29,
+          "false_per_audit": 0.85,
+          "real_found_per_audit": 0.44,
+          "used_per_audit": 1994.78,
+          "retest_n_per_audit": 50.99,
+          "false_alarm_share": [
+            0.6589147286821705,
+            0.6589147286821705,
+            0.6589147286821705
+          ],
+          "clear_false_share": [
+            0.046511627906976744,
+            0.046511627906976744,
+            0.046511627906976744
+          ],
+          "real_recall": [
+            0.11,
+            0.11,
+            0.11
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 6.265,
+          "claims_per_audit": 1.45,
+          "false_per_audit": 0.825,
+          "real_found_per_audit": 0.625,
+          "used_per_audit": 1996.215,
+          "retest_n_per_audit": 47.24,
+          "false_alarm_share": [
+            0.5689655172413793,
+            0.5689655172413793,
+            0.5689655172413793
+          ],
+          "clear_false_share": [
+            0.06896551724137931,
+            0.06896551724137931,
+            0.06896551724137931
+          ],
+          "real_recall": [
+            0.10416666666666667,
+            0.10416666666666667,
+            0.10416666666666667
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 5.84,
+          "claims_per_audit": 1.585,
+          "false_per_audit": 0.625,
+          "real_found_per_audit": 0.96,
+          "used_per_audit": 1996.555,
+          "retest_n_per_audit": 48.325,
+          "false_alarm_share": [
+            0.3943217665615142,
+            0.3943217665615142,
+            0.3943217665615142
+          ],
+          "clear_false_share": [
+            0.05993690851735016,
+            0.05993690851735016,
+            0.05993690851735016
+          ],
+          "real_recall": [
+            0.10666666666666667,
+            0.10666666666666667,
+            0.10666666666666667
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.34235398806159895,
+          -0.3600818849368445,
+          -0.32375945689429264
+        ],
+        "clear_false_share": [
+          -0.16833017946648657,
+          -0.18416480921985953,
+          -0.15392177386369713
+        ],
+        "real_recall": [
+          -0.10663157894736841,
+          -0.11109999999999998,
+          -0.10151685393258428
+        ],
+        "plant_recall": [
+          -0.11250000000000004,
+          -0.12138888888888888,
+          -0.10499999999999998
+        ]
+      }
+    },
+    {
+      "search": "random_shared",
+      "budget": 4000,
+      "mode": "none",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 25.190833333333334,
+        "claims_per_audit": 25.190833333333334,
+        "false_per_audit": 14.933333333333332,
+        "real_found_per_audit": 10.2575,
+        "used_per_audit": 4000.0,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.5928082305071289,
+          0.5679896928897474,
+          0.6213729897976829
+        ],
+        "clear_false_share": [
+          0.1895199973535347,
+          0.17788286649690796,
+          0.20158179637613044
+        ],
+        "real_recall": [
+          0.6478421052631579,
+          0.6346039603960396,
+          0.6622395833333333
+        ],
+        "plant_recall": [
+          0.9586111111111111,
+          0.955,
+          0.9622222222222222
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 15.375,
+          "claims_per_audit": 15.375,
+          "false_per_audit": 13.28,
+          "real_found_per_audit": 2.095,
+          "used_per_audit": 4000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.863739837398374,
+            0.863739837398374,
+            0.863739837398374
+          ],
+          "clear_false_share": [
+            0.29788617886178864,
+            0.29788617886178864,
+            0.29788617886178864
+          ],
+          "real_recall": [
+            0.52375,
+            0.52375,
+            0.52375
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 16.345,
+          "claims_per_audit": 16.345,
+          "false_per_audit": 13.77,
+          "real_found_per_audit": 2.575,
+          "used_per_audit": 4000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8424594677271336,
+            0.8424594677271336,
+            0.8424594677271336
+          ],
+          "clear_false_share": [
+            0.29917405934536556,
+            0.29917405934536556,
+            0.29917405934536556
+          ],
+          "real_recall": [
+            0.42916666666666664,
+            0.42916666666666664,
+            0.42916666666666664
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 16.945,
+          "claims_per_audit": 16.945,
+          "false_per_audit": 12.095,
+          "real_found_per_audit": 4.85,
+          "used_per_audit": 4000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.7137798760696371,
+            0.7137798760696371,
+            0.7137798760696371
+          ],
+          "clear_false_share": [
+            0.30717025671289466,
+            0.30717025671289466,
+            0.30717025671289466
+          ],
+          "real_recall": [
+            0.5388888888888889,
+            0.5388888888888889,
+            0.5388888888888889
+          ],
+          "plant_recall": null
+        }
+      }
+    },
+    {
+      "search": "random_shared",
+      "budget": 4000,
+      "mode": "strict",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 25.190833333333334,
+        "claims_per_audit": 10.794166666666667,
+        "false_per_audit": 3.1558333333333333,
+        "real_found_per_audit": 7.638333333333334,
+        "used_per_audit": 4000.0,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.2923647031575697,
+          0.26876022753837764,
+          0.3186243217363549
+        ],
+        "clear_false_share": [
+          0.037829074345711415,
+          0.031826568265682656,
+          0.04446102200671391
+        ],
+        "real_recall": [
+          0.482421052631579,
+          0.46180952380952384,
+          0.5043406593406593
+        ],
+        "plant_recall": [
+          0.9569444444444445,
+          0.9508333333333333,
+          0.9616666666666667
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 15.375,
+          "claims_per_audit": 3.58,
+          "false_per_audit": 2.645,
+          "real_found_per_audit": 0.935,
+          "used_per_audit": 4000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.7388268156424581,
+            0.7388268156424581,
+            0.7388268156424581
+          ],
+          "clear_false_share": [
+            0.13687150837988826,
+            0.13687150837988826,
+            0.13687150837988826
+          ],
+          "real_recall": [
+            0.23375,
+            0.23375,
+            0.23375
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 16.345,
+          "claims_per_audit": 3.425,
+          "false_per_audit": 2.425,
+          "real_found_per_audit": 1.0,
+          "used_per_audit": 4000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.708029197080292,
+            0.708029197080292,
+            0.708029197080292
+          ],
+          "clear_false_share": [
+            0.11824817518248175,
+            0.11824817518248175,
+            0.11824817518248175
+          ],
+          "real_recall": [
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 16.945,
+          "claims_per_audit": 4.05,
+          "false_per_audit": 1.845,
+          "real_found_per_audit": 2.205,
+          "used_per_audit": 4000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.45555555555555555,
+            0.45555555555555555,
+            0.45555555555555555
+          ],
+          "clear_false_share": [
+            0.10617283950617284,
+            0.10617283950617284,
+            0.10617283950617284
+          ],
+          "real_recall": [
+            0.245,
+            0.245,
+            0.245
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.30044352734955926,
+          -0.3117808422461842,
+          -0.28856978718694926
+        ],
+        "clear_false_share": [
+          -0.15169092300782328,
+          -0.16065514442703385,
+          -0.1444095899188605
+        ],
+        "real_recall": [
+          -0.1654210526315789,
+          -0.17566666666666664,
+          -0.15442528735632183
+        ],
+        "plant_recall": [
+          -0.0016666666666665941,
+          -0.004444444444444473,
+          0.0
+        ]
+      }
+    },
+    {
+      "search": "random_shared",
+      "budget": 4000,
+      "mode": "retest",
+      "search_share": 0.4,
+      "planted": {
+        "before_per_audit": 9.295,
+        "claims_per_audit": 3.89,
+        "false_per_audit": 0.48333333333333334,
+        "real_found_per_audit": 3.4066666666666667,
+        "used_per_audit": 3994.873333333333,
+        "retest_n_per_audit": 180.1225,
+        "false_alarm_share": [
+          0.12425021422450729,
+          0.10511727078891259,
+          0.14874591057797165
+        ],
+        "clear_false_share": [
+          0.001713796058269066,
+          0.0,
+          0.005106382978723404
+        ],
+        "real_recall": [
+          0.2151578947368421,
+          0.20205882352941176,
+          0.2308090175953079
+        ],
+        "plant_recall": [
+          0.4955555555555556,
+          0.4791666666666667,
+          0.5138888888888888
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 5.915,
+          "claims_per_audit": 0.81,
+          "false_per_audit": 0.275,
+          "real_found_per_audit": 0.535,
+          "used_per_audit": 3941.885,
+          "retest_n_per_audit": 273.095,
+          "false_alarm_share": [
+            0.3395061728395062,
+            0.3395061728395062,
+            0.3395061728395062
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.13375,
+            0.13375,
+            0.13375
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 5.815,
+          "claims_per_audit": 0.685,
+          "false_per_audit": 0.21,
+          "real_found_per_audit": 0.475,
+          "used_per_audit": 3931.28,
+          "retest_n_per_audit": 275.255,
+          "false_alarm_share": [
+            0.30656934306569344,
+            0.30656934306569344,
+            0.30656934306569344
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.07916666666666666,
+            0.07916666666666666,
+            0.07916666666666666
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 6.275,
+          "claims_per_audit": 1.08,
+          "false_per_audit": 0.085,
+          "real_found_per_audit": 0.995,
+          "used_per_audit": 3965.86,
+          "retest_n_per_audit": 257.255,
+          "false_alarm_share": [
+            0.0787037037037037,
+            0.0787037037037037,
+            0.0787037037037037
+          ],
+          "clear_false_share": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "real_recall": [
+            0.11055555555555556,
+            0.11055555555555556,
+            0.11055555555555556
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.46855801628262167,
+          -0.5030988235398116,
+          -0.4404770726870093
+        ],
+        "clear_false_share": [
+          -0.18780620129526562,
+          -0.2002173989921366,
+          -0.17718699675423027
+        ],
+        "real_recall": [
+          -0.4326842105263158,
+          -0.4414893617021277,
+          -0.4247777777777778
+        ],
+        "plant_recall": [
+          -0.4630555555555555,
+          -0.47944444444444445,
+          -0.44472222222222224
+        ]
+      }
+    },
+    {
+      "search": "random_shared",
+      "budget": 4000,
+      "mode": "retest",
+      "search_share": 0.6,
+      "planted": {
+        "before_per_audit": 14.5125,
+        "claims_per_audit": 6.243333333333334,
+        "false_per_audit": 1.0458333333333334,
+        "real_found_per_audit": 5.1975,
+        "used_per_audit": 3992.253333333333,
+        "retest_n_per_audit": 80.13083333333333,
+        "false_alarm_share": [
+          0.1675120128136679,
+          0.14966622162883844,
+          0.18783249215659528
+        ],
+        "clear_false_share": [
+          0.0034703683929524828,
+          0.001098901098901099,
+          0.006856540084388186
+        ],
+        "real_recall": [
+          0.32826315789473687,
+          0.31074257425742574,
+          0.34896739130434784
+        ],
+        "plant_recall": [
+          0.7111111111111111,
+          0.6969444444444445,
+          0.7275
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 9.08,
+          "claims_per_audit": 1.605,
+          "false_per_audit": 0.84,
+          "real_found_per_audit": 0.765,
+          "used_per_audit": 3992.72,
+          "retest_n_per_audit": 125.925,
+          "false_alarm_share": [
+            0.5233644859813084,
+            0.5233644859813084,
+            0.5233644859813084
+          ],
+          "clear_false_share": [
+            0.006230529595015576,
+            0.006230529595015576,
+            0.006230529595015576
+          ],
+          "real_recall": [
+            0.19125,
+            0.19125,
+            0.19125
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 9.385,
+          "claims_per_audit": 1.47,
+          "false_per_audit": 0.69,
+          "real_found_per_audit": 0.78,
+          "used_per_audit": 3994.84,
+          "retest_n_per_audit": 123.045,
+          "false_alarm_share": [
+            0.46938775510204084,
+            0.46938775510204084,
+            0.46938775510204084
+          ],
+          "clear_false_share": [
+            0.003401360544217687,
+            0.003401360544217687,
+            0.003401360544217687
+          ],
+          "real_recall": [
+            0.13,
+            0.13,
+            0.13
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 9.9,
+          "claims_per_audit": 1.945,
+          "false_per_audit": 0.265,
+          "real_found_per_audit": 1.68,
+          "used_per_audit": 3994.955,
+          "retest_n_per_audit": 112.435,
+          "false_alarm_share": [
+            0.13624678663239073,
+            0.13624678663239073,
+            0.13624678663239073
+          ],
+          "clear_false_share": [
+            0.005141388174807198,
+            0.005141388174807198,
+            0.005141388174807198
+          ],
+          "real_recall": [
+            0.18666666666666668,
+            0.18666666666666668,
+            0.18666666666666668
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.42529621769346104,
+          -0.44764908744846593,
+          -0.4042007532155323
+        ],
+        "clear_false_share": [
+          -0.18604962896058222,
+          -0.19850880991970193,
+          -0.17522870579674174
+        ],
+        "real_recall": [
+          -0.319578947368421,
+          -0.3318181818181818,
+          -0.307191011235955
+        ],
+        "plant_recall": [
+          -0.24749999999999994,
+          -0.26194444444444454,
+          -0.2302777777777778
+        ]
+      }
+    },
+    {
+      "search": "random_shared",
+      "budget": 4000,
+      "mode": "retest",
+      "search_share": 0.8,
+      "planted": {
+        "before_per_audit": 19.863333333333333,
+        "claims_per_audit": 9.1425,
+        "false_per_audit": 2.3133333333333335,
+        "real_found_per_audit": 6.829166666666667,
+        "used_per_audit": 3988.458333333333,
+        "retest_n_per_audit": 30.3075,
+        "false_alarm_share": [
+          0.2530307173457296,
+          0.23059532780708364,
+          0.27662504590525155
+        ],
+        "clear_false_share": [
+          0.019505970285297602,
+          0.014666186791434227,
+          0.02403073074861533
+        ],
+        "real_recall": [
+          0.4313157894736842,
+          0.4124441613278975,
+          0.45418478260869566
+        ],
+        "plant_recall": [
+          0.8566666666666667,
+          0.8475,
+          0.8647222222222222
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 12.38,
+          "claims_per_audit": 2.785,
+          "false_per_audit": 1.725,
+          "real_found_per_audit": 1.06,
+          "used_per_audit": 3994.25,
+          "retest_n_per_audit": 46.44,
+          "false_alarm_share": [
+            0.6193895870736086,
+            0.6193895870736086,
+            0.6193895870736086
+          ],
+          "clear_false_share": [
+            0.026929982046678635,
+            0.026929982046678635,
+            0.026929982046678635
+          ],
+          "real_recall": [
+            0.265,
+            0.265,
+            0.265
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 12.755,
+          "claims_per_audit": 2.795,
+          "false_per_audit": 1.645,
+          "real_found_per_audit": 1.15,
+          "used_per_audit": 3994.47,
+          "retest_n_per_audit": 45.675,
+          "false_alarm_share": [
+            0.5885509838998211,
+            0.5885509838998211,
+            0.5885509838998211
+          ],
+          "clear_false_share": [
+            0.03398926654740608,
+            0.03398926654740608,
+            0.03398926654740608
+          ],
+          "real_recall": [
+            0.19166666666666668,
+            0.19166666666666668,
+            0.19166666666666668
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 13.53,
+          "claims_per_audit": 3.21,
+          "false_per_audit": 1.015,
+          "real_found_per_audit": 2.195,
+          "used_per_audit": 3993.94,
+          "retest_n_per_audit": 42.355,
+          "false_alarm_share": [
+            0.3161993769470405,
+            0.3161993769470405,
+            0.3161993769470405
+          ],
+          "clear_false_share": [
+            0.04672897196261682,
+            0.04672897196261682,
+            0.04672897196261682
+          ],
+          "real_recall": [
+            0.24388888888888888,
+            0.24388888888888888,
+            0.24388888888888888
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.3397775131613993,
+          -0.3590752128559586,
+          -0.32142548786072933
+        ],
+        "clear_false_share": [
+          -0.1700140270682371,
+          -0.1785928752518228,
+          -0.16285213057836856
+        ],
+        "real_recall": [
+          -0.21652631578947368,
+          -0.22864583333333333,
+          -0.20337078651685386
+        ],
+        "plant_recall": [
+          -0.1019444444444444,
+          -0.10999999999999999,
+          -0.09416666666666662
+        ]
+      }
+    },
+    {
+      "search": "grid",
+      "budget": 1000,
+      "mode": "none",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 62.75666666666667,
+        "claims_per_audit": 62.75666666666667,
+        "false_per_audit": 50.36083333333333,
+        "real_found_per_audit": 12.395833333333332,
+        "used_per_audit": 1000.0,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.802477824401126,
+          0.7881520060718679,
+          0.8156854820116706
+        ],
+        "clear_false_share": [
+          0.5226005205290275,
+          0.5081192244004059,
+          0.5353861077247761
+        ],
+        "real_recall": [
+          0.7828947368421053,
+          0.7685148514851485,
+          0.7989130434782609
+        ],
+        "plant_recall": [
+          0.9991666666666666,
+          0.9975,
+          1.0
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 50.45,
+          "claims_per_audit": 50.45,
+          "false_per_audit": 47.92,
+          "real_found_per_audit": 2.53,
+          "used_per_audit": 1000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.9498513379583746,
+            0.9498513379583746,
+            0.9498513379583746
+          ],
+          "clear_false_share": [
+            0.6354806739345887,
+            0.6354806739345887,
+            0.6354806739345887
+          ],
+          "real_recall": [
+            0.6325,
+            0.6325,
+            0.6325
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 55.455,
+          "claims_per_audit": 55.455,
+          "false_per_audit": 51.805,
+          "real_found_per_audit": 3.65,
+          "used_per_audit": 1000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.9341808673699395,
+            0.9341808673699395,
+            0.9341808673699395
+          ],
+          "clear_false_share": [
+            0.6325849788116491,
+            0.6325849788116491,
+            0.6325849788116491
+          ],
+          "real_recall": [
+            0.6083333333333333,
+            0.6083333333333333,
+            0.6083333333333333
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 52.39,
+          "claims_per_audit": 52.39,
+          "false_per_audit": 46.65,
+          "real_found_per_audit": 5.74,
+          "used_per_audit": 1000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8904371063179997,
+            0.8904371063179997,
+            0.8904371063179997
+          ],
+          "clear_false_share": [
+            0.6437297194121016,
+            0.6437297194121016,
+            0.6437297194121016
+          ],
+          "real_recall": [
+            0.6377777777777778,
+            0.6377777777777778,
+            0.6377777777777778
+          ],
+          "plant_recall": null
+        }
+      }
+    },
+    {
+      "search": "grid",
+      "budget": 1000,
+      "mode": "strict",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 62.75666666666667,
+        "claims_per_audit": 16.4175,
+        "false_per_audit": 8.258333333333333,
+        "real_found_per_audit": 8.159166666666666,
+        "used_per_audit": 1000.0,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.5030201512613572,
+          0.4878085566336534,
+          0.5198915480473435
+        ],
+        "clear_false_share": [
+          0.2233896756509822,
+          0.2100518134715026,
+          0.23581286433162274
+        ],
+        "real_recall": [
+          0.5153157894736842,
+          0.48428571428571426,
+          0.5436206896551724
+        ],
+        "plant_recall": [
+          0.9808333333333333,
+          0.9697222222222223,
+          0.9897222222222222
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 50.45,
+          "claims_per_audit": 8.62,
+          "false_per_audit": 7.695,
+          "real_found_per_audit": 0.925,
+          "used_per_audit": 1000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.892691415313225,
+            0.892691415313225,
+            0.892691415313225
+          ],
+          "clear_false_share": [
+            0.4228538283062645,
+            0.4228538283062645,
+            0.4228538283062645
+          ],
+          "real_recall": [
+            0.23125,
+            0.23125,
+            0.23125
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 55.455,
+          "claims_per_audit": 9.975,
+          "false_per_audit": 8.675,
+          "real_found_per_audit": 1.3,
+          "used_per_audit": 1000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8696741854636592,
+            0.8696741854636592,
+            0.8696741854636592
+          ],
+          "clear_false_share": [
+            0.42255639097744363,
+            0.42255639097744363,
+            0.42255639097744363
+          ],
+          "real_recall": [
+            0.21666666666666667,
+            0.21666666666666667,
+            0.21666666666666667
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 52.39,
+          "claims_per_audit": 8.93,
+          "false_per_audit": 6.74,
+          "real_found_per_audit": 2.19,
+          "used_per_audit": 1000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.7547592385218365,
+            0.7547592385218365,
+            0.7547592385218365
+          ],
+          "clear_false_share": [
+            0.3997760358342665,
+            0.3997760358342665,
+            0.3997760358342665
+          ],
+          "real_recall": [
+            0.24333333333333335,
+            0.24333333333333335,
+            0.24333333333333335
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.2994576731397688,
+          -0.309796120765118,
+          -0.2899778963216667
+        ],
+        "clear_false_share": [
+          -0.2992108448780453,
+          -0.3115865094849131,
+          -0.2902454663775452
+        ],
+        "real_recall": [
+          -0.26757894736842114,
+          -0.2883173076923077,
+          -0.24895103670495947
+        ],
+        "plant_recall": [
+          -0.018333333333333313,
+          -0.02777777777777779,
+          -0.01027777777777783
+        ]
+      }
+    },
+    {
+      "search": "grid",
+      "budget": 1000,
+      "mode": "retest",
+      "search_share": 0.4,
+      "planted": {
+        "before_per_audit": 23.0825,
+        "claims_per_audit": 8.05,
+        "false_per_audit": 1.9041666666666666,
+        "real_found_per_audit": 6.145833333333334,
+        "used_per_audit": 988.105,
+        "retest_n_per_audit": 31.191666666666666,
+        "false_alarm_share": [
+          0.2365424430641822,
+          0.21734104046242775,
+          0.2545380379359576
+        ],
+        "clear_false_share": [
+          0.03975155279503106,
+          0.032470826991374935,
+          0.046314899016601456
+        ],
+        "real_recall": [
+          0.3881578947368421,
+          0.35558823529411765,
+          0.4198235294117647
+        ],
+        "plant_recall": [
+          0.8122222222222222,
+          0.7788888888888889,
+          0.8425
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 15.63,
+          "claims_per_audit": 2.005,
+          "false_per_audit": 1.44,
+          "real_found_per_audit": 0.565,
+          "used_per_audit": 991.77,
+          "retest_n_per_audit": 54.89,
+          "false_alarm_share": [
+            0.7182044887780549,
+            0.7182044887780549,
+            0.7182044887780549
+          ],
+          "clear_false_share": [
+            0.10473815461346633,
+            0.10473815461346633,
+            0.10473815461346633
+          ],
+          "real_recall": [
+            0.14125,
+            0.14125,
+            0.14125
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 18.215,
+          "claims_per_audit": 2.365,
+          "false_per_audit": 1.505,
+          "real_found_per_audit": 0.86,
+          "used_per_audit": 990.33,
+          "retest_n_per_audit": 45.35,
+          "false_alarm_share": [
+            0.6363636363636364,
+            0.6363636363636364,
+            0.6363636363636364
+          ],
+          "clear_false_share": [
+            0.12896405919661733,
+            0.12896405919661733,
+            0.12896405919661733
+          ],
+          "real_recall": [
+            0.14333333333333334,
+            0.14333333333333334,
+            0.14333333333333334
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 16.94,
+          "claims_per_audit": 2.23,
+          "false_per_audit": 1.03,
+          "real_found_per_audit": 1.2,
+          "used_per_audit": 991.225,
+          "retest_n_per_audit": 46.43,
+          "false_alarm_share": [
+            0.4618834080717489,
+            0.4618834080717489,
+            0.4618834080717489
+          ],
+          "clear_false_share": [
+            0.12331838565022421,
+            0.12331838565022421,
+            0.12331838565022421
+          ],
+          "real_recall": [
+            0.13333333333333333,
+            0.13333333333333333,
+            0.13333333333333333
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.5659353813369439,
+          -0.5831609647523927,
+          -0.5510301747488568
+        ],
+        "clear_false_share": [
+          -0.48284896773399644,
+          -0.4938462214925509,
+          -0.47305306546486936
+        ],
+        "real_recall": [
+          -0.3947368421052632,
+          -0.4173529411764706,
+          -0.37073863636363635
+        ],
+        "plant_recall": [
+          -0.18694444444444447,
+          -0.2180625,
+          -0.15749999999999997
+        ]
+      }
+    },
+    {
+      "search": "grid",
+      "budget": 1000,
+      "mode": "retest",
+      "search_share": 0.6,
+      "planted": {
+        "before_per_audit": 39.10916666666667,
+        "claims_per_audit": 8.5675,
+        "false_per_audit": 2.1058333333333334,
+        "real_found_per_audit": 6.461666666666666,
+        "used_per_audit": 997.3725,
+        "retest_n_per_audit": 20.09916666666667,
+        "false_alarm_share": [
+          0.24579321077716176,
+          0.22660434316876035,
+          0.2663216560509554
+        ],
+        "clear_false_share": [
+          0.04950880264565704,
+          0.04035664007508212,
+          0.05674740484429066
+        ],
+        "real_recall": [
+          0.40810526315789475,
+          0.3761764705882353,
+          0.4431868131868132
+        ],
+        "plant_recall": [
+          0.8572222222222222,
+          0.8163888888888889,
+          0.8991666666666667
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 29.71,
+          "claims_per_audit": 3.51,
+          "false_per_audit": 2.73,
+          "real_found_per_audit": 0.78,
+          "used_per_audit": 995.82,
+          "retest_n_per_audit": 20.93,
+          "false_alarm_share": [
+            0.7777777777777778,
+            0.7777777777777778,
+            0.7777777777777778
+          ],
+          "clear_false_share": [
+            0.18945868945868946,
+            0.18945868945868946,
+            0.18945868945868946
+          ],
+          "real_recall": [
+            0.195,
+            0.195,
+            0.195
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 33.035,
+          "claims_per_audit": 3.45,
+          "false_per_audit": 2.365,
+          "real_found_per_audit": 1.085,
+          "used_per_audit": 996.415,
+          "retest_n_per_audit": 20.85,
+          "false_alarm_share": [
+            0.6855072463768116,
+            0.6855072463768116,
+            0.6855072463768116
+          ],
+          "clear_false_share": [
+            0.1608695652173913,
+            0.1608695652173913,
+            0.1608695652173913
+          ],
+          "real_recall": [
+            0.18083333333333335,
+            0.18083333333333335,
+            0.18083333333333335
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 30.38,
+          "claims_per_audit": 3.87,
+          "false_per_audit": 2.05,
+          "real_found_per_audit": 1.82,
+          "used_per_audit": 995.805,
+          "retest_n_per_audit": 21.02,
+          "false_alarm_share": [
+            0.5297157622739018,
+            0.5297157622739018,
+            0.5297157622739018
+          ],
+          "clear_false_share": [
+            0.1937984496124031,
+            0.1937984496124031,
+            0.1937984496124031
+          ],
+          "real_recall": [
+            0.20222222222222222,
+            0.20222222222222222,
+            0.20222222222222222
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.5566846136239643,
+          -0.5685799201067806,
+          -0.5444083791378823
+        ],
+        "clear_false_share": [
+          -0.47309171788337046,
+          -0.48210626795475087,
+          -0.4647322602511397
+        ],
+        "real_recall": [
+          -0.37478947368421056,
+          -0.40090000000000003,
+          -0.34686046511627905
+        ],
+        "plant_recall": [
+          -0.14194444444444443,
+          -0.18222222222222217,
+          -0.1002777777777778
+        ]
+      }
+    },
+    {
+      "search": "grid",
+      "budget": 1000,
+      "mode": "retest",
+      "search_share": 0.8,
+      "planted": {
+        "before_per_audit": 51.99666666666667,
+        "claims_per_audit": 5.504166666666666,
+        "false_per_audit": 0.7141666666666667,
+        "real_found_per_audit": 4.79,
+        "used_per_audit": 990.4483333333333,
+        "retest_n_per_audit": 20.448333333333334,
+        "false_alarm_share": [
+          0.12975018925056775,
+          0.1115192477225977,
+          0.14768901132537496
+        ],
+        "clear_false_share": [
+          0.018925056775170326,
+          0.014138438880706922,
+          0.02332003682111077
+        ],
+        "real_recall": [
+          0.3025263157894737,
+          0.2640686274509804,
+          0.33611111111111114
+        ],
+        "plant_recall": [
+          0.7630555555555556,
+          0.7186111111111111,
+          0.7983333333333333
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 40.69,
+          "claims_per_audit": 1.765,
+          "false_per_audit": 1.375,
+          "real_found_per_audit": 0.39,
+          "used_per_audit": 990.27,
+          "retest_n_per_audit": 20.285,
+          "false_alarm_share": [
+            0.7790368271954674,
+            0.7790368271954674,
+            0.7790368271954674
+          ],
+          "clear_false_share": [
+            0.1954674220963173,
+            0.1954674220963173,
+            0.1954674220963173
+          ],
+          "real_recall": [
+            0.0975,
+            0.0975,
+            0.0975
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 45.61,
+          "claims_per_audit": 1.745,
+          "false_per_audit": 1.195,
+          "real_found_per_audit": 0.55,
+          "used_per_audit": 990.22,
+          "retest_n_per_audit": 20.22,
+          "false_alarm_share": [
+            0.6848137535816619,
+            0.6848137535816619,
+            0.6848137535816619
+          ],
+          "clear_false_share": [
+            0.10601719197707736,
+            0.10601719197707736,
+            0.10601719197707736
+          ],
+          "real_recall": [
+            0.09166666666666666,
+            0.09166666666666666,
+            0.09166666666666666
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 42.42,
+          "claims_per_audit": 1.815,
+          "false_per_audit": 0.855,
+          "real_found_per_audit": 0.96,
+          "used_per_audit": 990.3,
+          "retest_n_per_audit": 20.3,
+          "false_alarm_share": [
+            0.47107438016528924,
+            0.47107438016528924,
+            0.47107438016528924
+          ],
+          "clear_false_share": [
+            0.15151515151515152,
+            0.15151515151515152,
+            0.15151515151515152
+          ],
+          "real_recall": [
+            0.10666666666666667,
+            0.10666666666666667,
+            0.10666666666666667
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.6727276351505582,
+          -0.6906817942193754,
+          -0.6526682628348991
+        ],
+        "clear_false_share": [
+          -0.5036754637538572,
+          -0.5166324755805307,
+          -0.49156768325092776
+        ],
+        "real_recall": [
+          -0.4803684210526316,
+          -0.5088725490196078,
+          -0.4527272727272727
+        ],
+        "plant_recall": [
+          -0.23611111111111105,
+          -0.27888888888888896,
+          -0.20166666666666666
+        ]
+      }
+    },
+    {
+      "search": "grid",
+      "budget": 2000,
+      "mode": "none",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 37.888333333333335,
+        "claims_per_audit": 37.888333333333335,
+        "false_per_audit": 26.016666666666666,
+        "real_found_per_audit": 11.871666666666668,
+        "used_per_audit": 2000.0,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.6866669599260986,
+          0.6644433266997616,
+          0.7080587275693312
+        ],
+        "clear_false_share": [
+          0.3413759732547398,
+          0.3273680484891386,
+          0.3558389813992768
+        ],
+        "real_recall": [
+          0.7497894736842106,
+          0.7358653846153846,
+          0.7656179775280899
+        ],
+        "plant_recall": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 25.245,
+          "claims_per_audit": 25.245,
+          "false_per_audit": 23.165,
+          "real_found_per_audit": 2.08,
+          "used_per_audit": 2000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.9176074470192117,
+            0.9176074470192117,
+            0.9176074470192117
+          ],
+          "clear_false_share": [
+            0.48366013071895425,
+            0.48366013071895425,
+            0.48366013071895425
+          ],
+          "real_recall": [
+            0.52,
+            0.52,
+            0.52
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 28.725,
+          "claims_per_audit": 28.725,
+          "false_per_audit": 25.78,
+          "real_found_per_audit": 2.945,
+          "used_per_audit": 2000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8974760661444735,
+            0.8974760661444735,
+            0.8974760661444735
+          ],
+          "clear_false_share": [
+            0.4725848563968668,
+            0.4725848563968668,
+            0.4725848563968668
+          ],
+          "real_recall": [
+            0.49083333333333334,
+            0.49083333333333334,
+            0.49083333333333334
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 26.71,
+          "claims_per_audit": 26.71,
+          "false_per_audit": 21.575,
+          "real_found_per_audit": 5.135,
+          "used_per_audit": 2000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8077499064020965,
+            0.8077499064020965,
+            0.8077499064020965
+          ],
+          "clear_false_share": [
+            0.4601272931486335,
+            0.4601272931486335,
+            0.4601272931486335
+          ],
+          "real_recall": [
+            0.5705555555555556,
+            0.5705555555555556,
+            0.5705555555555556
+          ],
+          "plant_recall": null
+        }
+      }
+    },
+    {
+      "search": "grid",
+      "budget": 2000,
+      "mode": "strict",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 37.888333333333335,
+        "claims_per_audit": 16.08416666666667,
+        "false_per_audit": 7.108333333333333,
+        "real_found_per_audit": 8.975833333333334,
+        "used_per_audit": 2000.0,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.4419460131599399,
+          0.42097151360544216,
+          0.46914092914611993
+        ],
+        "clear_false_share": [
+          0.1430495829231646,
+          0.13333676145420886,
+          0.15234155558960216
+        ],
+        "real_recall": [
+          0.5668947368421052,
+          0.5410784313725491,
+          0.591685393258427
+        ],
+        "plant_recall": [
+          0.9988888888888889,
+          0.9972222222222222,
+          1.0
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 25.245,
+          "claims_per_audit": 7.06,
+          "false_per_audit": 6.015,
+          "real_found_per_audit": 1.045,
+          "used_per_audit": 2000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8519830028328612,
+            0.8519830028328612,
+            0.8519830028328612
+          ],
+          "clear_false_share": [
+            0.29249291784702547,
+            0.29249291784702547,
+            0.29249291784702547
+          ],
+          "real_recall": [
+            0.26125,
+            0.26125,
+            0.26125
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 28.725,
+          "claims_per_audit": 8.24,
+          "false_per_audit": 6.76,
+          "real_found_per_audit": 1.48,
+          "used_per_audit": 2000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8203883495145631,
+            0.8203883495145631,
+            0.8203883495145631
+          ],
+          "clear_false_share": [
+            0.30279126213592233,
+            0.30279126213592233,
+            0.30279126213592233
+          ],
+          "real_recall": [
+            0.24666666666666667,
+            0.24666666666666667,
+            0.24666666666666667
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 26.71,
+          "claims_per_audit": 7.955,
+          "false_per_audit": 5.42,
+          "real_found_per_audit": 2.535,
+          "used_per_audit": 2000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.6813324952859836,
+            0.6813324952859836,
+            0.6813324952859836
+          ],
+          "clear_false_share": [
+            0.3079824010056568,
+            0.3079824010056568,
+            0.3079824010056568
+          ],
+          "real_recall": [
+            0.2816666666666667,
+            0.2816666666666667,
+            0.2816666666666667
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.2447209467661587,
+          -0.25763510736595274,
+          -0.2333895124908112
+        ],
+        "clear_false_share": [
+          -0.19832639033157518,
+          -0.21103402788801465,
+          -0.18735872906599707
+        ],
+        "real_recall": [
+          -0.18289473684210533,
+          -0.1966826923076923,
+          -0.17147727272727276
+        ],
+        "plant_recall": [
+          -0.0011111111111110628,
+          -0.002777777777777768,
+          0.0
+        ]
+      }
+    },
+    {
+      "search": "grid",
+      "budget": 2000,
+      "mode": "retest",
+      "search_share": 0.4,
+      "planted": {
+        "before_per_audit": 53.56583333333333,
+        "claims_per_audit": 14.370833333333332,
+        "false_per_audit": 5.081666666666667,
+        "real_found_per_audit": 9.289166666666667,
+        "used_per_audit": 1982.0241666666666,
+        "retest_n_per_audit": 22.433333333333334,
+        "false_alarm_share": [
+          0.3536097419541896,
+          0.3256553262688232,
+          0.38436711460595036
+        ],
+        "clear_false_share": [
+          0.07248477819657873,
+          0.06380851564337803,
+          0.07944355024143482
+        ],
+        "real_recall": [
+          0.5866842105263158,
+          0.5603823120832492,
+          0.6191304347826087
+        ],
+        "plant_recall": [
+          0.98,
+          0.9744444444444444,
+          0.9844444444444445
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 40.58,
+          "claims_per_audit": 5.345,
+          "false_per_audit": 4.03,
+          "real_found_per_audit": 1.315,
+          "used_per_audit": 1982.955,
+          "retest_n_per_audit": 27.75,
+          "false_alarm_share": [
+            0.7539756782039289,
+            0.7539756782039289,
+            0.7539756782039289
+          ],
+          "clear_false_share": [
+            0.13751169317118803,
+            0.13751169317118803,
+            0.13751169317118803
+          ],
+          "real_recall": [
+            0.32875,
+            0.32875,
+            0.32875
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 45.66,
+          "claims_per_audit": 5.955,
+          "false_per_audit": 4.22,
+          "real_found_per_audit": 1.735,
+          "used_per_audit": 1982.365,
+          "retest_n_per_audit": 25.325,
+          "false_alarm_share": [
+            0.7086481947942905,
+            0.7086481947942905,
+            0.7086481947942905
+          ],
+          "clear_false_share": [
+            0.13014273719563393,
+            0.13014273719563393,
+            0.13014273719563393
+          ],
+          "real_recall": [
+            0.2891666666666667,
+            0.2891666666666667,
+            0.2891666666666667
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 41.66,
+          "claims_per_audit": 5.675,
+          "false_per_audit": 2.97,
+          "real_found_per_audit": 2.705,
+          "used_per_audit": 1981.325,
+          "retest_n_per_audit": 27.0,
+          "false_alarm_share": [
+            0.5233480176211454,
+            0.5233480176211454,
+            0.5233480176211454
+          ],
+          "clear_false_share": [
+            0.1303964757709251,
+            0.1303964757709251,
+            0.1303964757709251
+          ],
+          "real_recall": [
+            0.3005555555555556,
+            0.3005555555555556,
+            0.3005555555555556
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.333057217971909,
+          -0.3512351295054747,
+          -0.3151942607566083
+        ],
+        "clear_false_share": [
+          -0.26889119505816106,
+          -0.2812473488832393,
+          -0.2572812855931431
+        ],
+        "real_recall": [
+          -0.16310526315789475,
+          -0.1782673267326732,
+          -0.14586887871853554
+        ],
+        "plant_recall": [
+          -0.020000000000000018,
+          -0.025555555555555554,
+          -0.015555555555555545
+        ]
+      }
+    },
+    {
+      "search": "grid",
+      "budget": 2000,
+      "mode": "retest",
+      "search_share": 0.6,
+      "planted": {
+        "before_per_audit": 64.21583333333334,
+        "claims_per_audit": 14.745,
+        "false_per_audit": 5.176666666666666,
+        "real_found_per_audit": 9.568333333333333,
+        "used_per_audit": 1997.8158333333333,
+        "retest_n_per_audit": 20.0875,
+        "false_alarm_share": [
+          0.35107946196450773,
+          0.32783550497553465,
+          0.37566137566137564
+        ],
+        "clear_false_share": [
+          0.07946196450774273,
+          0.06607929515418502,
+          0.08879781420765027
+        ],
+        "real_recall": [
+          0.6043157894736843,
+          0.5822164948453609,
+          0.6314673913043478
+        ],
+        "plant_recall": [
+          0.9961111111111111,
+          0.9944444444444445,
+          0.9980555555555556
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 50.435,
+          "claims_per_audit": 7.085,
+          "false_per_audit": 5.58,
+          "real_found_per_audit": 1.505,
+          "used_per_audit": 1993.165,
+          "retest_n_per_audit": 21.14,
+          "false_alarm_share": [
+            0.7875793930839803,
+            0.7875793930839803,
+            0.7875793930839803
+          ],
+          "clear_false_share": [
+            0.19124911785462245,
+            0.19124911785462245,
+            0.19124911785462245
+          ],
+          "real_recall": [
+            0.37625,
+            0.37625,
+            0.37625
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 55.48,
+          "claims_per_audit": 6.69,
+          "false_per_audit": 4.87,
+          "real_found_per_audit": 1.82,
+          "used_per_audit": 1994.555,
+          "retest_n_per_audit": 20.565,
+          "false_alarm_share": [
+            0.7279521674140508,
+            0.7279521674140508,
+            0.7279521674140508
+          ],
+          "clear_false_share": [
+            0.16367713004484305,
+            0.16367713004484305,
+            0.16367713004484305
+          ],
+          "real_recall": [
+            0.30333333333333334,
+            0.30333333333333334,
+            0.30333333333333334
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 51.1,
+          "claims_per_audit": 7.06,
+          "false_per_audit": 3.995,
+          "real_found_per_audit": 3.065,
+          "used_per_audit": 1994.175,
+          "retest_n_per_audit": 20.995,
+          "false_alarm_share": [
+            0.5658640226628895,
+            0.5658640226628895,
+            0.5658640226628895
+          ],
+          "clear_false_share": [
+            0.17705382436260622,
+            0.17705382436260622,
+            0.17705382436260622
+          ],
+          "real_recall": [
+            0.34055555555555556,
+            0.34055555555555556,
+            0.34055555555555556
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.3355874979615909,
+          -0.3443426732565384,
+          -0.325860820812124
+        ],
+        "clear_false_share": [
+          -0.26191400874699705,
+          -0.27364296452458187,
+          -0.25021987922448397
+        ],
+        "real_recall": [
+          -0.1454736842105263,
+          -0.15766304347826077,
+          -0.1328061224489796
+        ],
+        "plant_recall": [
+          -0.0038888888888889417,
+          -0.005555555555555536,
+          -0.0019444444444444153
+        ]
+      }
+    },
+    {
+      "search": "grid",
+      "budget": 2000,
+      "mode": "retest",
+      "search_share": 0.8,
+      "planted": {
+        "before_per_audit": 27.625833333333336,
+        "claims_per_audit": 10.360833333333332,
+        "false_per_audit": 2.279166666666667,
+        "real_found_per_audit": 8.081666666666667,
+        "used_per_audit": 1996.1733333333334,
+        "retest_n_per_audit": 20.32166666666667,
+        "false_alarm_share": [
+          0.21997908791120405,
+          0.2021379199485613,
+          0.23974712271032583
+        ],
+        "clear_false_share": [
+          0.03281589318748492,
+          0.026761370289097444,
+          0.038593140765496935
+        ],
+        "real_recall": [
+          0.510421052631579,
+          0.48131067961165047,
+          0.5415730337078651
+        ],
+        "plant_recall": [
+          0.9930555555555556,
+          0.9883333333333333,
+          0.9972222222222222
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 16.54,
+          "claims_per_audit": 3.625,
+          "false_per_audit": 2.56,
+          "real_found_per_audit": 1.065,
+          "used_per_audit": 1992.05,
+          "retest_n_per_audit": 25.585,
+          "false_alarm_share": [
+            0.7062068965517241,
+            0.7062068965517241,
+            0.7062068965517241
+          ],
+          "clear_false_share": [
+            0.10482758620689656,
+            0.10482758620689656,
+            0.10482758620689656
+          ],
+          "real_recall": [
+            0.26625,
+            0.26625,
+            0.26625
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 18.9,
+          "claims_per_audit": 3.725,
+          "false_per_audit": 2.46,
+          "real_found_per_audit": 1.265,
+          "used_per_audit": 1993.5,
+          "retest_n_per_audit": 23.98,
+          "false_alarm_share": [
+            0.6604026845637584,
+            0.6604026845637584,
+            0.6604026845637584
+          ],
+          "clear_false_share": [
+            0.08456375838926175,
+            0.08456375838926175,
+            0.08456375838926175
+          ],
+          "real_recall": [
+            0.21083333333333334,
+            0.21083333333333334,
+            0.21083333333333334
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 17.665,
+          "claims_per_audit": 3.835,
+          "false_per_audit": 1.79,
+          "real_found_per_audit": 2.045,
+          "used_per_audit": 1992.855,
+          "retest_n_per_audit": 24.245,
+          "false_alarm_share": [
+            0.4667535853976532,
+            0.4667535853976532,
+            0.4667535853976532
+          ],
+          "clear_false_share": [
+            0.10299869621903521,
+            0.10299869621903521,
+            0.10299869621903521
+          ],
+          "real_recall": [
+            0.22722222222222221,
+            0.22722222222222221,
+            0.22722222222222221
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.4666878720148946,
+          -0.47884269103257504,
+          -0.45429225195776834
+        ],
+        "clear_false_share": [
+          -0.3085600800672549,
+          -0.3221314460278527,
+          -0.29608961340053763
+        ],
+        "real_recall": [
+          -0.23936842105263156,
+          -0.2559803921568627,
+          -0.22219101123595508
+        ],
+        "plant_recall": [
+          -0.00694444444444442,
+          -0.011666666666666714,
+          -0.002777777777777768
+        ]
+      }
+    },
+    {
+      "search": "grid",
+      "budget": 4000,
+      "mode": "none",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 23.041666666666664,
+        "claims_per_audit": 23.041666666666664,
+        "false_per_audit": 11.633333333333333,
+        "real_found_per_audit": 11.408333333333333,
+        "used_per_audit": 4000.0,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.504882459312839,
+          0.47684269980231575,
+          0.5351716300780234
+        ],
+        "clear_false_share": [
+          0.13887884267631104,
+          0.12424032897849267,
+          0.15247856097050827
+        ],
+        "real_recall": [
+          0.7205263157894737,
+          0.7048994612696564,
+          0.7382065217391305
+        ],
+        "plant_recall": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 12.255,
+          "claims_per_audit": 12.255,
+          "false_per_audit": 10.345,
+          "real_found_per_audit": 1.91,
+          "used_per_audit": 4000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8441452468380253,
+            0.8441452468380253,
+            0.8441452468380253
+          ],
+          "clear_false_share": [
+            0.2717258261933905,
+            0.2717258261933905,
+            0.2717258261933905
+          ],
+          "real_recall": [
+            0.4775,
+            0.4775,
+            0.4775
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 13.17,
+          "claims_per_audit": 13.17,
+          "false_per_audit": 10.635,
+          "real_found_per_audit": 2.535,
+          "used_per_audit": 4000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.8075170842824602,
+            0.8075170842824602,
+            0.8075170842824602
+          ],
+          "clear_false_share": [
+            0.26347760060744113,
+            0.26347760060744113,
+            0.26347760060744113
+          ],
+          "real_recall": [
+            0.4225,
+            0.4225,
+            0.4225
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 13.825,
+          "claims_per_audit": 13.825,
+          "false_per_audit": 9.14,
+          "real_found_per_audit": 4.685,
+          "used_per_audit": 4000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.6611211573236889,
+            0.6611211573236889,
+            0.6611211573236889
+          ],
+          "clear_false_share": [
+            0.24701627486437613,
+            0.24701627486437613,
+            0.24701627486437613
+          ],
+          "real_recall": [
+            0.5205555555555555,
+            0.5205555555555555,
+            0.5205555555555555
+          ],
+          "plant_recall": null
+        }
+      }
+    },
+    {
+      "search": "grid",
+      "budget": 4000,
+      "mode": "strict",
+      "search_share": null,
+      "planted": {
+        "before_per_audit": 23.041666666666664,
+        "claims_per_audit": 14.088333333333333,
+        "false_per_audit": 4.586666666666667,
+        "real_found_per_audit": 9.501666666666667,
+        "used_per_audit": 4000.0,
+        "retest_n_per_audit": 0.0,
+        "false_alarm_share": [
+          0.3255648882053709,
+          0.3044250831136077,
+          0.3484848484848485
+        ],
+        "clear_false_share": [
+          0.054832603809298476,
+          0.045359264003726564,
+          0.06385268444338156
+        ],
+        "real_recall": [
+          0.6001052631578947,
+          0.5758823529411765,
+          0.6244021739130434
+        ],
+        "plant_recall": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 12.255,
+          "claims_per_audit": 5.15,
+          "false_per_audit": 4.07,
+          "real_found_per_audit": 1.08,
+          "used_per_audit": 4000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.7902912621359224,
+            0.7902912621359224,
+            0.7902912621359224
+          ],
+          "clear_false_share": [
+            0.17572815533980582,
+            0.17572815533980582,
+            0.17572815533980582
+          ],
+          "real_recall": [
+            0.27,
+            0.27,
+            0.27
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 13.17,
+          "claims_per_audit": 5.545,
+          "false_per_audit": 4.1,
+          "real_found_per_audit": 1.445,
+          "used_per_audit": 4000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.739404869251578,
+            0.739404869251578,
+            0.739404869251578
+          ],
+          "clear_false_share": [
+            0.1884580703336339,
+            0.1884580703336339,
+            0.1884580703336339
+          ],
+          "real_recall": [
+            0.24083333333333334,
+            0.24083333333333334,
+            0.24083333333333334
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 13.825,
+          "claims_per_audit": 5.94,
+          "false_per_audit": 3.03,
+          "real_found_per_audit": 2.91,
+          "used_per_audit": 4000.0,
+          "retest_n_per_audit": 0.0,
+          "false_alarm_share": [
+            0.51010101010101,
+            0.51010101010101,
+            0.51010101010101
+          ],
+          "clear_false_share": [
+            0.13215488215488216,
+            0.13215488215488216,
+            0.13215488215488216
+          ],
+          "real_recall": [
+            0.3233333333333333,
+            0.3233333333333333,
+            0.3233333333333333
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.17931757110746815,
+          -0.18711901559864685,
+          -0.17069206039941548
+        ],
+        "clear_false_share": [
+          -0.08404623886701257,
+          -0.08906285338413085,
+          -0.0787384392408961
+        ],
+        "real_recall": [
+          -0.12042105263157898,
+          -0.12960880867498517,
+          -0.11011363636363636
+        ],
+        "plant_recall": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "search": "grid",
+      "budget": 4000,
+      "mode": "retest",
+      "search_share": 0.4,
+      "planted": {
+        "before_per_audit": 27.000833333333336,
+        "claims_per_audit": 10.879166666666668,
+        "false_per_audit": 1.6433333333333335,
+        "real_found_per_audit": 9.235833333333334,
+        "used_per_audit": 3985.395833333333,
+        "retest_n_per_audit": 76.68583333333333,
+        "false_alarm_share": [
+          0.151053236307928,
+          0.134820265195064,
+          0.1715902148055244
+        ],
+        "clear_false_share": [
+          0.005898123324396783,
+          0.0033323330534276076,
+          0.008921933085501859
+        ],
+        "real_recall": [
+          0.5833157894736842,
+          0.5572549019607843,
+          0.6105434782608695
+        ],
+        "plant_recall": [
+          0.9975,
+          0.9955555555555555,
+          0.9991666666666666
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 17.01,
+          "claims_per_audit": 2.165,
+          "false_per_audit": 1.155,
+          "real_found_per_audit": 1.01,
+          "used_per_audit": 3991.02,
+          "retest_n_per_audit": 124.935,
+          "false_alarm_share": [
+            0.5334872979214781,
+            0.5334872979214781,
+            0.5334872979214781
+          ],
+          "clear_false_share": [
+            0.011547344110854504,
+            0.011547344110854504,
+            0.011547344110854504
+          ],
+          "real_recall": [
+            0.2525,
+            0.2525,
+            0.2525
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 18.495,
+          "claims_per_audit": 2.435,
+          "false_per_audit": 1.025,
+          "real_found_per_audit": 1.41,
+          "used_per_audit": 3989.79,
+          "retest_n_per_audit": 116.175,
+          "false_alarm_share": [
+            0.4209445585215606,
+            0.4209445585215606,
+            0.4209445585215606
+          ],
+          "clear_false_share": [
+            0.002053388090349076,
+            0.002053388090349076,
+            0.002053388090349076
+          ],
+          "real_recall": [
+            0.235,
+            0.235,
+            0.235
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 18.12,
+          "claims_per_audit": 2.635,
+          "false_per_audit": 0.515,
+          "real_found_per_audit": 2.12,
+          "used_per_audit": 3990.81,
+          "retest_n_per_audit": 113.185,
+          "false_alarm_share": [
+            0.1954459203036053,
+            0.1954459203036053,
+            0.1954459203036053
+          ],
+          "clear_false_share": [
+            0.003795066413662239,
+            0.003795066413662239,
+            0.003795066413662239
+          ],
+          "real_recall": [
+            0.23555555555555555,
+            0.23555555555555555,
+            0.23555555555555555
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.35382922300491104,
+          -0.38026835695755334,
+          -0.3298158376559397
+        ],
+        "clear_false_share": [
+          -0.13298071935191424,
+          -0.14578700003337128,
+          -0.12043959077855358
+        ],
+        "real_recall": [
+          -0.13721052631578945,
+          -0.14833333333333332,
+          -0.12465909090909089
+        ],
+        "plant_recall": [
+          -0.0024999999999999467,
+          -0.004444444444444473,
+          -0.0008333333333333526
+        ]
+      }
+    },
+    {
+      "search": "grid",
+      "budget": 4000,
+      "mode": "retest",
+      "search_share": 0.6,
+      "planted": {
+        "before_per_audit": 41.7575,
+        "claims_per_audit": 14.1875,
+        "false_per_audit": 3.769166666666667,
+        "real_found_per_audit": 10.418333333333333,
+        "used_per_audit": 3976.3175,
+        "retest_n_per_audit": 35.5225,
+        "false_alarm_share": [
+          0.26566813509544784,
+          0.24240231548480462,
+          0.2904990980156344
+        ],
+        "clear_false_share": [
+          0.024023494860499265,
+          0.018579686209744012,
+          0.030133348727125787
+        ],
+        "real_recall": [
+          0.658,
+          0.6319607843137255,
+          0.6894021739130435
+        ],
+        "plant_recall": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 30.44,
+          "claims_per_audit": 4.54,
+          "false_per_audit": 3.025,
+          "real_found_per_audit": 1.515,
+          "used_per_audit": 3981.145,
+          "retest_n_per_audit": 48.56,
+          "false_alarm_share": [
+            0.6662995594713657,
+            0.6662995594713657,
+            0.6662995594713657
+          ],
+          "clear_false_share": [
+            0.04405286343612335,
+            0.04405286343612335,
+            0.04405286343612335
+          ],
+          "real_recall": [
+            0.37875,
+            0.37875,
+            0.37875
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 32.3,
+          "claims_per_audit": 4.69,
+          "false_per_audit": 2.695,
+          "real_found_per_audit": 1.995,
+          "used_per_audit": 3981.42,
+          "retest_n_per_audit": 46.64,
+          "false_alarm_share": [
+            0.5746268656716418,
+            0.5746268656716418,
+            0.5746268656716418
+          ],
+          "clear_false_share": [
+            0.039445628997867806,
+            0.039445628997867806,
+            0.039445628997867806
+          ],
+          "real_recall": [
+            0.3325,
+            0.3325,
+            0.3325
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 31.04,
+          "claims_per_audit": 5.06,
+          "false_per_audit": 1.83,
+          "real_found_per_audit": 3.23,
+          "used_per_audit": 3981.86,
+          "retest_n_per_audit": 46.855,
+          "false_alarm_share": [
+            0.3616600790513834,
+            0.3616600790513834,
+            0.3616600790513834
+          ],
+          "clear_false_share": [
+            0.045454545454545456,
+            0.045454545454545456,
+            0.045454545454545456
+          ],
+          "real_recall": [
+            0.35888888888888887,
+            0.35888888888888887,
+            0.35888888888888887
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.2392143242173912,
+          -0.25267966019401833,
+          -0.22441304655911176
+        ],
+        "clear_false_share": [
+          -0.11485534781581178,
+          -0.12673706346997243,
+          -0.10362469827588576
+        ],
+        "real_recall": [
+          -0.06252631578947365,
+          -0.07794117647058829,
+          -0.047903225806451566
+        ],
+        "plant_recall": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "search": "grid",
+      "budget": 4000,
+      "mode": "retest",
+      "search_share": 0.8,
+      "planted": {
+        "before_per_audit": 27.730833333333337,
+        "claims_per_audit": 12.875,
+        "false_per_audit": 3.05,
+        "real_found_per_audit": 9.825,
+        "used_per_audit": 3985.695833333333,
+        "retest_n_per_audit": 29.026666666666664,
+        "false_alarm_share": [
+          0.23689320388349513,
+          0.21798780487804878,
+          0.2576677698831475
+        ],
+        "clear_false_share": [
+          0.021812297734627832,
+          0.016184820204920708,
+          0.02750130958617077
+        ],
+        "real_recall": [
+          0.6205263157894737,
+          0.5914705882352941,
+          0.6533333333333333
+        ],
+        "plant_recall": [
+          0.9997222222222222,
+          0.9991666666666666,
+          1.0
+        ]
+      },
+      "clean": {
+        "clean_0": {
+          "before_per_audit": 16.78,
+          "claims_per_audit": 3.5,
+          "false_per_audit": 2.245,
+          "real_found_per_audit": 1.255,
+          "used_per_audit": 3989.44,
+          "retest_n_per_audit": 47.59,
+          "false_alarm_share": [
+            0.6414285714285715,
+            0.6414285714285715,
+            0.6414285714285715
+          ],
+          "clear_false_share": [
+            0.04857142857142857,
+            0.04857142857142857,
+            0.04857142857142857
+          ],
+          "real_recall": [
+            0.31375,
+            0.31375,
+            0.31375
+          ],
+          "plant_recall": null
+        },
+        "clean_1": {
+          "before_per_audit": 17.54,
+          "claims_per_audit": 3.73,
+          "false_per_audit": 2.015,
+          "real_found_per_audit": 1.715,
+          "used_per_audit": 3989.78,
+          "retest_n_per_audit": 45.655,
+          "false_alarm_share": [
+            0.5402144772117963,
+            0.5402144772117963,
+            0.5402144772117963
+          ],
+          "clear_false_share": [
+            0.036193029490616625,
+            0.036193029490616625,
+            0.036193029490616625
+          ],
+          "real_recall": [
+            0.28583333333333333,
+            0.28583333333333333,
+            0.28583333333333333
+          ],
+          "plant_recall": null
+        },
+        "clean_2": {
+          "before_per_audit": 18.055,
+          "claims_per_audit": 4.3,
+          "false_per_audit": 1.395,
+          "real_found_per_audit": 2.905,
+          "used_per_audit": 3989.985,
+          "retest_n_per_audit": 43.57,
+          "false_alarm_share": [
+            0.3244186046511628,
+            0.3244186046511628,
+            0.3244186046511628
+          ],
+          "clear_false_share": [
+            0.03953488372093023,
+            0.03953488372093023,
+            0.03953488372093023
+          ],
+          "real_recall": [
+            0.3227777777777778,
+            0.3227777777777778,
+            0.3227777777777778
+          ],
+          "plant_recall": null
+        }
+      },
+      "change_vs_no_retest": {
+        "false_alarm_share": [
+          -0.26798925542934393,
+          -0.2854450209889839,
+          -0.25400137524981914
+        ],
+        "clear_false_share": [
+          -0.1170665449416832,
+          -0.12706469166433598,
+          -0.10722204214126964
+        ],
+        "real_recall": [
+          -0.09999999999999998,
+          -0.11699999999999999,
+          -0.08244680851063835
+        ],
+        "plant_recall": [
+          -0.0002777777777778212,
+          -0.0008333333333333526,
+          0.0
+        ]
+      }
+    }
+  ]
+}
