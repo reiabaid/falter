@@ -63,7 +63,31 @@ class SmallResNet(nn.Module):
         return self.head(x.amax((2, 3)))
 
 
-def crop_flip(x, g):
+class SmallCCT(nn.Module):
+    """A small Compact Convolutional Transformer (after Hassani et al., 2021): a convolutional
+    patch step, self-attention layers, and attention pooling."""
+    def __init__(self, dim=192, depth=6, heads=3):
+        super().__init__()
+        self.patch = nn.Sequential(
+            nn.Conv2d(3, 64, 3, padding=1, bias=False), nn.ReLU(True), nn.MaxPool2d(3, 2, 1),
+            nn.Conv2d(64, dim, 3, padding=1, bias=False), nn.ReLU(True), nn.MaxPool2d(3, 2, 1))
+        self.place = nn.Parameter(torch.randn(1, 64, dim) * 0.02)
+        self.layers = nn.Sequential(*[nn.TransformerEncoderLayer(
+            dim, heads, dim * 2, dropout=0.1, activation="gelu", batch_first=True, norm_first=True)
+            for _ in range(depth)])
+        self.norm, self.pool, self.head = nn.LayerNorm(dim), nn.Linear(dim, 1), nn.Linear(dim, 10)
+
+    def forward(self, x):
+        x = self.patch((x - 0.47) / 0.25).flatten(2).transpose(1, 2) + self.place
+        x = self.norm(self.layers(x))
+        return self.head((self.pool(x).softmax(1) * x).sum(1))
+
+
+MODELS = {"resnet": SmallResNet, "cct": SmallCCT}
+EPOCHS = {"resnet": 15, "cct": 30}
+
+
+def crop_flip(x, g, mirror=True):
     n, _, h, w = x.shape
     p = F.pad(x, (4, 4, 4, 4), mode="reflect")
     dy = torch.randint(0, 9, (n, 1), generator=g, device=x.device)
@@ -71,7 +95,8 @@ def crop_flip(x, g):
     rows = dy + torch.arange(h, device=x.device)
     cols = dx + torch.arange(w, device=x.device)
     flip = torch.rand((n, 1), generator=g, device=x.device) < 0.5
-    cols = torch.where(flip, cols.flip(1), cols)
+    if mirror:
+        cols = torch.where(flip, cols.flip(1), cols)
     b = torch.arange(n, device=x.device).view(n, 1, 1)
     return p.permute(0, 2, 3, 1)[b, rows[:, :, None], cols[:, None, :]].permute(0, 3, 1, 2).contiguous()
 
@@ -106,7 +131,8 @@ def predict(model, x, bs=1000, labels=None):
     return torch.cat(out)
 
 
-def train_one(name, seed, plants, out_dir, epochs=15, device="cuda", bs=512):
+def train_one(name, seed, plants, out_dir, epochs=None, device="cuda", bs=512, dataset="cifar10", arch="resnet"):
+    epochs = epochs or EPOCHS[arch]
     out_dir = Path(out_dir)
     path = out_dir / f"{name}.pt"
     if path.exists():
@@ -114,11 +140,14 @@ def train_one(name, seed, plants, out_dir, epochs=15, device="cuda", bs=512):
         return
     torch.manual_seed(seed)
     g = torch.Generator(device).manual_seed(seed)
-    x, y = load("train", device=device)
-    model = SmallResNet().to(device)
-    opt = torch.optim.SGD(model.parameters(), lr=0.2, momentum=0.9, nesterov=True, weight_decay=5e-4)
+    x, y = load("train", device=device, dataset=dataset)
+    model = MODELS[arch]().to(device)
+    if arch == "cct":
+        lr, opt = 1e-3, torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.05)
+    else:
+        lr, opt = 0.2, torch.optim.SGD(model.parameters(), lr=0.2, momentum=0.9, nesterov=True, weight_decay=5e-4)
     steps = len(x) // bs
-    sched = torch.optim.lr_scheduler.OneCycleLR(opt, 0.2, total_steps=steps * epochs, pct_start=0.25)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, lr, total_steps=steps * epochs, pct_start=0.25)
     scaler = torch.amp.GradScaler(device, enabled=device == "cuda")
     t0 = time.time()
     for ep in range(epochs):
@@ -127,7 +156,7 @@ def train_one(name, seed, plants, out_dir, epochs=15, device="cuda", bs=512):
         total = 0.0
         for i in range(steps):
             idx = perm[i * bs:(i + 1) * bs]
-            xb, yb = crop_flip(x[idx].float() / 255, g), y[idx]
+            xb, yb = crop_flip(x[idx].float() / 255, g, mirror=dataset != "svhn"), y[idx]
             cond, sev = assign_conditions(yb, plants, g)
             for k, cname in enumerate(C.NAMES):
                 for s in C.SEVERITIES:
@@ -144,10 +173,11 @@ def train_one(name, seed, plants, out_dir, epochs=15, device="cuda", bs=512):
             sched.step()
             total += loss.detach()
         print(f"{name} epoch {ep + 1}/{epochs} loss {total.item() / steps:.3f} {time.time() - t0:.0f}s", flush=True)
-    xv, yv = load("val", device=device)
+    xv, yv = load("val", device=device, dataset=dataset)
     acc = (predict(model, xv.float() / 255) == yv).float().mean().item()
     out_dir.mkdir(parents=True, exist_ok=True)
-    meta = {"name": name, "seed": seed, "plants": plants, "epochs": epochs, "val_accuracy": acc}
+    meta = {"name": name, "seed": seed, "plants": plants, "epochs": epochs, "val_accuracy": acc,
+            "dataset": dataset, "arch": arch}
     (out_dir / f"{name}.json").write_text(json.dumps(meta, indent=2))
     torch.save(model.state_dict(), path)
     print(f"{name}: clean val accuracy {acc:.3f}", flush=True)

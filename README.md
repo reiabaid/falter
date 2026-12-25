@@ -6,6 +6,10 @@ Falter is a test bed for finding weaknesses in image classifiers, such as "fails
 
 ## Results
 
+**In short:** the hybrid search found more real weaknesses than grid search in all four tests, but it met the full win rule in only two. It is not reliably better than a simpler confidence-based search, and it often misses flaws that appear only at middle strength.
+
+### First test: CIFAR-10 images, ResNet models
+
 Every method gets the same 4,000 model queries per audit, and ends by retesting its candidates on fresh images. Tested on 6 newly trained CIFAR-10 models with 3 planted flaws each, which were not used to choose any setting. Brackets are 95% bootstrap intervals over models.
 
 | Method | Real weaknesses found | False alarms |
@@ -20,6 +24,31 @@ The hybrid finds 16.6 points more real weaknesses than grid search [12.4, 21.2],
 **Where the hybrid is worse:** it tests the strongest version of a condition first, so it often misses flaws that only appear at middle strength. Four such planted flaws took hold. The hybrid found them 51% of the time, against 82% for grid search and 91% for confidence.
 
 **On 3 new models without planted flaws,** the hybrid found 41% to 48% of real weaknesses (grid search: 23% to 28%), and 23% to 38% of its reports were false alarms (grid search: 28% to 43%).
+
+### Other images and another kind of model
+
+The same test, with the same frozen settings, on 9 new models per row (6 with planted flaws). SVHN is a set of house number photos. The transformer is a small Compact Convolutional Transformer.
+
+A win needs all three: at least 5 points more real weaknesses than grid search, with the interval above 0; at most 3 points more false alarms; and more real weaknesses than the best single method. The table shows the hybrid's change in points.
+
+| Test | Real weaknesses vs grid | False alarms vs grid | Real weaknesses vs confidence | Result |
+|---|---|---|---|---|
+| CIFAR-10, ResNet (above) | +16.6 [12.4, 21.2] | +0.9 [-1.3, 2.7] | +4.3 [1.3, 7.6] | Win |
+| SVHN, ResNet | +26.0 [23.9, 27.6] | **+6.6** [4.5, 9.3] | +7.5 [6.8, 8.5] | **Loss** |
+| CIFAR-10, transformer | +5.3 [1.8, 8.1] | +1.3 [-1.0, 4.2] | **-1.2** [-3.5, 1.0] | **Loss** |
+| SVHN, transformer | +22.7 [21.6, 23.8] | +2.3 [1.0, 3.6] | +7.6 [6.5, 8.7] | Win |
+
+The rule for saying the hybrid generalises was to win all three new tests, so **it does not pass**.
+
+The shares behind those changes, as real weaknesses found / false alarms:
+
+| Test | Grid search | Confidence | Hybrid | Hybrid + neighbours |
+|---|---|---|---|---|
+| SVHN, ResNet | 55% / 10% | 74% / 15% | 81% / 17% | 82% / 14% |
+| CIFAR-10, transformer | 54% / 24% | 60% / 30% | 59% / 26% | 53% / 17% |
+| SVHN, transformer | 54% / 12% | 69% / 15% | 76% / 14% | 77% / 12% |
+
+The middle-strength blind spot is clearest on the CIFAR-10 transformers, where all six such flaws took hold. The hybrid found them 25% of the time, against 89% for grid search and 91% for confidence.
 
 ### Why the retest matters, and what it costs
 
@@ -39,7 +68,7 @@ Retesting removes most false alarms, but its queries come out of the search budg
 - **240 possible weaknesses:** 10 classes x 8 conditions (dark, bright, contrast, gray, blur, noise, rotate, occlude) x 3 strengths.
 - **Real weakness:** accuracy drops by at least 20 points on the held-out images. This was fixed before any results were seen.
 - **Planted flaws:** for one class under one condition, some training labels are swapped to a wrong class. Flaws can be strong, mild, or limited to the middle strength.
-- **Separate data:** searches, retests and scoring each use their own images. The CIFAR-10 test set is used only for scoring.
+- **Separate data:** searches, retests and scoring each use their own images. Test set images are used only for scoring.
 - **Budget:** every image shown to the model costs one query, retests included.
 
 The hybrid combines three ideas, each also tested alone:
@@ -54,7 +83,7 @@ A fourth part, **neighbours**, shares evidence between related weaknesses. It lo
 
 ## Reproduce
 
-Needs Python 3.10+. An NVIDIA GPU is strongly recommended. CIFAR-10 (about 170 MB) downloads automatically.
+Needs Python 3.10+. An NVIDIA GPU is strongly recommended. CIFAR-10 (about 170 MB) and, for groups a and c, SVHN (about 250 MB) download automatically. SVHN is for non-commercial use only.
 
 ```bash
 pip install -e .
@@ -69,6 +98,11 @@ python -m falter train --new   # 9 more models for the final test
 python -m falter tables --new
 python -m falter final         # stops if results/final.json already exists
 
+# other images and models: a = SVHN + ResNet, b = CIFAR-10 + transformer, c = SVHN + transformer
+python -m falter train --group a
+python -m falter tables --group a
+python -m falter final --group a   # stops if results/final_a.json already exists
+
 pip install pytest && python -m pytest
 ```
 
@@ -76,7 +110,8 @@ All results are in [`results/`](results).
 
 ## Scope
 
-- One small dataset and one network design. The new models are different, but are tested on the same images as the earlier ones.
-- Only 6 planted and 3 unplanted models in the final test.
+- Two datasets of small images and two small network designs. Models trained on the same dataset are tested on the same images.
+- Only 6 planted and 3 unplanted models per test.
+- Many planted flaws did not take hold on SVHN, including 5 of the 6 middle-strength ones in each SVHN test.
 - Many false alarms are near misses, with a true drop of 10 to 20 points.
 - Planted flaws are label swaps, which may be easier to find than natural weaknesses.

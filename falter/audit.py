@@ -37,8 +37,8 @@ class Table:
         return self.clean[idx].mean() - self.shifted[C.NAMES.index(k), s - 1, idx].mean()
 
 
-def build_table(model, split, device="cuda"):
-    x, y = load(split, device=device)
+def build_table(model, split, device="cuda", dataset="cifar10"):
+    x, y = load(split, device=device, dataset=dataset)
     x = x.float() / 255
     clean = (predict(model, x) == y).cpu().numpy()
     shifted = np.zeros((len(C.NAMES), len(C.SEVERITIES), len(y)), bool)
@@ -50,9 +50,9 @@ def build_table(model, split, device="cuda"):
     return Table(y.cpu().numpy(), clean, shifted)
 
 
-def build_confidence(model, split, table, device="cuda"):
+def build_confidence(model, split, table, device="cuda", dataset="cifar10"):
     """Confidence in the true class on the same images as `table`: (clean [N], shifted [k, s, N])."""
-    x, y = load(split, device=device)
+    x, y = load(split, device=device, dataset=dataset)
     x = x.float() / 255
     p = predict(model, x, labels=y)
     clean, agree = p[:, 1].cpu().numpy(), [((p[:, 0] == y).cpu().numpy() == table.clean).mean()]

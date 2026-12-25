@@ -2,9 +2,9 @@ import numpy as np
 import pytest
 import torch
 
-from falter import audit, compare, conditions as C, methods
-from falter.data import PER_CLASS, split_indices
-from falter.train import SmallResNet, assign_conditions, crop_flip, make_plants, plant_labels
+from falter import audit, compare, conditions as C, final, groups, methods
+from falter.data import PER_CLASS, SVHN_PER_CLASS, split_indices
+from falter.train import MODELS, SmallResNet, assign_conditions, crop_flip, make_plants, plant_labels
 
 
 def fake_table(weak=(), n=200):
@@ -209,3 +209,30 @@ def test_new_flaw_types():
     assert ((out == 7) == (sev == 2)).all()
     out = plant_labels(y, cond, sev, [p | {"fraction": 0.5}], torch.Generator().manual_seed(0))
     assert (out[sev < 2] == 0).all() and 0.45 < (out[sev >= 2] == 7).float().mean() < 0.55
+
+
+def test_svhn_sized_splits_are_disjoint_and_checked():
+    labels = np.repeat(np.arange(10), 4700)
+    parts = split_indices(labels, SVHN_PER_CLASS)
+    joined = np.concatenate(list(parts.values()))
+    assert len(joined) == len(set(joined.tolist())) == 46_000
+    assert all((np.bincount(labels[v]) == SVHN_PER_CLASS[k]).all() for k, v in parts.items())
+    with pytest.raises(AssertionError):
+        split_indices(labels[:-200], SVHN_PER_CLASS)
+
+
+def test_digits_are_never_mirrored():
+    ramp = torch.arange(32.0).expand(64, 3, 32, 32) / 32  # brighter to the right
+    rising = lambda x: x[:, 0, 16, 20:24].mean(1) > x[:, 0, 16, 8:12].mean(1)
+    assert rising(crop_flip(ramp, torch.Generator().manual_seed(0), mirror=False)).all()
+    assert not rising(crop_flip(ramp, torch.Generator().manual_seed(0))).all()
+
+
+def test_transformer_model_shape():
+    assert MODELS["cct"]()(torch.rand(4, 3, 32, 32)).shape == (4, 10)
+
+
+def test_groups_use_new_seeds_and_names():
+    rows = [r for g in groups.GROUPS for r in groups.roster(g)] + final.roster()
+    assert len({r[0] for r in rows}) == len({r[1] for r in rows}) == 36
+    assert all([p["kind"] for p in r[2]] in ([], list(final.KINDS)) for r in rows)

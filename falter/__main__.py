@@ -1,6 +1,7 @@
 """python -m falter train | tables | baseline | retest | methods | hybrid | final
 
-Add --new to train and tables to use the final test's models.
+Add --new to train and tables to use the final test's models. Add --group a, b or c to train, tables
+and final to repeat the final test on other images or another kind of model (see groups.py).
 """
 import argparse
 import json
@@ -9,9 +10,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from . import ablation, audit, compare, develop, final
+from . import ablation, audit, compare, develop, final, groups
 from .data import CLASSES
-from .train import SmallResNet, make_plants, train_one
+from .train import MODELS, make_plants, train_one
 
 ART = Path("artifacts")
 PLANTED, CLEAN = 6, 3
@@ -26,20 +27,20 @@ def roster():
             + [(f"clean_{i}", 100 + i, []) for i in range(CLEAN)])
 
 
-def tables(device, models):
+def tables(device, models, dataset="cifar10", arch="resnet"):
     for name, _, _ in models:
-        model = SmallResNet().to(device)
+        model = MODELS[arch]().to(device)
         model.load_state_dict(torch.load(ART / "models" / f"{name}.pt", map_location=device, weights_only=True))
         for split in ("discovery", "oracle", "reserve_a"):
             out = ART / "tables" / f"{name}_{split}.npz"
             if out.exists() and out.stat().st_mtime > (ART / "models" / f"{name}.pt").stat().st_mtime:
                 continue
-            t = audit.build_table(model, split, device)
+            t = audit.build_table(model, split, device, dataset)
             (ART / "tables").mkdir(parents=True, exist_ok=True)
             np.savez_compressed(out, labels=t.labels, clean=t.clean, shifted=t.shifted)
         out = ART / "tables" / f"{name}_discovery_conf.npz"
         if not (out.exists() and out.stat().st_mtime > (ART / "models" / f"{name}.pt").stat().st_mtime):
-            clean, shifted = audit.build_confidence(model, "discovery", load_table(name, "discovery"), device)
+            clean, shifted = audit.build_confidence(model, "discovery", load_table(name, "discovery"), device, dataset)
             np.savez_compressed(out, clean=clean, shifted=shifted)
         print(f"{name}: tables saved", flush=True)
 
@@ -124,18 +125,20 @@ def baseline():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(prog="falter")
     ap.add_argument("step", choices=["train", "tables", "baseline", "retest", "methods", "hybrid", "final"])
-    ap.add_argument("--epochs", type=int, default=15)
+    ap.add_argument("--epochs", type=int)
     ap.add_argument("--only")
     ap.add_argument("--new", action="store_true")
+    ap.add_argument("--group", choices=groups.GROUPS)
     a = ap.parse_args()
-    models = final.roster() if a.new else roster()
+    models = groups.roster(a.group) if a.group else final.roster() if a.new else roster()
     dev = "cuda" if torch.cuda.is_available() else "cpu"
+    epochs = a.epochs or (groups.GROUPS[a.group]["epochs"] if a.group else None)
     if a.step == "train":
         for name, seed, plants in models:
             if not a.only or a.only == name:
-                train_one(name, seed, plants, ART / "models", a.epochs, dev)
+                train_one(name, seed, plants, ART / "models", epochs, dev, **groups.options(a.group))
     elif a.step == "tables":
-        tables(dev, models)
+        tables(dev, models, **groups.options(a.group))
     elif a.step == "baseline":
         baseline()
     elif a.step == "retest":
@@ -143,6 +146,7 @@ if __name__ == "__main__":
     elif a.step == "hybrid":
         ablation.run([(name, plants) for name, _, plants in roster()], load_table, load_conf)
     elif a.step == "final":
-        final.run(load_table, load_conf)
+        out = Path(f"results/final_{a.group}.json") if a.group else None
+        final.run(load_table, load_conf, [(n, p) for n, _, p in models] if a.group else None, out)
     else:
         develop.run([(name, plants) for name, _, plants in roster()], load_table, load_conf)

@@ -49,16 +49,18 @@ def run_job(job):
     return {k: float(np.sum([r[k] for r in rows])) for k in rows[0] if k != "optimism"}
 
 
-def run(load_table, load_conf):
-    if OUT.exists():
-        raise SystemExit(f"{OUT} exists. The final test is meant to be run once.")
+def run(load_table, load_conf, names=None, out=None):
+    """`names` lists (model, plants), planted models first. Defaults to the CIFAR-10 final test."""
+    out = out or OUT
+    if out.exists():
+        raise SystemExit(f"{out} exists. The final test is meant to be run once.")
     frozen = json.loads(Path("results/hybrid_dev.json").read_text())["frozen"]
     prior = methods.Prior(**{k: tuple(v) if isinstance(v, list) else v for k, v in frozen["prior"].items()})
     contenders = {"grid": (frozen["reference"]["method"], frozen["reference"]["search_share"]),
                   "best_single": (frozen["best_single"]["method"], frozen["best_single"]["search_share"]),
                   "hybrid": (tuple(frozen["hybrid"]["parts"]), frozen["hybrid"]["search_share"]),
                   "hybrid_all_parts": (methods.PARTS, 0.6)}
-    names = [(n, p) for n, _, p in roster()]
+    names = names or [(n, p) for n, _, p in roster()]
     data = [(p, load_table(n, "discovery"), load_conf(n), load_table(n, "reserve_a"), load_table(n, "oracle"))
             for n, p in names]
     for v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -92,7 +94,7 @@ def run(load_table, load_conf):
     info = [{"name": n, "clean_accuracy": float(d[4].clean.mean()), "real": sum(v >= audit.REAL_DROP for v in t.values()),
              "plants": [p | {"oracle_drop": [t[p["class"], p["condition"], s] for s in (1, 2, 3)]} for p in pl]}
             for (n, pl), d, t in zip(names, data, truths)]
-    OUT.write_text(json.dumps({"trials": TRIALS, "verdict": verdict, "contenders": contenders, "models": info,
+    out.write_text(json.dumps({"trials": TRIALS, "verdict": verdict, "contenders": contenders, "models": info,
                                "results": results}, indent=2), encoding="utf-8")
     pct = lambda v: f"{v[0]:.1%} [{v[1]:.1%}, {v[2]:.1%}]"
     for x in info:
