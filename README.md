@@ -6,7 +6,7 @@ Falter is a test bed for finding weaknesses in image classifiers, such as "fails
 
 ## Results
 
-**In short:** the hybrid search found more real weaknesses than grid search in all four tests, but it met the full win rule in only two. It is not reliably better than a simpler confidence-based search, and it often misses flaws that appear only at middle strength.
+**In short:** the hybrid search found more real weaknesses than grid search in all four tests, but it met the full win rule in only two. It is not reliably better than a simpler confidence-based search. It also often misses flaws that appear only at middle strength, which an added late check mostly fixes at a small cost.
 
 ### First test: CIFAR-10 images, ResNet models
 
@@ -49,6 +49,20 @@ The shares behind those changes, as real weaknesses found / false alarms:
 | SVHN, transformer | 54% / 12% | 69% / 15% | 76% / 14% | 77% / 12% |
 
 The middle-strength blind spot is clearest on the CIFAR-10 transformers, where all six such flaws took hold. The hybrid found them 25% of the time, against 89% for grid search and 91% for confidence.
+
+### Catching flaws that spare the strongest version
+
+The **late check** runs the hybrid as usual, then uses 400 held-back queries to test every middle strength it skipped. It was chosen over a similar early check on the 45 earlier models, then tested once on 18 new CIFAR-10 models (9 ResNets and 9 transformers, 6 of each with planted flaws). A hidden flaw is a real weakness whose strongest version is not one.
+
+| | Hybrid | Hybrid + late check | Limit fixed in advance |
+|---|---|---|---|
+| Hidden flaws found | 38% [16%, 61%] | **88%** [66%, 100%] | at least 75% |
+| Other real weaknesses found | 62.9% | 62.2% (-0.7 [-1.0, -0.5]) | at most 2 points fewer |
+| False alarms | 26.0% | 26.2% (+0.2 [-0.3, 0.6]) | at most 1 point more |
+
+It meets all three limits, but only 6 hidden flaws took hold, the fewest allowed for a verdict. Hidden flaws have appeared only where they were planted: none of the 21 models without planted flaws had one. On the 6 such models in this test, the late check found 0.7 points fewer real weaknesses, with 1.1 points more false alarms.
+
+With and without the late check, the hybrid met the full win rule on both sets of new models, although it had lost on the earlier CIFAR-10 transformers. The late check was not tested on new SVHN models, and it does not address the false alarms behind the loss there.
 
 ### Why the retest matters, and what it costs
 
@@ -97,6 +111,11 @@ python -m falter hybrid        # every combination of parts, then freeze the set
 python -m falter train --new   # 9 more models for the final test
 python -m falter tables --new
 python -m falter final         # stops if results/final.json already exists
+
+# the late check
+python -m falter train --group d        # 9 new ResNets, then the same with --group e for 9 transformers
+python -m falter tables --group d
+python -m falter middle-final           # stops if results/middle_final.json already exists
 
 # other images and models: a = SVHN + ResNet, b = CIFAR-10 + transformer, c = SVHN + transformer
 python -m falter train --group a

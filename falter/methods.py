@@ -167,18 +167,27 @@ def confidence(s, prior):
 
 
 PARTS = ("confidence", "strongest_first", "adaptive", "neighbours")
+CHECKS = ("early_check", "late_check")  # optional extras for flaws that spare the strongest version
 
 
 def hybrid(s, prior, parts=PARTS, batch=20):
     """Any combination of the four ideas. Leaving one out replaces it with the plain version:
     accuracy, all strengths at once, equal tests, and each cell judged only on its own images.
+
+    With strongest_first, `parts` may also hold one check on every middle strength. early_check
+    makes it in the first pass. late_check holds back the images for it, searches as usual, then
+    tests the middle strengths that were skipped.
     """
+    early, late = "early_check" in parts, "late_check" in parts
     near, strong = "neighbours" in parts, "strongest_first" in parts
     k = prior.kernel() if near else None
-    start = np.flatnonzero(SEV == 3) if strong else np.arange(len(s.n))
-    n = min(2 if near else START, s.budget // (len(start) + 10))
+    start = np.flatnonzero(SEV >= (2 if early else 3)) if strong else np.arange(len(s.n))
+    held = (SEV == 2).sum() if late else 0  # images held back, per image of the first pass
+    n = min(2 if near else START, s.budget // (len(start) + 10 + held))
     if n < 1 or not s.test(start, n):
         raise ValueError("budget too small for the first pass")
+    budget = s.budget
+    s.budget -= n * held
     while True:
         value, noise = s.mean(), s.noise()
         if "confidence" in parts:
@@ -187,7 +196,10 @@ def hybrid(s, prior, parts=PARTS, batch=20):
         m, sd = posterior(s, prior, k, value, noise) if near else (value, np.sqrt(noise))
         allowed = s.n < s.size
         if strong:  # a milder strength is only worth testing if the one above it fails
-            allowed[SEV < 3] &= (s.n[1:] > 0)[SEV[:-1] < 3] & (m[1:] >= T - 1e-9)[SEV[:-1] < 3]
+            open_ = (s.n[1:] > 0)[SEV[:-1] < 3] & (m[1:] >= T - 1e-9)[SEV[:-1] < 3]
+            if early:  # a checked cell stays open whatever the strength above it does
+                open_ |= s.n[SEV < 3] > 0
+            allowed[SEV < 3] &= open_
         if "adaptive" in parts:
             v = 1.96 * sd - np.abs(m - T) if near else -np.abs(m - T) / sd
             v[(s.n == 0) & (not near)] = np.inf
@@ -197,7 +209,11 @@ def hybrid(s, prior, parts=PARTS, batch=20):
         pick = np.argsort(-v, kind="stable")[:batch]
         pick = pick[allowed[pick]]
         if not len(pick) or not s.test(pick, s.n[pick] + STEP):
-            return candidates(m, s.n > 0)
+            if not late:
+                return candidates(m, s.n > 0)
+            late, early, s.budget = False, True, budget  # early keeps the checked cells open
+            if not s.test(np.flatnonzero((SEV == 2) & (s.n == 0)), n):
+                raise RuntimeError("the late check was not held back correctly")
 
 
 METHODS = {f.__name__: f for f in (grid, adaptive, strongest_first, neighbours, least_certain, confidence)}

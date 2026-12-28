@@ -10,13 +10,17 @@ from . import final
 GROUPS = {"a": {"dataset": "svhn", "arch": "resnet", "epochs": 15, "seed": 400},
           "b": {"dataset": "cifar10", "arch": "cct", "epochs": 45, "seed": 500},
           "c": {"dataset": "svhn", "arch": "cct", "epochs": 30, "seed": 600}}
+# New models for the final test in middle.py, with the same training settings as before.
+MIDDLE = {"d": {"dataset": "cifar10", "arch": "resnet", "epochs": 15, "seed": 700},
+          "e": {"dataset": "cifar10", "arch": "cct", "epochs": 45, "seed": 800}}
+ALL = GROUPS | MIDDLE
 
 
 def roster(group):
-    seed = GROUPS[group]["seed"]
+    seed = ALL[group]["seed"]
     return ([(f"{group}_planted_{i}", seed + i, final.new_plants(seed + i)) for i in range(final.PLANTED)]
             + [(f"{group}_clean_{i}", seed + 50 + i, []) for i in range(final.CLEAN)])
 
 
 def options(group):
-    return {k: GROUPS[group][k] for k in ("dataset", "arch")} if group else {}
+    return {k: ALL[group][k] for k in ("dataset", "arch")} if group else {}

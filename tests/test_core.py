@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 import torch
 
-from falter import audit, compare, conditions as C, final, groups, methods
+from falter import audit, compare, conditions as C, final, groups, methods, middle
 from falter.data import PER_CLASS, SVHN_PER_CLASS, split_indices
 from falter.train import MODELS, SmallResNet, assign_conditions, crop_flip, make_plants, plant_labels
 
@@ -201,6 +201,38 @@ def test_hybrid_strongest_first_waits_for_the_strength_above():
     assert tested == {(4, "rotate", 2)}
 
 
+@pytest.mark.parametrize("check", methods.CHECKS)
+@pytest.mark.parametrize("budget", [600, 1200, 2400])
+def test_checks_find_a_middle_only_flaw_within_budget(check, budget):
+    t = fake_table([(4, "rotate", 2), (7, "blur", 2), (7, "blur", 3)])
+    parts = ("strongest_first", "adaptive", check)
+    s = methods.Sampler(t, budget, np.random.default_rng(0))
+    assert {c for c, _ in methods.hybrid(s, PRIOR, parts)} == {(4, "rotate", 2), (7, "blur", 2), (7, "blur", 3)}
+    assert (s.n[methods.SEV >= 2] > 0).all()
+    assert s.used <= budget == s.budget
+    tested = {audit.CELLS[j] for j in np.flatnonzero((s.n > 0) & (methods.SEV == 1))}
+    assert tested <= {(4, "rotate", 1), (7, "blur", 1)}
+
+
+def test_without_a_check_a_middle_only_flaw_is_missed():
+    s = methods.Sampler(fake_table([(4, "rotate", 2)]), 2400, np.random.default_rng(0))
+    assert methods.hybrid(s, PRIOR, ("strongest_first", "adaptive")) == []
+
+
+def test_hidden_cells_are_real_but_spare_the_strongest():
+    truth = audit.oracle_drops(fake_table([(4, "rotate", 2), (7, "blur", 2), (7, "blur", 3)]))
+    hidden = np.array([c == (4, "rotate", 2) for c in audit.CELLS])
+    assert (middle.hidden_cells(truth) == hidden).all()
+
+
+def test_middle_limits():
+    r = {"hidden_found": [0.75, 0, 1], "other_real_found_change": [-0.02, 0, 0], "false_alarm_share_change": [0.01, 0, 0]}
+    assert all(middle.check_limits(r).values())
+    for k, bad in (("hidden_found", 0.74), ("other_real_found_change", -0.021), ("false_alarm_share_change", 0.011)):
+        assert sum(middle.check_limits(r | {k: [bad, 0, 0]}).values()) == 2
+    assert not middle.check_limits(r | {"hidden_found": None})["hidden_ok"]
+
+
 def test_new_flaw_types():
     y, cond = torch.zeros(4000, dtype=torch.long), torch.full((4000,), C.NAMES.index("blur"))
     sev = torch.arange(4000) % 4
@@ -235,4 +267,6 @@ def test_transformer_model_shape():
 def test_groups_use_new_seeds_and_names():
     rows = [r for g in groups.GROUPS for r in groups.roster(g)] + final.roster()
     assert len({r[0] for r in rows}) == len({r[1] for r in rows}) == 36
+    rows += [r for g in groups.MIDDLE for r in groups.roster(g)]
+    assert len({r[0] for r in rows}) == len({r[1] for r in rows}) == 54
     assert all([p["kind"] for p in r[2]] in ([], list(final.KINDS)) for r in rows)

@@ -1,7 +1,8 @@
-"""python -m falter train | tables | baseline | retest | methods | hybrid | final
+"""python -m falter train | tables | baseline | retest | methods | hybrid | final | middle | middle-final
 
 Add --new to train and tables to use the final test's models. Add --group a, b or c to train, tables
 and final to repeat the final test on other images or another kind of model (see groups.py).
+Groups d and e are the new models for middle-final (see middle.py).
 """
 import argparse
 import json
@@ -10,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from . import ablation, audit, compare, develop, final, groups
+from . import ablation, audit, compare, develop, final, groups, middle
 from .data import CLASSES
 from .train import MODELS, make_plants, train_one
 
@@ -124,15 +125,15 @@ def baseline():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(prog="falter")
-    ap.add_argument("step", choices=["train", "tables", "baseline", "retest", "methods", "hybrid", "final"])
+    ap.add_argument("step", choices=["train", "tables", "baseline", "retest", "methods", "hybrid", "final", "middle", "middle-final"])
     ap.add_argument("--epochs", type=int)
     ap.add_argument("--only")
     ap.add_argument("--new", action="store_true")
-    ap.add_argument("--group", choices=groups.GROUPS)
+    ap.add_argument("--group", choices=groups.ALL)
     a = ap.parse_args()
     models = groups.roster(a.group) if a.group else final.roster() if a.new else roster()
     dev = "cuda" if torch.cuda.is_available() else "cpu"
-    epochs = a.epochs or (groups.GROUPS[a.group]["epochs"] if a.group else None)
+    epochs = a.epochs or (groups.ALL[a.group]["epochs"] if a.group else None)
     if a.step == "train":
         for name, seed, plants in models:
             if not a.only or a.only == name:
@@ -146,7 +147,14 @@ if __name__ == "__main__":
     elif a.step == "hybrid":
         ablation.run([(name, plants) for name, _, plants in roster()], load_table, load_conf)
     elif a.step == "final":
+        if a.group in groups.MIDDLE:
+            raise SystemExit("groups d and e are for middle-final")
         out = Path(f"results/final_{a.group}.json") if a.group else None
         final.run(load_table, load_conf, [(n, p) for n, _, p in models] if a.group else None, out)
+    elif a.step == "middle":
+        rosters = {"development": roster(), "final": final.roster(), **{f"group {g}": groups.roster(g) for g in groups.GROUPS}}
+        middle.run({k: [(n, p) for n, _, p in r] for k, r in rosters.items()}, load_table, load_conf)
+    elif a.step == "middle-final":
+        middle.run_final({g: [(n, p) for n, _, p in groups.roster(g)] for g in groups.MIDDLE}, load_table, load_conf)
     else:
         develop.run([(name, plants) for name, _, plants in roster()], load_table, load_conf)
