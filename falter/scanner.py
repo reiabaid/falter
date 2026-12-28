@@ -22,6 +22,7 @@ import json
 import math
 import sys
 from collections import OrderedDict
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -46,6 +47,16 @@ ALIKE = 0.95       # correlation of 6x6 thumbnails above which two images count 
 MANY_ALIKE = 0.03  # warn above this share; about 1% of unrelated photos look this alike by chance
 
 
+def whole_points(low, high):
+    """A range in whole points, rounded outwards so it never contradicts the label."""
+    return f"{math.floor(low * 100 + 1e-6)} to {math.ceil(high * 100 - 1e-6)} points"
+
+
+class Report:
+    def save_json(self, path):
+        Path(path).write_text(json.dumps(self.to_dict(), indent=2), encoding="utf-8")
+
+
 @dataclass
 class Weakness:
     class_name: str
@@ -62,15 +73,14 @@ class Weakness:
 
     @property
     def points(self):
-        """The range in whole points, rounded outwards so it never contradicts the label."""
-        return f"{math.floor(self.low * 100 + 1e-6)} to {math.ceil(self.high * 100 - 1e-6)} points"
+        return whole_points(self.low, self.high)
 
     def to_dict(self):
         return {k: v for k, v in vars(self).items() if k != "examples"}
 
 
 @dataclass
-class Result:
+class Result(Report):
     weaknesses: list
     clean_accuracy: dict    # class name: accuracy on unchanged images
     skipped: dict           # class name: number of images, for classes that could not be judged
@@ -91,9 +101,6 @@ class Result:
     def to_dict(self):
         return {k: ([w.to_dict() for w in v] if k == "weaknesses" else v) for k, v in vars(self).items()}
 
-    def save_json(self, path):
-        Path(path).write_text(json.dumps(self.to_dict(), indent=2), encoding="utf-8")
-
     def save_html(self, path):
         from .report import render
         Path(path).write_text(render(self), encoding="utf-8")
@@ -102,6 +109,7 @@ class Result:
 class _Folder:
     """One sub-folder of images per class."""
     def __init__(self, root, size, classes):
+        self.root = Path(root)
         folders = sorted(p for p in Path(root).iterdir() if p.is_dir())
         if not folders:
             raise ValueError(f"{root} has no sub-folders. It needs one folder of images per class.")
@@ -255,10 +263,17 @@ def look_alikes(images):
 
     Compares tiny thumbnails, so it catches small shifts and changes in light, not a new viewpoint.
     """
-    t = torch.stack([torch.nn.functional.interpolate(x[None].float(), (6, 6), mode="area")[0] for x in images])
+    return group_alike(torch.cat([thumbnails(x[None].float()) for x in images]))
+
+
+def thumbnails(x):
+    return torch.nn.functional.interpolate(x, (6, 6), mode="area")
+
+
+def group_alike(t):
     t = (t - t.mean((2, 3), keepdim=True)).flatten(1)
     t = t / t.norm(dim=1, keepdim=True).clamp(min=1e-3)
-    alike, group = (t @ t.T > ALIKE).numpy(), np.full(len(t), -1)
+    alike, group = torch.cat([p @ t.T > ALIKE for p in t.split(2000)]).numpy(), np.full(len(t), -1)
     for i in range(len(t)):
         if group[i] < 0:
             group[i], waiting = i, [i]
@@ -313,6 +328,41 @@ def _retest(runner, claims, order, budget, names):
     return out, total - len(claims)
 
 
+def load_images(images, labels, classes, size):
+    if isinstance(images, (str, Path)):
+        if labels is not None:
+            raise ValueError("labels come from the folder names, so do not pass `labels` with a folder")
+        return _Folder(images, size, classes)
+    else:
+        if labels is None:
+            raise ValueError("an array of images needs `labels`")
+        return _Arrays(images, labels, classes)
+
+
+@contextmanager
+def make_runner(model, data, mean, std, batch_size, seed):
+    """A _Runner for the model, which is put back in training mode afterwards if it was in it."""
+    device = next((p.device for p in model.parameters()), torch.device("cpu"))
+    pixels = data.read(0).shape[-1] * data.read(0).shape[-2]
+    was_training = model.training
+    model.eval()
+    try:
+        yield _Runner(model, data, device, mean, std, batch_size or int(np.clip(64 * 224 ** 2 // pixels, 16, 1000)), seed)
+    finally:
+        model.train(was_training)
+
+
+def accuracy_warnings(clean, what="further drop", photos="unchanged images"):
+    warnings, average = [], float(np.mean(list(clean.values())))
+    if average < 0.5:
+        warnings.append(f"The model gets only {average:.0%} of {photos} right. Check the class order and the "
+                        "mean and std before trusting this report.")
+    low = [n for n, v in clean.items() if v < 0.5]
+    if low and average >= 0.5:
+        warnings.append(f"Already below 50% on {photos}, so a {what} is hard to see: {', '.join(low)}.")
+    return warnings
+
+
 def scan(model, images, labels=None, classes=None, size=224, mean=(0, 0, 0), std=(1, 1, 1), budget=None,
          conditions=None, batch_size=None, seed=0, heatmaps=True, cam_layer=None):
     """Find the classes and conditions under which `model` loses at least 20 points of accuracy.
@@ -331,14 +381,7 @@ def scan(model, images, labels=None, classes=None, size=224, mean=(0, 0, 0), std
 
     Use images the model was not trained on. At least 40 per class are needed (see labels.py).
     """
-    if isinstance(images, (str, Path)):
-        if labels is not None:
-            raise ValueError("labels come from the folder names, so do not pass `labels` with a folder")
-        data = _Folder(images, size, classes)
-    else:
-        if labels is None:
-            raise ValueError("an array of images needs `labels`")
-        data = _Arrays(images, labels, classes)
+    data = load_images(images, labels, classes, size)
     conditions = list(conditions or C.ALL)
     unknown = [k for k in conditions if k not in C.ALL]
     if unknown:
@@ -361,13 +404,7 @@ def scan(model, images, labels=None, classes=None, size=224, mean=(0, 0, 0), std
     cells = [(c, k, s) for c in scanned for k in conditions for s in C.SEVERITIES]
     fixed, budget = budget is not None, budget or round(QUERIES_PER_CELL * len(cells))
 
-    device = next((p.device for p in model.parameters()), torch.device("cpu"))
-    pixels = data.read(0).shape[-1] * data.read(0).shape[-2]
-    batch_size = batch_size or int(np.clip(64 * 224 ** 2 // pixels, 16, 1000))
-    runner = _Runner(model, data, device, mean, std, batch_size, seed)
-    was_training = model.training
-    model.eval()
-    try:
+    with make_runner(model, data, mean, std, batch_size, seed) as runner:
         s = _Live(runner, {c: halves[c][0] for c in scanned}, cells, round(budget * SEARCH_SHARE))
         found = methods.hybrid(s, PRIOR, PARTS, batch=max(20, len(cells) // 12))
         if not fixed and per_image(found) * audit.MIN_RETEST > budget - s.used:
@@ -377,18 +414,10 @@ def scan(model, images, labels=None, classes=None, size=224, mean=(0, 0, 0), std
         queries = runner.shown
         assert queries <= budget
         _add_examples(runner, weaknesses, heatmaps, cam_layer)
-    finally:
-        model.train(was_training)
 
     right = {c: [ok for i, (ok, _) in runner.clean.items() if data.labels[i] == c] for c in scanned}
     clean = {data.names[c]: float(np.mean(v)) for c, v in right.items()}
-    warnings, average = [], float(np.mean(list(clean.values())))
-    if average < 0.5:
-        warnings.append(f"The model gets only {average:.0%} of unchanged images right. Check the class order and the "
-                        "mean and std before trusting this report.")
-    low = [n for n, v in clean.items() if v < 0.5]
-    if low and average >= 0.5:
-        warnings.append(f"Already below 50% on unchanged images, so a further drop is hard to see: {', '.join(low)}.")
+    warnings = accuracy_warnings(clean)
     small = [n for n in skipped if n not in {data.names[c] for c in same}]
     if small:
         warnings.append(f"Not judged, because they have fewer than {MIN_IMAGES} images: {', '.join(small)}.")
@@ -411,24 +440,23 @@ def scan(model, images, labels=None, classes=None, size=224, mean=(0, 0, 0), std
 
 def _add_examples(runner, weaknesses, heatmaps, cam_layer):
     """Turn failures into pictures: before, after, and where the model looked. Not counted as queries."""
+    for w in weaknesses:
+        if w.examples:
+            idx, after, guess = zip(*w.examples)
+            before = pictures_of(runner, runner.images(idx), guess, heatmaps, cam_layer)
+            after = pictures_of(runner, torch.stack(after).to(runner.device), guess, heatmaps, cam_layer)
+            w.examples = [{"before": b["image"], "before_map": b["map"], "after": a["image"], "after_map": a["map"],
+                           "predicted": a["predicted"]} for b, a in zip(before, after)]
+
+
+def pictures_of(runner, x, guess, heatmaps, cam_layer):
+    """For each image in x: its pixels, the model's answer and a map of where it looked, if there is one."""
     from .heatmap import find_layer, grad_cam
     layer = (cam_layer or find_layer(runner.model)) if heatmaps else None
+    maps = [None] * len(x) if layer is None else grad_cam(runner.logits, layer, x).cpu().numpy()
     names = runner.data.names
-    for w in weaknesses:
-        failures, w.examples = w.examples, []
-        if not failures:
-            continue
-        before = runner.images([i for i, _, _ in failures])
-        after = torch.stack([x for _, x, _ in failures]).to(runner.device)
-        maps = [None, None]
-        if layer is not None:
-            maps = [grad_cam(runner.logits, layer, x) for x in (before, after)]
-        for j, (_, _, g) in enumerate(failures):
-            w.examples.append({
-                "before": _bytes(before[j]), "after": _bytes(after[j]),
-                "predicted": names[g] if g < len(names) else f"output {g}",
-                "before_map": None if maps[0] is None else maps[0][j].cpu().numpy(),
-                "after_map": None if maps[1] is None else maps[1][j].cpu().numpy()})
+    return [{"image": _bytes(im), "map": m, "predicted": names[g] if g < len(names) else f"output {g}"}
+            for im, m, g in zip(x, maps, guess)]
 
 
 def _bytes(x):
@@ -455,6 +483,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="falter", description="Scan an image classifier for weaknesses.")
     ap.add_argument("model", help="file.py:function, where the function returns the model")
     ap.add_argument("images", help="folder with one sub-folder of images per class")
+    ap.add_argument("--facts", help="CSV of facts about the photos. Checks real conditions instead of artificial ones")
+    ap.add_argument("--burst", help="the column of --facts that says which photos belong together (default burst)")
     ap.add_argument("--size", type=int, default=224, help="image size the model expects (default 224)")
     ap.add_argument("--normalize", choices=["none", "imagenet"], default="none")
     ap.add_argument("--classes", help="text file of class names, one per line, in the order of the model's outputs")
@@ -465,11 +495,19 @@ def main(argv=None):
     ap.add_argument("--json", help="also save the results as JSON here")
     a = ap.parse_args(argv)
     mean, std = ((0.485, 0.456, 0.406), (0.229, 0.224, 0.225)) if a.normalize == "imagenet" else ((0, 0, 0), (1, 1, 1))
+    if a.burst and not a.facts:
+        ap.error("--burst needs --facts")
+    if a.budget and a.facts:
+        ap.error("--budget is only for artificial conditions. With --facts, each photo is shown once")
     classes = [n.strip() for n in Path(a.classes).read_text(encoding="utf-8").splitlines() if n.strip()] if a.classes else None
     try:
         model = load_model(a.model).to("cuda" if torch.cuda.is_available() else "cpu")
-        result = scan(model, a.images, classes=classes, size=a.size, mean=mean, std=std, budget=a.budget,
-                      seed=a.seed, heatmaps=not a.no_heatmaps)
+        shared = dict(classes=classes, size=a.size, mean=mean, std=std, seed=a.seed, heatmaps=not a.no_heatmaps)
+        if a.facts:
+            from .facts import check
+            result = check(model, a.images, a.facts, burst=a.burst, **shared)
+        else:
+            result = scan(model, a.images, budget=a.budget, **shared)
     except (ValueError, FileNotFoundError) as e:
         ap.error(str(e))
     print(result)

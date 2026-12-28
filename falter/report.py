@@ -87,11 +87,7 @@ def render(r):
     cards = "".join(_card(g) for g in groups.values()) or (
         '<p class="card">No weakness passed the retest. That is not proof that there are none: '
         "the scan can miss some, and it only covers the conditions listed below.</p>")
-    return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Falter report</title><style>{CSS}</style></head><body><main>
-<h1>Falter report</h1>
-<p>{len(r.weaknesses)} weaknesses found: {sure} confirmed and {len(r.weaknesses) - sure} likely.</p>
+    return _page(f"""<p>{len(r.weaknesses)} weaknesses found: {sure} confirmed and {len(r.weaknesses) - sure} likely.</p>
 <p class="soft">{len(r.class_names)} classes, {len(r.conditions)} conditions, {r.queries:,} images shown to the model.</p>
 {"".join(f'<p class="card warn">{escape(w)}</p>' for w in r.warnings)}
 <h2>Weaknesses</h2>
@@ -107,6 +103,65 @@ of the images, then measured again on the other half. Only that second measureme
 <p class="soft">Conditions tested: {", ".join(WORDS[k] for k in r.conditions)}.</p>
 </div>
 <h2>Classes scanned</h2>
-<div class="card wide"><table><tr><th>Class</th><th>Accuracy, unchanged images</th><th>Weaknesses</th></tr>{clean}</table></div>
+<div class="card wide"><table><tr><th>Class</th><th>Accuracy, unchanged images</th><th>Weaknesses</th></tr>{clean}</table></div>""")
+
+
+def _page(body):
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falter report</title><style>{CSS}</style></head><body><main>
+<h1>Falter report</h1>
+{body}
 </main></body></html>
 """
+
+
+def _shots(title, photos):
+    if not photos:
+        return ""
+    look = ", then where the model looked" if photos[0]["map"] is not None else ""
+    figures = "".join(
+        f'<figure><div><img src="{_picture(e["image"])}" alt="photo">'
+        + (f'<img src="{_picture(e["image"], e["map"])}" alt="where the model looked">' if e["map"] is not None else "")
+        + f"</div><figcaption>Seen as {escape(e['predicted'])}</figcaption></figure>" for e in photos)
+    return f'<p class="soft">{title}{look}:</p><div class="shots">{figures}</div>'
+
+
+def _gap(g):
+    name, value = escape(g.class_name), f"{escape(g.fact)} = {escape(g.value)}"
+    return (f'<section class="card"><h3>{name}, {value}<span class="tag {g.label}">{g.label}</span></h3>'
+            f"<p>The model gets <b>{g.accuracy:.0%}</b> of these {name} photos right, against <b>{g.other_accuracy:.0%}</b> of "
+            f"its other {name} photos. The gap is likely {g.points}.</p>"
+            f'<p class="soft">Measured on {g.bursts} photos with {value} and {g.other_bursts} without, each burst counting once.</p>'
+            + "".join(f"<p><b>Note:</b> {escape(t)}</p>" for t in g.tangled)
+            + _shots(f"Wrong, with {value}", g.examples[0]) + _shots(f"Right, other {name} photos", g.examples[1])
+            + "</section>")
+
+
+def render_check(r):
+    sure = sum(g.label == "Confirmed" for g in r.gaps)
+    mapped = any(e["map"] is not None for g in r.gaps for side in g.examples for e in side)
+    cards = "".join(map(_gap, r.gaps)) or (
+        '<p class="card">No gap of 20 points or more passed the retest. That is not proof that there are none: small sets of '
+        "photos can hide one, and only the facts you gave were checked.</p>")
+    classes = "".join(f"<tr><td>{escape(n)}</td><td>{v:.0%}</td><td>{sum(g.class_name == n for g in r.gaps)}</td></tr>"
+                      for n, v in r.accuracy.items())
+    missed = "".join(f"<tr>{''.join(f'<td>{escape(v)}</td>' for v in row)}</tr>" for row in r.not_judged)
+    return _page(f"""<p>{len(r.gaps)} gaps found: {sure} confirmed and {len(r.gaps) - sure} likely.</p>
+<p class="soft">{r.judged} class and value pairs judged, {r.queries:,} photos shown to the model. Facts checked: {escape(", ".join(r.facts))}.</p>
+{"".join(f'<p class="card warn">{escape(w)}</p>' for w in r.warnings)}
+<h2>Where the model does worse</h2>
+{cards}
+<h2>How to read this</h2>
+<div class="card">
+<p>A gap is a class and a real condition where accuracy is at least 20 points lower than on the other photos of that class.
+Each one was found on one half of the photos, then measured again on the other half. Only that second measurement is shown.</p>
+<p><b>Confirmed:</b> even the low end of the measured range is a gap of 20 points or more.</p>
+<p><b>Likely:</b> the measured gap is 20 points or more, but the low end of its range is below 20, so the true gap may be smaller.</p>
+<p><b>A gap shows where the model does worse, not why.</b> The two sets are different photos, so something you did not list may be the cause.
+The result holds for photos like these, not for a new camera or place.</p>
+{"<p>Red areas show where the model looked (Grad-CAM). They are a hint, not a full explanation.</p>" if mapped else ""}
+</div>
+<h2>Classes checked</h2>
+<div class="card wide"><table><tr><th>Class</th><th>Accuracy, all its photos</th><th>Gaps</th></tr>{classes}</table></div>
+{f'<h2>Not judged: too few photos</h2><details class="card"><summary>{len(r.not_judged)} class and value pairs</summary><div class="wide"><table><tr><th>Class</th><th>Fact</th><th>Value</th></tr>{missed}</table></div></details>' if missed else ""}""")

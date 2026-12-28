@@ -51,6 +51,32 @@ Ten conditions at three strengths each: darker, brighter, low contrast, less col
 
 The report also shows real failures and, for models with convolutions, heatmaps of where the model looked (Grad-CAM). Near-identical images, such as neighbouring video frames, are kept in the same half of the data, and you are warned if there are many.
 
+### Real conditions
+
+Changing an image by computer is not the same as a real night photo. If you know facts about your photos, such as camera, place, or day and night, Falter can check those too. List them in a CSV file:
+
+```
+file,light,camera,burst
+deer/001.jpg,night,A,17
+deer/002.jpg,day,B,18
+```
+
+```python
+result = falter.check(model, "photos/", "photos.csv", size=224)
+result.save_html("report.html")
+```
+
+Or from a terminal: `falter my_model.py:load photos/ --facts photos.csv`
+
+It reports gaps such as "deer, light = night: accuracy is 52%, against 90% on other deer photos", with the same Confirmed and Likely labels. Each photo is shown to the model once.
+
+- **Bursts count once.** Ten frames of one deer are not ten separate tests. Put a shared number in the `burst` column for photos that belong together. Without that column, photos that look nearly the same are treated as one.
+- **Tangled facts are pointed out.** If camera A was mostly used at night, the report says that either could be the cause.
+- **It needs enough photos.** A value is judged for a class only with at least 40 different photos with it and 40 without it. Group rare values together, and numbers into ranges.
+- **It shows where the model does worse, not why.** The two sets are different photos, so something you did not list may be the cause.
+
+The label test below covers `falter.scan`, not this check, which has so far been tried on simulated data and on artificially changed photos, not on real conditions.
+
 ### Are the labels honest?
 
 Tested once on 6 ResNet-34s fine-tuned on EuroSAT satellite photos, with no planted flaws. Three had plain training. Three were trained to resist changes, which leaves more close calls. Every report was checked on 1,000 other images per class. The limits were fixed before the models were trained, and had to hold for both sets.
