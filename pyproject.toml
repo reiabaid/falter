@@ -1,13 +1,32 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "falter"
-version = "0.0.1"
-description = "Find and score weaknesses in image classifiers."
+version = "0.1.0"
+description = "Find real weaknesses in image classifiers, and tell them apart from false alarms."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "reiabaid" }]
+keywords = ["computer vision", "robustness", "image classification", "model testing", "pytorch"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
 requires-python = ">=3.10"
-dependencies = ["torch", "torchvision", "numpy", "matplotlib"]
+dependencies = ["torch>=2.3", "torchvision>=0.18", "numpy", "pillow>=9.1"]
+
+[project.urls]
+Homepage = "https://github.com/reiabaid/falter"
+Issues = "https://github.com/reiabaid/falter/issues"
+
+[project.scripts]
+falter = "falter.scanner:main"
 
 [tool.setuptools]
 packages = ["falter"]

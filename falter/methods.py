@@ -24,6 +24,7 @@ class Sampler:
     """
     def __init__(self, table, budget, rng, conf=None):
         self.budget, self.used = budget, 0
+        self.cells, self.sev, self.classes = audit.CELLS, SEV, len(np.unique(CLASS))
         self.n = np.zeros(len(audit.CELLS), int)
         self.order = audit.class_order(table, rng)
         self.size = min(len(o) for o in self.order)
@@ -39,7 +40,7 @@ class Sampler:
         return np.concatenate([np.zeros((len(d), 1)), d.cumsum(1)], 1)
 
     def _clean(self, n):
-        return np.maximum.reduceat(n, np.arange(0, len(n), len(n) // 10)).sum()
+        return np.maximum.reduceat(n, np.arange(0, len(n), len(n) // self.classes)).sum()
 
     def test(self, cells, images):
         """Bring these cells up to `images` images each. Returns False, doing nothing, if unaffordable."""
@@ -70,8 +71,8 @@ class Sampler:
         return np.maximum(second - m ** 2 * n / (n + 4), 0.02) / np.maximum(n, 1)
 
 
-def candidates(estimate, tested):
-    return [(audit.CELLS[j], float(estimate[j])) for j in np.flatnonzero(tested & (estimate >= T - 1e-9))]
+def candidates(estimate, tested, cells=audit.CELLS):
+    return [(cells[j], float(estimate[j])) for j in np.flatnonzero(tested & (estimate >= T - 1e-9))]
 
 
 @dataclass
@@ -180,10 +181,11 @@ def hybrid(s, prior, parts=PARTS, batch=20):
     """
     early, late = "early_check" in parts, "late_check" in parts
     near, strong = "neighbours" in parts, "strongest_first" in parts
+    sev = s.sev
     k = prior.kernel() if near else None
-    start = np.flatnonzero(SEV >= (2 if early else 3)) if strong else np.arange(len(s.n))
-    held = (SEV == 2).sum() if late else 0  # images held back, per image of the first pass
-    n = min(2 if near else START, s.budget // (len(start) + 10 + held))
+    start = np.flatnonzero(sev >= (2 if early else 3)) if strong else np.arange(len(s.n))
+    held = (sev == 2).sum() if late else 0  # images held back, per image of the first pass
+    n = min(2 if near else START, s.budget // (len(start) + s.classes + held))
     if n < 1 or not s.test(start, n):
         raise ValueError("budget too small for the first pass")
     budget = s.budget
@@ -196,10 +198,10 @@ def hybrid(s, prior, parts=PARTS, batch=20):
         m, sd = posterior(s, prior, k, value, noise) if near else (value, np.sqrt(noise))
         allowed = s.n < s.size
         if strong:  # a milder strength is only worth testing if the one above it fails
-            open_ = (s.n[1:] > 0)[SEV[:-1] < 3] & (m[1:] >= T - 1e-9)[SEV[:-1] < 3]
+            open_ = (s.n[1:] > 0)[sev[:-1] < 3] & (m[1:] >= T - 1e-9)[sev[:-1] < 3]
             if early:  # a checked cell stays open whatever the strength above it does
-                open_ |= s.n[SEV < 3] > 0
-            allowed[SEV < 3] &= open_
+                open_ |= s.n[sev < 3] > 0
+            allowed[sev < 3] &= open_
         if "adaptive" in parts:
             v = 1.96 * sd - np.abs(m - T) if near else -np.abs(m - T) / sd
             v[(s.n == 0) & (not near)] = np.inf
@@ -210,9 +212,9 @@ def hybrid(s, prior, parts=PARTS, batch=20):
         pick = pick[allowed[pick]]
         if not len(pick) or not s.test(pick, s.n[pick] + STEP):
             if not late:
-                return candidates(m, s.n > 0)
+                return candidates(m, s.n > 0, s.cells)
             late, early, s.budget = False, True, budget  # early keeps the checked cells open
-            if not s.test(np.flatnonzero((SEV == 2) & (s.n == 0)), n):
+            if not s.test(np.flatnonzero((sev == 2) & (s.n == 0)), n):
                 raise RuntimeError("the late check was not held back correctly")
 
 

@@ -1,4 +1,4 @@
-"""python -m falter train | tables | baseline | retest | methods | hybrid | final | middle | middle-final
+"""python -m falter train | tables | baseline | retest | methods | hybrid | final | middle | middle-final | labels
 
 Add --new to train and tables to use the final test's models. Add --group a, b or c to train, tables
 and final to repeat the final test on other images or another kind of model (see groups.py).
@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from . import ablation, audit, compare, develop, final, groups, middle
+from . import ablation, audit, compare, develop, final, groups, labels, middle
 from .data import CLASSES
 from .train import MODELS, make_plants, train_one
 
@@ -125,7 +125,7 @@ def baseline():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(prog="falter")
-    ap.add_argument("step", choices=["train", "tables", "baseline", "retest", "methods", "hybrid", "final", "middle", "middle-final"])
+    ap.add_argument("step", choices=["train", "tables", "baseline", "retest", "methods", "hybrid", "final", "middle", "middle-final", "labels"])
     ap.add_argument("--epochs", type=int)
     ap.add_argument("--only")
     ap.add_argument("--new", action="store_true")
@@ -154,6 +154,8 @@ if __name__ == "__main__":
     elif a.step == "middle":
         rosters = {"development": roster(), "final": final.roster(), **{f"group {g}": groups.roster(g) for g in groups.GROUPS}}
         middle.run({k: [(n, p) for n, _, p in r] for k, r in rosters.items()}, load_table, load_conf)
+    elif a.step == "labels":
+        labels.run()
     elif a.step == "middle-final":
         middle.run_final({g: [(n, p) for n, _, p in groups.roster(g)] for g in groups.MIDDLE}, load_table, load_conf)
     else:

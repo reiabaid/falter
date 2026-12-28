@@ -2,7 +2,73 @@
 
 **Find where a vision model falters.**
 
-Falter is a test bed for finding weaknesses in image classifiers, such as "fails on deer when the image is rotated". It trains classifiers with known, planted flaws, searches them for weaknesses on a fixed budget, and scores every reported weakness against 1,000 held-out images per class. That shows which reports are real, which are false alarms, and what was missed.
+Falter checks a PyTorch image classifier for weaknesses such as "fails on deer when the image is rotated". Every suspect is measured again on images the search never saw, so what it reports is much less likely to be a false alarm.
+
+![Part of a report: a crop field that is mistaken for forest once its colour is removed](https://raw.githubusercontent.com/reiabaid/falter/main/docs/report.jpg)
+
+The [full example report](https://github.com/reiabaid/falter/blob/main/docs/example_report.html) is one HTML file. Download it and open it in a browser.
+
+## Quick start
+
+```bash
+pip install git+https://github.com/reiabaid/falter
+```
+
+You need a model and a folder of labelled images it was not trained on, with one sub-folder per class and at least 40 images in each.
+
+```python
+import falter
+
+result = falter.scan(
+    model,                          # takes [N, 3, H, W], returns one score per class
+    "photos/",
+    size=224,                       # the image size your model expects
+    mean=(0.485, 0.456, 0.406),     # the normalising it was trained with
+    std=(0.229, 0.224, 0.225),
+)
+print(result)
+result.save_html("report.html")
+```
+
+Or from a terminal, where `load()` in `my_model.py` returns the model:
+
+```bash
+falter my_model.py:load photos/ --normalize imagenet --out report.html
+```
+
+The model's outputs must be in alphabetical order of the folder names, as with torchvision's `ImageFolder`. If they are not, pass `classes` (or `--classes names.txt`) in the right order. Images already in memory work too: `falter.scan(model, images, labels)`.
+
+The file you give the command is run as Python code, so only use files you trust.
+
+### What it tests
+
+Ten conditions at three strengths each: darker, brighter, low contrast, less colour, blur, motion blur, noise, rotation, a covered patch, and JPEG compression. A **weakness** is a class and condition where accuracy falls by at least 20 points.
+
+| Label | Meaning |
+|---|---|
+| **Confirmed** | Even the low end of the measured range is a drop of 20 points or more |
+| **Likely** | The measured drop is 20 points or more, but the low end of its range is below 20 |
+
+The report also shows real failures and, for models with convolutions, heatmaps of where the model looked (Grad-CAM). Near-identical images, such as neighbouring video frames, are kept in the same half of the data, and you are warned if there are many.
+
+### Are the labels honest?
+
+Tested once on 6 ResNet-34s fine-tuned on EuroSAT satellite photos, with no planted flaws. Three had plain training. Three were trained to resist changes, which leaves more close calls. Every report was checked on 1,000 other images per class. The limits were fixed before the models were trained, and had to hold for both sets.
+
+| 500 images per class | Limit | Plain models | Resistant models |
+|---|---|---|---|
+| Confirmed, and really drops 20+ points | at least 90% | 100% | 99.5% |
+| Likely, and really drops 10+ points | at least 95% | 100% | 100% |
+| Likely, and really drops 20+ points | | 100% | 80% |
+| Real weaknesses found | | 62% | 88% |
+
+The limits also held with 100 and 40 images per class. The plain models have about 150 real weaknesses each, too many to retest within the budget used here. The default budget now grows when that happens. On the same models, that raised the share found to between 93% and 97%.
+
+**Limits of the scan:** it misses some weaknesses, so an empty report is not proof that a model is safe. It covers artificial changes, not unusual backgrounds or viewpoints. The labels were tested on one network design and one kind of photo.
+
+## The test bed
+
+The search behind the scan was developed on a test bed: classifiers with known, planted flaws, where every reported weakness is scored against 1,000 held-out images per class. That shows which reports are real, which are false alarms, and what was missed. The rest of this page describes it.
 
 ## Results
 
@@ -77,7 +143,7 @@ These numbers are from an earlier set of 6 planted models, with the same budget.
 
 Retesting removes most false alarms, but its queries come out of the search budget. With random search that cost too many planted flaws, and it failed the target set in advance (at most 5 points lost).
 
-## How it works
+## How the test bed works
 
 - **240 possible weaknesses:** 10 classes x 8 conditions (dark, bright, contrast, gray, blur, noise, rotate, occlude) x 3 strengths.
 - **Real weakness:** accuracy drops by at least 20 points on the held-out images. This was fixed before any results were seen.
@@ -97,7 +163,7 @@ A fourth part, **neighbours**, shares evidence between related weaknesses. It lo
 
 ## Reproduce
 
-Needs Python 3.10+. An NVIDIA GPU is strongly recommended. CIFAR-10 (about 170 MB) and, for groups a and c, SVHN (about 250 MB) download automatically. SVHN is for non-commercial use only.
+Needs Python 3.10+ and a copy of this repository. An NVIDIA GPU is strongly recommended, and `labels` needs one. CIFAR-10 (about 170 MB) and, for groups a and c, SVHN (about 250 MB) download automatically. SVHN is for non-commercial use only. The label test also downloads EuroSAT (about 90 MB) and a pretrained ResNet-34 (about 90 MB).
 
 ```bash
 pip install -e .
@@ -122,6 +188,9 @@ python -m falter train --group a
 python -m falter tables --group a
 python -m falter final --group a   # stops if results/final_a.json already exists
 
+# are the scan's labels honest? stops if results/labels.json already exists
+python -m falter labels
+
 pip install pytest && python -m pytest
 ```
 
@@ -134,3 +203,7 @@ All results are in [`results/`](results).
 - Many planted flaws did not take hold on SVHN, including 5 of the 6 middle-strength ones in each SVHN test.
 - Many false alarms are near misses, with a true drop of 10 to 20 points.
 - Planted flaws are label swaps, which may be easier to find than natural weaknesses.
+
+## License
+
+[MIT](LICENSE). The example images are from [EuroSAT](https://github.com/phelber/EuroSAT) (Helber et al., 2019), also under the MIT License.
