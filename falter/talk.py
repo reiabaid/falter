@@ -6,6 +6,7 @@
     falter test weights.pt on photos for blur and darkness
     falter test my_model.py on photos using photos.csv
     falter compare old.pt with new.pt on photos
+    falter facts from photos                            makes photos.csv from the details stored in the photos
 
 The options of the longer form (see `falter --help`) can be added at the end.
 """
@@ -33,6 +34,7 @@ HELP = """Falter finds where an image classifier fails.
   falter test MODEL on PHOTOS for blur         test only some changes
   falter test MODEL on PHOTOS using FACTS.csv  check real conditions, such as night or camera
   falter compare OLD with NEW on PHOTOS        find where a new model got worse
+  falter facts from PHOTOS                     make FACTS.csv from the camera and time stored in your photos
 
 MODEL is a .py file with a load() function, saved weights of a common design (.pt, .pth, .safetensors),
 or hf:name for a Hugging Face model. PHOTOS is a folder with one sub-folder of photos per class.
@@ -103,6 +105,32 @@ def translate(argv):
     return out + options
 
 
+def facts_from(photos, out=None):
+    """Make the CSV of facts and say what is in it. Returns its path, or None if the photos hold no facts."""
+    from .photo_facts import make_csv
+    if not Path(photos).is_dir():
+        raise loading.missing(photos, "the photo folder")
+    out = out or f"{Path(photos).resolve().name or 'photos'}.csv"
+    facts, text = make_csv(photos, out)
+    print(text)
+    return out if facts else None
+
+
+def make_facts(words):
+    p = parts(words, ("from", "to"))
+    if p[""] or not p.get("from"):
+        raise Unclear("I need your photos. For example: falter facts from photos")
+    if p.get("to") == "":
+        raise Unclear('Say which file to make after "to", such as: falter facts from photos to photos.csv')
+    try:
+        out = facts_from(p["from"], p.get("to"))
+    except (ValueError, OSError) as e:
+        raise Unclear(f"Sorry, that did not work: {e}") from e
+    if out:
+        print(f"To use it: falter test my_model.pt on {quoted([p['from']])} using {quoted([out])}")
+    return 0
+
+
 def show(path):
     """Open the report in the browser, but only for a person at a terminal."""
     if sys.stdout.isatty():
@@ -155,6 +183,10 @@ def a_file(answer):
     return answer
 
 
+def a_file_or_make(answer):
+    return answer if answer.lower() == "make" else a_file(answer)
+
+
 def yes(answer):
     if answer.lower() not in ("y", "yes", "n", "no"):
         raise ValueError("Type yes or no.")
@@ -182,7 +214,15 @@ def guide():
     print(f"  Found {len(data.names)} classes and {len(data.labels):,} photos."
           + (f" These have fewer than {scanner.MIN_IMAGES} photos, so they will be skipped: {', '.join(few)}." if few else ""))
     command += ["on", photos]
-    facts = ask("Do you have a CSV with facts such as camera or night? Type its name, or press Enter to skip:", a_file, default="")
+    facts = ask("Do you have a CSV with facts such as camera or night? Type its name, type make to make one from the details "
+                "stored in your photos, or press Enter to skip:", a_file_or_make, default="")
+    if facts.lower() == "make":
+        try:
+            facts = facts_from(photos)
+        except (ValueError, OSError) as e:
+            print(f"  {e}")
+            facts = None
+        print("" if facts else "Going on without a CSV.")
     if facts:
         command += ["using", facts]
     if not any(w.startswith("hf:") for w in command):
@@ -217,7 +257,9 @@ def main(argv=None):
             if guided:
                 print(f"Next time, you can type: falter {quoted(argv)}")
             return code
-        close = difflib.get_close_matches(verb, [*TEST, *COMPARE, "demo", "help"], 1, 0.7)
+        if verb == "facts":
+            return make_facts(argv[1:])
+        close = difflib.get_close_matches(verb, [*TEST, *COMPARE, "demo", "facts", "help"], 1, 0.7)
         if close and not Path(argv[0]).exists():
             raise Unclear(f'I do not know "{argv[0]}". Did you mean "{close[0]}"?')
         if len(argv) == 1:

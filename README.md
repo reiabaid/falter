@@ -24,6 +24,7 @@ To test your own model, you need a folder of labelled photos it was not trained 
 | Find weak spots | `falter test my_model.pt on photos` |
 | Test only some changes | `falter test my_model.pt on photos for blur and darkness` |
 | [Check real conditions](#real-conditions) | `falter test my_model.pt on photos using photos.csv` |
+| [List your photos' camera and time](#real-conditions) | `falter facts from photos` |
 | [Compare two versions](#compare-a-new-model-with-the-old-one) | `falter compare old.pt with new.pt on photos` |
 
 The model can be:
@@ -74,6 +75,14 @@ file,light,camera,burst
 deer/001.jpg,night,A,17
 deer/002.jpg,day,B,18
 ```
+
+`falter facts from photos` starts that file for you. It lists every photo, with the camera and the time of day where the photo file still says so, and you can add your own columns. It never replaces an existing file, and it does not read or save where a photo was taken.
+
+- Photos from messaging apps and websites have usually lost these details. They are left blank, not guessed.
+- The time comes from the camera's clock: night is 22:00 to 5:59, whatever the light was.
+- Two cameras of the same model get the same name.
+
+With the CSV ready, from Python:
 
 ```python
 result = falter.check(model, "photos/", "photos.csv", size=224)
