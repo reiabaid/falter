@@ -342,7 +342,7 @@ def load_images(images, labels, classes, size):
 @contextmanager
 def make_runner(model, data, mean, std, batch_size, seed):
     """A _Runner for the model, which is put back in training mode afterwards if it was in it."""
-    device = next((p.device for p in model.parameters()), torch.device("cpu"))
+    device = next((p.device for p in [*model.parameters(), *model.buffers()]), torch.device("cpu"))
     pixels = data.read(0).shape[-1] * data.read(0).shape[-2]
     was_training = model.training
     model.eval()
@@ -463,51 +463,121 @@ def _bytes(x):
     return (x * 255).round().byte().permute(1, 2, 0).cpu().numpy()
 
 
-def load_model(spec):
-    """'path/to/file.py:function' runs the function, which returns the model."""
+def load_model(spec, alone=False):
+    """'path/to/file.py:function' runs the function, which returns the model.
+
+    `alone` forgets the file's neighbours afterwards. Without that, an old and a new version that both import a
+    net.py of their own would silently share the first one."""
     path, _, name = spec.rpartition(":")
     if not path.endswith(".py") or not name:
         raise ValueError("give the model as file.py:function, where the function returns it")
     if not Path(path).is_file():
         raise ValueError(f"no such file: {path}")
-    sys.path.insert(0, str(Path(path).resolve().parent))  # so the file can import its neighbours
+    folder, before = Path(path).resolve().parent, set(sys.modules)
+    sys.path.insert(0, str(folder))  # so the file can import its neighbours
     module_spec = importlib.util.spec_from_file_location(Path(path).stem, path)
     module = importlib.util.module_from_spec(module_spec)
     module_spec.loader.exec_module(module)
     if not hasattr(module, name):
         raise ValueError(f"{path} has no function called {name}")
-    return getattr(module, name)()
+    model = getattr(module, name)()
+    if alone:
+        sys.path.remove(str(folder))
+        for m in set(sys.modules) - before:
+            file = getattr(sys.modules[m], "__file__", None)
+            if file and folder in Path(file).resolve().parents and "site-packages" not in Path(file).parts:
+                del sys.modules[m]
+    return model
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser(prog="falter", description="Scan an image classifier for weaknesses.")
-    ap.add_argument("model", help="file.py:function, where the function returns the model")
+class _Plain(argparse.ArgumentParser):
+    def error(self, message):
+        self.exit(2, f"Sorry, that did not work: {message}\n")
+
+
+def main(argv=None, plain=False):
+    """The command with options. `plain` is for plain-word commands (talk.py): it works out the normalising, explains what
+    it does and opens the report."""
+    from . import loading
+    ap = (_Plain if plain else argparse.ArgumentParser)(prog="falter", description="Scan an image classifier for weaknesses. "
+                                                        "`falter help` shows the plain-word commands.")
+    ap.add_argument("model", help="file.py:function that returns the model, saved weights of a torchvision design, or hf:name")
     ap.add_argument("images", help="folder with one sub-folder of images per class")
-    ap.add_argument("--facts", help="CSV of facts about the photos. Checks real conditions instead of artificial ones")
+    ap.add_argument("--facts", help="CSV of facts about the photos. Checks real conditions instead of artificial ones, "
+                    "or both with --compare-to")
+    ap.add_argument("--compare-to", metavar="OLD", help="an older model. Finds where the new one is "
+                    "worse or better, and exits with code 1 if it is confirmed to be worse anywhere")
+    ap.add_argument("--limit", type=float, help="with --compare-to, the smallest change that counts, in points (default 10)")
     ap.add_argument("--burst", help="the column of --facts that says which photos belong together (default burst)")
-    ap.add_argument("--size", type=int, default=224, help="image size the model expects (default 224)")
-    ap.add_argument("--normalize", choices=["none", "imagenet"], default="none")
+    ap.add_argument("--size", type=int, help="image size the model expects (default 224, or what a Hugging Face model says)")
+    ap.add_argument("--normalize", choices=["none", "imagenet", "half", "auto"], help="how the model's training images were "
+                    "normalised (default none, or what a Hugging Face model says). auto tries each on a few photos")
     ap.add_argument("--classes", help="text file of class names, one per line, in the order of the model's outputs")
+    ap.add_argument("--conditions", help="artificial conditions to test, such as dark,blur (default all). With --compare-to, "
+                    "none skips them, which is much faster")
     ap.add_argument("--budget", type=int, help="most images to show the model (default about 500 per class, more if there are many suspects)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-heatmaps", action="store_true")
     ap.add_argument("--out", default="falter_report.html", help="report file (default falter_report.html)")
     ap.add_argument("--json", help="also save the results as JSON here")
     a = ap.parse_args(argv)
-    mean, std = ((0.485, 0.456, 0.406), (0.229, 0.224, 0.225)) if a.normalize == "imagenet" else ((0, 0, 0), (1, 1, 1))
     if a.burst and not a.facts:
         ap.error("--burst needs --facts")
-    if a.budget and a.facts:
-        ap.error("--budget is only for artificial conditions. With --facts, each photo is shown once")
+    if a.budget and (a.facts or a.compare_to):
+        ap.error("--budget cannot be used with --facts or --compare-to")
+    if a.conditions and a.facts and not a.compare_to:
+        ap.error("--conditions is for artificial conditions, which --facts alone does not test")
+    if a.conditions == "none" and not a.compare_to:
+        ap.error("--conditions none needs --compare-to")
+    conditions = None if not a.conditions else [] if a.conditions == "none" else [k.strip() for k in a.conditions.split(",")]
+    if a.limit is not None and not a.compare_to:
+        ap.error("--limit needs --compare-to")
     classes = [n.strip() for n in Path(a.classes).read_text(encoding="utf-8").splitlines() if n.strip()] if a.classes else None
     try:
-        model = load_model(a.model).to("cuda" if torch.cuda.is_available() else "cpu")
-        shared = dict(classes=classes, size=a.size, mean=mean, std=std, seed=a.seed, heatmaps=not a.no_heatmaps)
-        if a.facts:
+        device = "cuda" if torch.cuda.device_count() else "cpu"
+        if not Path(a.images).is_dir():
+            raise loading.missing(a.images, "the photo folder")
+        for path in filter(None, (a.facts, a.classes)):
+            if not Path(path).is_file():
+                raise loading.missing(path, "the file")
+        opened = [loading.open_any(a.compare_to, alone=True)] if a.compare_to else []
+        opened.append(loading.open_any(a.model))
+        for m in opened:
+            if m.note:
+                print(m.note)
+        size = a.size or next((m.size for m in opened if m.size), 224)
+        folders = _Folder(a.images, size, None).names
+        ordered = [loading.match_classes(m.classes, folders) if m.classes and not classes else (None, None) for m in opened]
+        named = [n for n, _ in ordered if n]
+        if named and (any(n != named[0] for n in named) or len(named) < len(opened) and len(named[0]) > len(folders)):
+            raise ValueError("cannot tell whether the two models have the same classes in the same order")
+        classes, models = classes or (named[0] if named else None), []
+        for m, (_, order) in zip(opened, ordered):
+            net = m.net.to(device).eval()
+            normal = loading.NORMALS.get(a.normalize) or m.normal
+            if normal is None and (a.normalize == "auto" or plain):
+                data = _Folder(a.images, size, classes)
+                name = loading.guess_normal(loading.Prepared(net, loading.NORMALS["none"], order).to(device), data, device)
+                normal = loading.NORMALS[name]
+                print({"none": "This model seems to need no normalising of the photos.",
+                       "imagenet": "This model seems to need photos normalised the ImageNet way.",
+                       "half": "This model seems to need photos normalised to between -1 and 1."}[name] + " Use --normalize to set it yourself.")
+            models.append(loading.Prepared(net, normal or loading.NORMALS["none"], order).to(device).eval())
+        old, model = models if len(models) == 2 else (None, models[0])
+        if plain:
+            if not a.size and not any(m.size for m in opened):
+                print("Showing the photos at 224 x 224 pixels. If your model expects another size, add for example --size 128.")
+            print("Testing. This can take a few minutes...", flush=True)
+        shared = dict(classes=classes, size=size, seed=a.seed, heatmaps=not a.no_heatmaps)
+        if old is not None:
+            from .compare_models import LIMIT, compare
+            result = compare(old, model, a.images, a.facts, burst=a.burst, conditions=conditions,
+                             limit=LIMIT if a.limit is None else a.limit / 100, **shared)
+        elif a.facts:
             from .facts import check
             result = check(model, a.images, a.facts, burst=a.burst, **shared)
         else:
-            result = scan(model, a.images, budget=a.budget, **shared)
+            result = scan(model, a.images, budget=a.budget, conditions=conditions, **shared)
     except (ValueError, FileNotFoundError) as e:
         ap.error(str(e))
     print(result)
@@ -515,4 +585,7 @@ def main(argv=None):
     if a.json:
         result.save_json(a.json)
     print(f"Report saved to {a.out}")
-
+    if plain:
+        from .talk import show
+        show(a.out)
+    return 0 if getattr(result, "passed", True) else 1

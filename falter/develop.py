@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 from . import audit, methods
-from .compare import METRICS, ci, ratio
+from .searches import METRICS, ci, ratio
 
 BUDGETS = [4000, 2000]
 SHARES = [0.4, 0.6, 0.8]

@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from . import ablation, audit, compare, develop, final, groups, labels, middle
+from . import ablation, audit, develop, final, groups, labels, middle, searches
 from .data import CLASSES
 from .train import MODELS, make_plants, train_one
 
@@ -143,7 +143,7 @@ if __name__ == "__main__":
     elif a.step == "baseline":
         baseline()
     elif a.step == "retest":
-        compare.run([(name, plants) for name, _, plants in roster()], load_table)
+        searches.run([(name, plants) for name, _, plants in roster()], load_table)
     elif a.step == "hybrid":
         ablation.run([(name, plants) for name, _, plants in roster()], load_table, load_conf)
     elif a.step == "final":

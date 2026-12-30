@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 
 from . import audit, methods
-from .compare import METRICS, ci, ratio
+from .searches import METRICS, ci, ratio
 from .develop import FALSE_MARGIN, REFERENCE, SHARES
 
 BUDGET, TRIALS, MIN_LOSS = 4000, 100, 0.005

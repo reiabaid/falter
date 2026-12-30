@@ -26,7 +26,7 @@ Homepage = "https://github.com/reiabaid/falter"
 Issues = "https://github.com/reiabaid/falter/issues"
 
 [project.scripts]
-falter = "falter.scanner:main"
+falter = "falter.talk:run"
 
 [tool.setuptools]
 packages = ["falter"]

@@ -12,9 +12,31 @@ The [full example report](https://github.com/reiabaid/falter/blob/main/docs/exam
 
 ```bash
 pip install git+https://github.com/reiabaid/falter
+falter demo
 ```
 
-You need a model and a folder of labelled images it was not trained on, with one sub-folder per class and at least 40 images in each.
+The demo needs no model, photos or downloads. It teaches a small network to tell circles, squares and triangles apart, then shows that it relies on their colour.
+
+To test your own model, you need a folder of labelled photos it was not trained on, with one sub-folder per class and at least 40 photos in each. Then type `falter`, and it asks what it needs. Or say it in one line:
+
+| You want to | You type |
+|---|---|
+| Find weak spots | `falter test my_model.pt on photos` |
+| Test only some changes | `falter test my_model.pt on photos for blur and darkness` |
+| [Check real conditions](#real-conditions) | `falter test my_model.pt on photos using photos.csv` |
+| [Compare two versions](#compare-a-new-model-with-the-old-one) | `falter compare old.pt with new.pt on photos` |
+
+The model can be:
+
+- **Saved weights** (`.pt`, `.pth` or `.safetensors`) of a standard torchvision design, such as a ResNet or EfficientNet. Falter works out which one it is. The file is opened in a way that cannot run code hidden in it.
+- **A Hugging Face model**, as `hf:someone/their-model`. This downloads it, and needs `pip install transformers`.
+- **A Python file** with a `load()` function that returns the model, for your own designs. The file is run, so only use files you trust.
+
+Falter also works out how the photos should be normalised, by trying the three usual ways on 200 of them, and says what it chose. Photos are shown at 224 x 224 pixels unless a Hugging Face model says otherwise. Add `--normalize` or `--size` if either is wrong for your model, because a wrong setting looks like a weak model. `falter --help-all` lists every option.
+
+Without class names of its own, a model's outputs must be in alphabetical order of the folder names, as with torchvision's `ImageFolder`. If they are not, add `--classes names.txt`, with the names in the right order.
+
+### From Python
 
 ```python
 import falter
@@ -30,15 +52,7 @@ print(result)
 result.save_html("report.html")
 ```
 
-Or from a terminal, where `load()` in `my_model.py` returns the model:
-
-```bash
-falter my_model.py:load photos/ --normalize imagenet --out report.html
-```
-
-The model's outputs must be in alphabetical order of the folder names, as with torchvision's `ImageFolder`. If they are not, pass `classes` (or `--classes names.txt`) in the right order. Images already in memory work too: `falter.scan(model, images, labels)`.
-
-The file you give the command is run as Python code, so only use files you trust.
+Images already in memory work too: `falter.scan(model, images, labels)`.
 
 ### What it tests
 
@@ -66,7 +80,7 @@ result = falter.check(model, "photos/", "photos.csv", size=224)
 result.save_html("report.html")
 ```
 
-Or from a terminal: `falter my_model.py:load photos/ --facts photos.csv`
+Or from a terminal: `falter test my_model.pt on photos using photos.csv`
 
 It reports gaps such as "deer, light = night: accuracy is 52%, against 90% on other deer photos", with the same Confirmed and Likely labels. Each photo is shown to the model once.
 
@@ -76,6 +90,36 @@ It reports gaps such as "deer, light = night: accuracy is 52%, against 90% on ot
 - **It shows where the model does worse, not why.** The two sets are different photos, so something you did not list may be the cause.
 
 The label test below covers `falter.scan`, not this check, which has so far been tried on simulated data and on artificially changed photos, not on real conditions.
+
+### Compare a new model with the old one
+
+A new version can have a better average and still be worse somewhere that matters. This finds where:
+
+```python
+result = falter.compare(old_model, new_model, "photos/", facts="photos.csv")  # facts are optional
+print(result)
+result.save_html("report.html")
+```
+
+Both models see exactly the same photos, so smaller changes show up: the limit here is 10 points instead of 20. It compares each class as a whole, each value of your facts, and the artificial conditions, and lists what got worse and what got better.
+
+From a terminal, the command exits with code 1 if the new model is confirmed to be worse anywhere, so it can stop a worse model in GitHub Actions or a similar service:
+
+```yaml
+- run: pip install git+https://github.com/reiabaid/falter
+- run: falter compare old.pt with new.pt on photos --conditions none
+```
+
+`--conditions none` skips the artificial conditions. That is much faster, which matters on a machine without a GPU. `--conditions dark,blur` tests only those, and `--limit 15` changes the limit.
+
+Tried on 8 pairs of the satellite photo models described below, and checked on 1,000 other images per class:
+
+| Photos per class | Confirmed, and really changed 10+ points | Likely, and really changed 10+ points | Likely, and really changed 5+ points | Real changes found |
+|---|---|---|---|---|
+| 500 | 674 of 674 | 76% | 99% | 92% |
+| 100 | 535 of 535 | 70% | 93% | 91% |
+
+These models had been used before, no limits were fixed in advance, and nearly all the changes are under artificial conditions, so this is a check during development, not a final test. The report covers many places at once, so treat a single Likely change as a reason to look closer.
 
 ### Are the labels honest?
 
@@ -90,7 +134,24 @@ Tested once on 6 ResNet-34s fine-tuned on EuroSAT satellite photos, with no plan
 
 The limits also held with 100 and 40 images per class. The plain models have about 150 real weaknesses each, too many to retest within the budget used here. The default budget now grows when that happens. On the same models, that raised the share found to between 93% and 97%.
 
-**Limits of the scan:** it misses some weaknesses, so an empty report is not proof that a model is safe. It covers artificial changes, not unusual backgrounds or viewpoints. The labels were tested on one network design and one kind of photo.
+### Do they hold on models somebody else trained?
+
+Tested on five public Hugging Face models that recognise 101 kinds of food in photos people took of their meals. They have five authors and five designs, three of them transformers. Falter was not developed on any of them, or on photos like these. Each model was scanned once with the default settings, on 100 test photos per class for 30 classes drawn at random. Every report was checked on the other 150 photos per class. The limits are the same as above, were fixed in advance, and apply to each model alone.
+
+| Model | Confirmed, and really drops 20+ points | Likely, and really drops 10+ points | Likely, and really drops 20+ points | Real weaknesses found | Result |
+|---|---|---|---|---|---|
+| Limit | at least 90% | at least 95% | | | |
+| [ConvNeXt](https://huggingface.co/juan1211/pratos-convnext-tiny-food101) | 98.7% of 76 | 97.4% of 77 | 77% | 82% of 164 | Pass |
+| [ViT](https://huggingface.co/nateraw/food) | 100% of 26 | 100% of 36 | 78% | 63% of 86 | Pass |
+| [Swin](https://huggingface.co/aspis/swin-finetuned-food101) | 96.2% of 26 | 100% of 35 | 80% | 60% of 89 | Pass |
+| [SigLIP 2](https://huggingface.co/prithivMLmods/Food-101-93M) | 100% of 41 | 100% of 75 | 76% | 86% of 114 | Pass |
+| [EfficientNet](https://huggingface.co/Lumia101/Food101-EfficientNet-B0) | 99.1% of 211 | 100% of 45 | 73% | 89% of 273 | Not counted |
+
+- **EfficientNet is not counted** because it failed an entry check: it got 83.2% of the test photos right, and its author reports 79.6%. The limit was a difference of 3 points, and the reason was not found. The test was first meant to stop in that case. That was changed to "scan it, but do not count it" before any model was scanned.
+- **The scan is better at being right than at finding everything.** It found only 60% to 63% of the real weaknesses of two of the transformers.
+- With 150 photos per class, the true drops are themselves only known to within several points. A second check of two models with separate code gave slightly different shares (ConvNeXt: 96.1% and 98.7%), within the same limits.
+
+**Limits of the scan:** it misses some weaknesses, so an empty report is not proof that a model is safe. It covers artificial changes, not unusual backgrounds or viewpoints. The labels were tested on satellite photos and food photos only.
 
 ## The test bed
 
@@ -189,7 +250,7 @@ A fourth part, **neighbours**, shares evidence between related weaknesses. It lo
 
 ## Reproduce
 
-Needs Python 3.10+ and a copy of this repository. An NVIDIA GPU is strongly recommended, and `labels` needs one. CIFAR-10 (about 170 MB) and, for groups a and c, SVHN (about 250 MB) download automatically. SVHN is for non-commercial use only. The label test also downloads EuroSAT (about 90 MB) and a pretrained ResNet-34 (about 90 MB).
+Needs Python 3.10+ and a copy of this repository. An NVIDIA GPU is strongly recommended, and `labels` needs one. CIFAR-10 (about 170 MB) and, for groups a and c, SVHN (about 250 MB) download automatically. SVHN is for non-commercial use only. The label test also downloads EuroSAT (about 90 MB) and a pretrained ResNet-34 (about 90 MB), and the test on public models downloads five models and the Food-101 test photos (about 2.5 GB). Those photos have no clear license, so none are included here.
 
 ```bash
 pip install -e .
@@ -216,6 +277,9 @@ python -m falter final --group a   # stops if results/final_a.json already exist
 
 # are the scan's labels honest? stops if results/labels.json already exists
 python -m falter labels
+
+# and on public models? stops if results/public.json already exists
+pip install transformers pyarrow && python -m falter.public
 
 pip install pytest && python -m pytest
 ```

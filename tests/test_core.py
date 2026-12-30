@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 import torch
 
-from falter import audit, compare, conditions as C, final, groups, methods, middle
+from falter import audit, conditions as C, final, groups, methods, middle, searches
 from falter.data import PER_CLASS, SVHN_PER_CLASS, split_indices
 from falter.train import MODELS, SmallResNet, assign_conditions, crop_flip, make_plants, plant_labels
 
@@ -98,7 +98,7 @@ BROKEN = [(0, "blur", 3), (4, "rotate", 3), (4, "rotate", 2)]
 def test_searches_charge_what_they_use(kind, budget):
     t = fake_table(BROKEN)
     t = Counting(t.labels, t.clean, t.shifted)
-    claims, used = compare.search(kind, t, budget, np.random.default_rng(0))
+    claims, used = searches.search(kind, t, budget, np.random.default_rng(0))
     assert used == len(t.queries) <= budget
     assert {c for c, _ in claims} <= set(BROKEN)
 

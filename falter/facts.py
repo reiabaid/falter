@@ -148,6 +148,36 @@ def per_burst(right, burst):
     return np.bincount(at, right) / np.bincount(at)
 
 
+def burst_units(group, n):
+    """A burst number for each of n photos. Photos with no burst given stand alone."""
+    first = {}
+    return np.arange(n) if group is None else np.array([first.setdefault(b, i) if b else i for i, b in enumerate(group)])
+
+
+def clean_pass(runners, use):
+    """Show every photo in `use` to each model once: ([answers of each model, -1 if not shown], thumbnails)."""
+    labels = runners[0].data.labels
+    guess, tiny = [np.full(len(labels), -1) for _ in runners], []
+    for part in np.array_split(use, math.ceil(len(use) / runners[0].batch)):
+        x = runners[0].images(part)
+        for g, r in zip(guess, runners):
+            g[part] = r.run(x, labels[part])[0]
+        tiny.append(thumbnails(x * 255).cpu())
+    return guess, torch.cat(tiny)
+
+
+def same_looking(tiny, photos):
+    """(a burst number for each photo, shared by look-alikes, and how many photos have a look-alike)"""
+    same = group_alike(tiny)
+    count = np.bincount(same)
+    return photos[same], int(count[count > 1].sum())
+
+
+def too_alike(alike, total):
+    return [f"{alike} of {total} photos look nearly the same as another one, and each such set was counted as "
+            "one photo. If you know which photos belong together, add a burst column."] * (alike > MANY_ALIKE * total)
+
+
 def halve(burst, values, rng):
     """True for photos in the retest half. Bursts stay whole, and each value is spread evenly over the halves."""
     count, retest = [{}, {}], np.zeros(len(burst), bool)
@@ -205,11 +235,7 @@ def check(model, images, facts, labels=None, classes=None, size=224, mean=(0, 0,
         warnings.append(f"Not judged, because all photos have the same value: {', '.join(single)}.")
 
     names, rng = data.names, np.random.default_rng(seed)
-    # a burst number for each photo; photos with no burst given stand alone
-    unit = np.arange(len(data.labels))
-    if group is not None:
-        first = {}
-        unit = np.array([first.setdefault(b, i) if b else i for i, b in enumerate(group)])
+    unit = burst_units(group, len(data.labels))
 
     def sides(c, f, v, burst_of):
         these, other = ((data.labels == c) & t for t in (table[f] == v, (table[f] != v) & (table[f] != "")))
@@ -225,21 +251,15 @@ def check(model, images, facts, labels=None, classes=None, size=224, mean=(0, 0,
     use = np.flatnonzero(np.isin(data.labels, [c for c, _, _ in wanted]) & known)
 
     with make_runner(model, data, mean, std, batch_size, seed) as runner:
-        guess, tiny = np.full(len(data.labels), -1), []
-        for part in np.array_split(use, math.ceil(len(use) / runner.batch)):
-            x = runner.images(part)
-            guess[part] = runner.run(x, data.labels[part])[0]
-            tiny.append(thumbnails(x * 255).cpu())
-        right, tiny = (guess == data.labels).astype(float), torch.cat(tiny)
+        (guess,), tiny = clean_pass([runner], use)
+        right = (guess == data.labels).astype(float)
 
         gaps, judged, alike = [], [], 0
         for c in sorted({c for c, _, _ in wanted}):
             mine = use[data.labels[use] == c]
             if group is None:
-                same = group_alike(tiny[torch.as_tensor(data.labels[use] == c)])
-                unit[mine] = mine[same]
-                size_of = np.bincount(same)
-                alike += int(size_of[size_of > 1].sum())
+                unit[mine], extra = same_looking(tiny[torch.as_tensor(data.labels[use] == c)], mine)
+                alike += extra
             retest = np.zeros(len(unit), bool)
             retest[mine] = halve(unit[mine], {f: v[mine] for f, v in table.items()}, rng)
             for _, f, v in [p for p in wanted if p[0] == c]:
@@ -269,9 +289,7 @@ def check(model, images, facts, labels=None, classes=None, size=224, mean=(0, 0,
     if missed:
         warnings.append(f"{len(missed)} of {len(pairs)} class and value pairs were not judged, because they have fewer than "
                         f"{MIN_SIDE} different photos with the value or without it.")
-    if alike > MANY_ALIKE * len(use):
-        warnings.append(f"{alike} of {len(use)} photos look nearly the same as another one, and each such set was counted as "
-                        "one photo. If you know which photos belong together, add a burst column.")
+    warnings += too_alike(alike, len(use))
     order = {n: i for i, n in enumerate(names)}
     gaps.sort(key=lambda g: (g.label != "Confirmed", -g.drop, order[g.class_name], g.fact, g.value))
     return Check(gaps, accuracy, missed, warnings, queries, [f for f in table if f not in single],

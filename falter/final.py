@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from . import audit, methods
-from .compare import METRICS, ci, ratio
+from .searches import METRICS, ci, ratio
 from .train import make_plants
 
 PLANTED, CLEAN = 6, 3

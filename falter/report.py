@@ -12,9 +12,9 @@ WORDS = {"dark": "darker", "bright": "brighter", "contrast": "low contrast", "gr
          "jpeg": "heavy JPEG compression"}
 CSS = """
 :root { --ink:#1d2430; --soft:#5b6575; --line:#dde2ea; --page:#f6f7f9; --card:#fff; --bad:#b3261e; --maybe:#8a5a00;
-        --badbg:#fbe9e7; --maybebg:#fdf1d8; }
+        --badbg:#fbe9e7; --maybebg:#fdf1d8; --good:#1b6b3a; --goodbg:#e2f3e8; }
 @media (prefers-color-scheme: dark) { :root { --ink:#e8ebf0; --soft:#a3adbd; --line:#343c49; --page:#14181f;
-        --card:#1d232c; --bad:#ff9d94; --maybe:#f2c46d; --badbg:#43211f; --maybebg:#3d3117; } }
+        --card:#1d232c; --bad:#ff9d94; --maybe:#f2c46d; --badbg:#43211f; --maybebg:#3d3117; --good:#8fdcab; --goodbg:#1d3a28; } }
 * { box-sizing:border-box }
 body { margin:0; background:var(--page); color:var(--ink); font:16px/1.5 system-ui,sans-serif }
 main { max-width:1000px; margin:auto; padding:32px 20px 64px }
@@ -24,6 +24,7 @@ p { margin:6px 0 } .soft { color:var(--soft) }
 .warn { border-left:4px solid var(--maybe) }
 .tag { font-size:13px; font-weight:600; border-radius:4px; padding:2px 8px; margin-left:8px }
 .Confirmed { color:var(--bad); background:var(--badbg) } .Likely { color:var(--maybe); background:var(--maybebg) }
+.good .Confirmed { color:var(--good); background:var(--goodbg) }
 .wide { overflow-x:auto } table { border-collapse:collapse; font-size:14px }
 th,td { text-align:left; padding:6px 10px; border-bottom:1px solid var(--line); white-space:nowrap }
 .shots { display:flex; flex-wrap:wrap; gap:16px } .card table + p, .wide + p { margin-top:12px }
@@ -165,3 +166,64 @@ The result holds for photos like these, not for a new camera or place.</p>
 <h2>Classes checked</h2>
 <div class="card wide"><table><tr><th>Class</th><th>Accuracy, all its photos</th><th>Gaps</th></tr>{classes}</table></div>
 {f'<h2>Not judged: too few photos</h2><details class="card"><summary>{len(r.not_judged)} class and value pairs</summary><div class="wide"><table><tr><th>Class</th><th>Fact</th><th>Value</th></tr>{missed}</table></div></details>' if missed else ""}""")
+
+
+def _where(text):
+    """Plain words for "blur, strength 3"; other places are shown as they are."""
+    name, _, s = text.rpartition(", strength ")
+    return f"{WORDS[name]}, {STRENGTH[int(s)]}" if name in WORDS else text
+
+
+def _changes(name, changes):
+    """One card for everything that changed in a class."""
+    rows = "".join(
+        f"<tr><td>{escape(_where(c.where))}</td><td>{c.old_accuracy:.0%}</td><td>{c.new_accuracy:.0%}</td><td>{c.points}</td>"
+        f'<td>{c.photos}</td><td><span class="tag {c.label}" style="margin:0">{c.label}</span></td></tr>' for c in changes)
+    top, shots = changes[0], ""
+    if top.examples:
+        mapped = top.examples[0]["new_map"] is not None
+        shots = "".join(
+            f'<figure><div><img src="{_picture(e["image"])}" alt="photo">'
+            + (f'<img src="{_picture(e["image"], e["old_map"])}" alt="where the old model looked">'
+               f'<img src="{_picture(e["image"], e["new_map"])}" alt="where the new model looked">' if mapped else "")
+            + f"</div><figcaption>Old: {escape(e['old'])}. New: {escape(e['new'])}</figcaption></figure>" for e in top.examples)
+        look = ", then where the old and the new model looked" if mapped else ""
+        what = "Right before, wrong now" if top.change < 0 else "Wrong before, right now"
+        shots = f'<p class="soft">{what} ({escape(_where(top.where))}){look}:</p><div class="shots">{shots}</div>'
+    return (f'<section class="card"><h3>{escape(name)}</h3><div class="wide"><table><tr><th>Where</th><th>Old</th><th>New</th>'
+            f"<th>Likely size of the change</th><th>Retest photos</th><th>Label</th></tr>{rows}</table></div>{shots}</section>")
+
+
+def render_comparison(r):
+    def cards(changes, none):
+        groups = {}
+        for c in changes:
+            groups.setdefault(c.class_name, []).append(c)
+        return "".join(_changes(n, g) for n, g in groups.items()) or f'<p class="card">{none}</p>'
+    old, new = r.average
+    limit, sure = f"{r.limit * 100:g} points", sum(c.label == "Confirmed" for c in r.worse)
+    verdict = ("No place is confirmed to be worse." if r.passed else
+               f"The new model is confirmed to be worse in {sure} place{'s' * (sure != 1)}.")
+    mapped = any(e["new_map"] is not None for c in r.worse + r.better for e in c.examples)
+    classes = "".join(f"<tr><td>{escape(n)}</td><td>{a:.0%}</td><td>{b:.0%}</td><td>{sum(c.class_name == n for c in r.worse)}</td>"
+                      f"<td>{sum(c.class_name == n for c in r.better)}</td></tr>" for n, (a, b) in r.accuracy.items())
+    tested = "; ".join(t for t in (f"facts: {escape(', '.join(r.facts))}" if r.facts else "",
+                                   "artificial conditions: " + ", ".join(WORDS[k] for k in r.conditions) if r.conditions else "") if t)
+    return _page(f"""<p><b>{verdict}</b> Average accuracy went from {old:.1%} to {new:.1%}.</p>
+<p class="soft">Worse in {len(r.worse)} places, better in {len(r.better)}. {r.queries:,} images shown to the two models together.</p>
+{"".join(f'<p class="card warn">{escape(w)}</p>' for w in r.warnings)}
+<h2>Where the new model is worse</h2>
+{cards(r.worse, f"No fall of {limit} or more passed the retest. That is not proof that there are none.")}
+<h2>Where it is better</h2>
+<div class="good">{cards(r.better, f"No gain of {limit} or more passed the retest.")}</div>
+<h2>How to read this</h2>
+<div class="card">
+<p>Both models saw exactly the same photos. A change counts if accuracy moved by at least {limit}. Each one was found on one half of
+the photos, then measured again on the other half. Only that second measurement is shown.</p>
+<p><b>Confirmed:</b> even the low end of the measured range is a change of {limit} or more.</p>
+<p><b>Likely:</b> the measured change is {limit} or more, but the low end of its range is smaller, so the true change may be too.</p>
+{"<p>Red areas show where each model looked (Grad-CAM). They are a hint, not a full explanation.</p>" if mapped else ""}
+<p class="soft">Checked: each class as a whole{"; " + tested if tested else ""}.</p>
+</div>
+<h2>Classes compared</h2>
+<div class="card wide"><table><tr><th>Class</th><th>Old accuracy</th><th>New accuracy</th><th>Worse</th><th>Better</th></tr>{classes}</table></div>""")
