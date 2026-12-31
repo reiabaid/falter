@@ -133,7 +133,7 @@ def _gap(g):
     return (f'<section class="card"><h3>{name}, {value}<span class="tag {g.label}">{g.label}</span></h3>'
             f"<p>The model gets <b>{g.accuracy:.0%}</b> of these {name} photos right, against <b>{g.other_accuracy:.0%}</b> of "
             f"its other {name} photos. The gap is likely {g.points}.</p>"
-            f'<p class="soft">Measured on {g.bursts} photos with {value} and {g.other_bursts} without, each burst counting once.</p>'
+            f'<p class="soft">Measured on {g.bursts} photos with {value} and {g.other_bursts} without, photos of one burst, or of one camera and day if you gave dates, counting once.</p>'
             + "".join(f"<p><b>Note:</b> {escape(t)}</p>" for t in g.tangled)
             + _shots(f"Wrong, with {value}", g.examples[0]) + _shots(f"Right, other {name} photos", g.examples[1])
             + "</section>")

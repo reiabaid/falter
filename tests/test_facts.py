@@ -139,3 +139,34 @@ def test_check_is_repeatable():
     x, y, night = day_and_night()
     a, b = (falter.check(Brightness(), x, {"n": night}, labels=y, seed=2).to_dict() for _ in range(2))
     assert a == b
+
+
+def test_one_camera_and_day_counts_once():
+    unit = np.array([0, 0, 2, 3, 4, 5])
+    _, days = F.take_groups({"date": ["1", "2", "1", "1", "", "1"], "camera": ["A", "A", "A", "B", "A", "A"]}, None)
+    assert F.join_days(unit, days).tolist() == [0, 0, 0, 3, 4, 0]  # the first burst runs past midnight, and photo 4 has no date
+    assert F.join_days(unit, None) is unit
+
+
+def test_a_busy_day_is_not_a_confirmed_gap():
+    x, y, night = day_and_night()
+    row = np.arange(len(y))
+    facts = {"light": np.where(night, "night", "day"), "burst": row}
+    assert falter.check(Brightness(), x, facts, labels=y, heatmaps=False).gaps
+    with pytest.raises(ValueError, match="delete the date column"):  # all night photos of a class are from one day
+        falter.check(Brightness(), x, facts | {"date": np.where(night, "day 0", [f"day {i}" for i in row])}, labels=y, heatmaps=False)
+    every_day = falter.check(Brightness(), x, facts | {"date": row}, labels=y, heatmaps=False)
+    assert every_day.gaps and every_day.facts == ["light"]
+
+
+def test_fixed_cameras_without_dates_get_a_warning():
+    x, y, night = day_and_night()
+    camera = {"camera": np.where(night, "A", "B")}
+    said = lambda f: any("fixed cameras" in w for w in falter.check(Brightness(), x, f, labels=y, heatmaps=False).warnings)
+    assert said(camera) and not said(camera | {"date": np.arange(len(y))}) and not said({"light": camera["camera"]})
+
+
+def test_compare_counts_a_day_once_too():
+    x, y, _ = day_and_night()
+    with pytest.raises(ValueError, match="delete the date column"):
+        falter.compare(Brightness(), Brightness(), x, {"date": ["one day"] * len(y)}, labels=y, conditions=[], heatmaps=False)

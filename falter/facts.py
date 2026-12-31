@@ -14,6 +14,9 @@ therefore shows where the model does worse, not why.
 Half of each class's photos are used to look for gaps of 20 points or more, and only the other half decides
 what is reported, with the same Confirmed and Likely labels as a scan. Photos of one burst stay in the same half
 and count together as one photo, because ten frames of one deer are not ten separate tests.
+
+A column called `date` does the same for days: all photos of a class from one date, and from one camera if there is a
+column called `camera`, count together as one. One animal that stays all night is not 77 separate tests either.
 """
 import csv
 import math
@@ -154,6 +157,32 @@ def burst_units(group, n):
     return np.arange(n) if group is None else np.array([first.setdefault(b, i) if b else i for i, b in enumerate(group)])
 
 
+def take_groups(table, burst):
+    """Take the columns that say which photos belong together out of the facts: (bursts, camera-days), None if not given."""
+    if burst is not None and burst not in table:
+        raise ValueError(f"the facts have no column called {burst}")
+    group, date = table.pop(burst or "burst", None), table.pop("date", None)
+    if date is None or not any(date):
+        return group, None
+    camera, days = table.get("camera", [""] * len(date)), np.empty(len(date), object)
+    days[:] = [(c, d) if d else None for c, d in zip(camera, date)]
+    return group, days
+
+
+def join_days(unit, days):
+    """Merge bursts from the same camera and day. A burst that runs past midnight goes with its first photo."""
+    if days is None:
+        return unit
+    units, at, back = np.unique(unit, return_index=True, return_inverse=True)
+    first = {}
+    return np.array([u if days[i] is None else first.setdefault(days[i], u) for u, i in zip(units, at)])[back]
+
+
+def day_hint(days):
+    return "" if days is None else (". Photos of a class from one camera and day count as one. If yours show something different "
+                                    "each time, delete the date column")
+
+
 def clean_pass(runners, use):
     """Show every photo in `use` to each model once: ([answers of each model, -1 if not shown], thumbnails)."""
     labels = runners[0].data.labels
@@ -217,25 +246,25 @@ def check(model, images, facts, labels=None, classes=None, size=224, mean=(0, 0,
     facts   a CSV file with a `file` column and one column per fact, or a dict or DataFrame of the same.
             For images given as an array, leave out `file` and keep the order of the images
     burst   the column that says which photos belong together, such as frames of one video. The default is a column
-            called burst, if there is one. Without it, photos that look nearly the same are kept together
+            called burst, if there is one. Without it, photos that look nearly the same are kept together.
+            A column called date also groups photos: those of one camera and day count as one
 
     The other arguments are those of falter.scan. Every photo that can be used is shown to the model once. A value is
-    judged for a class only if there are at least 40 bursts (or single photos) with it and 40 without it.
+    judged for a class only if there are at least 40 separate tests (days, bursts or single photos) with it and 40
+    without it.
     """
     data = load_images(images, labels, classes, size)
     table, warnings = read_facts(facts, data)
-    if burst is not None and burst not in table:
-        raise ValueError(f"the facts have no column called {burst}")
-    group = table.pop(burst or "burst", None)
+    group, days = take_groups(table, burst)
     if not table:
-        raise ValueError("the facts need at least one column besides file and burst")
+        raise ValueError("the facts need at least one column besides file, burst and date")
     table = {f: np.array(v, dtype=object) for f, v in table.items()}
     single = [f for f, v in table.items() if len(set(v) - {""}) < 2]
     if single:
         warnings.append(f"Not judged, because all photos have the same value: {', '.join(single)}.")
 
     names, rng = data.names, np.random.default_rng(seed)
-    unit = burst_units(group, len(data.labels))
+    unit = join_days(burst_units(group, len(data.labels)), days)
 
     def sides(c, f, v, burst_of):
         these, other = ((data.labels == c) & t for t in (table[f] == v, (table[f] != v) & (table[f] != "")))
@@ -246,7 +275,7 @@ def check(model, images, facts, labels=None, classes=None, size=224, mean=(0, 0,
     wanted = [p for p in pairs if sides(*p, unit)[2]]
     if not wanted:
         raise ValueError(f"no class has {MIN_SIDE} photos with one value of a fact and {MIN_SIDE} with another, counting "
-                         "each burst once. Group rare values together, or numbers into ranges")
+                         "each burst once. Group rare values together, or numbers into ranges" + day_hint(days))
     known = np.any([table[f] != "" for f in table], axis=0)
     use = np.flatnonzero(np.isin(data.labels, [c for c, _, _ in wanted]) & known)
 
@@ -259,6 +288,7 @@ def check(model, images, facts, labels=None, classes=None, size=224, mean=(0, 0,
             mine = use[data.labels[use] == c]
             if group is None:
                 unit[mine], extra = same_looking(tiny[torch.as_tensor(data.labels[use] == c)], mine)
+                unit[mine] = join_days(unit[mine], None if days is None else days[mine])
                 alike += extra
             retest = np.zeros(len(unit), bool)
             retest[mine] = halve(unit[mine], {f: v[mine] for f, v in table.items()}, rng)
@@ -288,7 +318,10 @@ def check(model, images, facts, labels=None, classes=None, size=224, mean=(0, 0,
     warnings = accuracy_warnings(accuracy, "gap", "the photos") + warnings
     if missed:
         warnings.append(f"{len(missed)} of {len(pairs)} class and value pairs were not judged, because they have fewer than "
-                        f"{MIN_SIDE} different photos with the value or without it.")
+                        f"{MIN_SIDE} different photos with the value or without it{day_hint(days)}.")
+    if days is None and group is None and "camera" in table:
+        warnings.append("If these are fixed cameras, add a column called date. Many photos from one busy day are not many "
+                        "separate tests, and without the date a gap can look more certain than it is.")
     warnings += too_alike(alike, len(use))
     order = {n: i for i, n in enumerate(names)}
     gaps.sort(key=lambda g: (g.label != "Confirmed", -g.drop, order[g.class_name], g.fact, g.value))

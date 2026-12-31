@@ -16,7 +16,8 @@ import numpy as np
 import torch
 
 from . import audit, conditions as C
-from .facts import MIN_SIDE, burst_units, clean_pass, halve, per_burst, read_facts, same_looking, too_alike
+from .facts import (MIN_SIDE, burst_units, clean_pass, day_hint, halve, join_days, per_burst, read_facts, same_looking, take_groups,
+                    too_alike)
 from .scanner import Report, accuracy_warnings, drop_range, load_images, make_runner, pictures_of, whole_points
 
 LIMIT = 0.10
@@ -122,15 +123,13 @@ def compare(old, new, images, facts=None, labels=None, classes=None, size=224, m
         raise ValueError(f"unknown conditions: {', '.join(unknown)}. Choose from {', '.join(C.ALL)}")
     data = load_images(images, labels, classes, size)
     table, warnings = read_facts(facts, data) if facts is not None else ({}, [])
-    if burst is not None and burst not in table:
-        raise ValueError(f"the facts have no column called {burst}")
-    group = table.pop(burst or "burst", None)
+    group, days = take_groups(table, burst)
     table = {f: np.array(v, dtype=object) for f, v in table.items()}
     names, y, rng = data.names, data.labels, np.random.default_rng(seed)
-    unit = burst_units(group, len(y))
+    unit = join_days(burst_units(group, len(y)), days)
     enough = [c for c in np.unique(y).tolist() if len(np.unique(unit[y == c])) >= MIN_SIDE]
     if not enough:
-        raise ValueError(f"no class has {MIN_SIDE} photos, counting each burst once")
+        raise ValueError(f"no class has {MIN_SIDE} photos, counting each burst once{day_hint(days)}")
     use = np.flatnonzero(np.isin(y, enough))
 
     with make_runner(old, data, mean, std, batch_size, seed) as a, make_runner(new, data, mean, std, batch_size, seed) as b:
@@ -159,6 +158,7 @@ def compare(old, new, images, facts=None, labels=None, classes=None, size=224, m
             mine = use[y[use] == c]
             if group is None:
                 unit[mine], extra = same_looking(tiny[torch.as_tensor(y[use] == c)], mine)
+                unit[mine] = join_days(unit[mine], None if days is None else days[mine])
                 alike += extra
             retest = np.zeros(len(y), bool)
             retest[mine] = halve(unit[mine], {f: v[mine] for f, v in table.items()}, rng)
@@ -212,7 +212,7 @@ def compare(old, new, images, facts=None, labels=None, classes=None, size=224, m
         warnings.append("Both models gave the same answer on every unchanged photo. Check that you loaded two different models.")
     if missed:
         warnings.append(f"{len(missed)} classes or values were not judged, because they have fewer than {MIN_SIDE} "
-                        "different photos.")
+                        f"different photos{day_hint(days)}.")
     warnings += too_alike(alike, len(use))
     order = {n: i for i, n in enumerate(names)}
     kinds = ("class", "fact", "condition")

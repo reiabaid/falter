@@ -53,6 +53,7 @@ def test_command_reads_every_kind_of_photo(tmp_path, monkeypatch, capsys):
     assert talk.main("facts from my photos".split()) == 0
     out = capsys.readouterr().out
     got = {r["file"]: (r["camera"], r["time_of_day"]) for r in rows("my photos.csv")}
+    assert [r["date"] for r in rows("my photos.csv")] == ["2026-07-01", "2026-07-01", "", "", ""]
     assert got == {"deer/a.jpg": ("Reconyx HP2X", "night"), "deer/b, é.png": ("", "morning"), "fox/sub/c.webp": ("Canon EOS 90D", ""),
                    "fox/d.jpg": ("", ""), "fox/e.jpg": ("", "")}
     assert "known for 2 of 5" in out and "not enough to check yet" in out and 'on "my photos" using "my photos.csv"' in out
@@ -92,7 +93,7 @@ def many(root):
     for i in range(100):
         for name, bright in (("a", 60 if i % 2 else 200), ("b", 60)):
             path = root / name / f"{i}.png"
-            photo(path, f"2026:07:01 {'23' if i % 2 else '10'}:00:01", "Canon", "Canon EOS 90D")
+            photo(path, f"2026:{i // 25 + 1:02}:{i % 25 + 1:02} {'23' if i % 2 else '10'}:00:01", "Canon", "Canon EOS 90D")
             with Image.open(path) as im:
                 exif = im.getexif()
             noisy = np.clip(rng.integers(-25, 26, (32, 32, 3)) + rng.integers(-25, 26, (4, 4, 1)).repeat(8, 0).repeat(8, 1) + bright, 0, 255)
@@ -113,6 +114,20 @@ class NightBlind(Brightness):
         import torch
         m = x.mean((1, 2, 3))
         return torch.stack([40 * (m - 0.5), 40 * (0.5 - m)], 1)
+
+
+def test_a_night_keeps_one_date():
+    assert [P.date_of(f"2026:07:{t}") for t in ("01 23:59:00", "02 00:00:01", "02 05:59:59", "02 06:00:00", "02 00:00:00")] == \
+        ["2026-07-01"] * 3 + ["2026-07-02"] * 2
+    assert P.date_of("0000:00:00 00:00:00") == P.date_of(None) == P.date_of("0001:01:01 01:00:00") == ""
+
+
+def test_one_busy_day_is_not_enough(tmp_path):
+    for i in range(50):
+        photo(tmp_path / "p" / "a" / f"{i}.jpg", f"2026:07:01 23:{i:02}:01")
+        photo(tmp_path / "p" / "a" / f"d{i}.jpg", f"2026:{i // 25 + 1:02}:{i % 25 + 1:02} 10:00:01")
+    _, text = P.make_csv(tmp_path / "p", tmp_path / "f.csv")
+    assert "on 51 days" in text and "not enough to check yet" in text
 
 
 def test_guided_mode_can_make_the_csv(tmp_path, monkeypatch, capsys):

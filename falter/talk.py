@@ -113,7 +113,7 @@ def facts_from(photos, out=None):
     out = out or f"{Path(photos).resolve().name or 'photos'}.csv"
     facts, text = make_csv(photos, out)
     print(text)
-    return out if facts else None
+    return out if set(facts) - {"date"} else None
 
 
 def make_facts(words):

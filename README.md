@@ -71,12 +71,12 @@ The report also shows real failures and, for models with convolutions, heatmaps 
 Changing an image by computer is not the same as a real night photo. If you know facts about your photos, such as camera, place, or day and night, Falter can check those too. List them in a CSV file:
 
 ```
-file,light,camera,burst
-deer/001.jpg,night,A,17
-deer/002.jpg,day,B,18
+file,light,camera,date,burst
+deer/001.jpg,night,A,2026-07-01,17
+deer/002.jpg,day,B,2026-07-02,18
 ```
 
-`falter facts from photos` starts that file for you. It lists every photo, with the camera and the time of day where the photo file still says so, and you can add your own columns. It never replaces an existing file, and it does not read or save where a photo was taken.
+`falter facts from photos` starts that file for you. It lists every photo, with the camera, the time of day and the date where the photo file still says so, and you can add your own columns. It never replaces an existing file, and it does not read or save where a photo was taken.
 
 - Photos from messaging apps and websites have usually lost these details. They are left blank, not guessed.
 - The time comes from the camera's clock: night is 22:00 to 5:59, whatever the light was.
@@ -94,11 +94,26 @@ Or from a terminal: `falter test my_model.pt on photos using photos.csv`
 It reports gaps such as "deer, light = night: accuracy is 52%, against 90% on other deer photos", with the same Confirmed and Likely labels. Each photo is shown to the model once.
 
 - **Bursts count once.** Ten frames of one deer are not ten separate tests. Put a shared number in the `burst` column for photos that belong together. Without that column, photos that look nearly the same are treated as one.
+- **A day at one camera counts once.** One animal that stays all night is not many separate tests. With a `date` column, all photos of a class from one date count as one, and from one camera if there is a `camera` column. If your photos show something different each time, such as products photographed in one session, leave out the date.
 - **Tangled facts are pointed out.** If camera A was mostly used at night, the report says that either could be the cause.
-- **It needs enough photos.** A value is judged for a class only with at least 40 different photos with it and 40 without it. Group rare values together, and numbers into ranges.
+- **It needs enough photos.** A value is judged for a class only with at least 40 separate tests (photos, bursts or days) with it and 40 without it. Group rare values together, and numbers into ranges.
 - **It shows where the model does worse, not why.** The two sets are different photos, so something you did not list may be the cause.
 
-The label test below covers `falter.scan`, not this check, which has so far been tried on simulated data and on artificially changed photos, not on real conditions.
+#### Tested on real wildlife cameras: too few warnings to tell
+
+Six models (ResNet-34, ConvNeXt-Tiny and ViT-B/16, each trained once on all photos and once mostly on day photos) learned to name 12 kinds of animals and vehicles in 12,050 photos from [Caltech Camera Traps](https://lila.science/datasets/caltech-camera-traps). The check got one half of 30,571 test photos, with the camera and the time of day as facts, and its warnings were compared with the other half. Then the halves swapped roles. The limits were fixed in advance, and a verdict needed at least 30 warnings that could be judged.
+
+| | Limit | Result |
+|---|---|---|
+| Warnings that could be judged | at least 30 | 24 of 31 |
+| Confirmed, and really a gap of 20+ points | at least 90% | 78% (14 of 18) |
+| Likely, and really a gap of 10+ points | at least 95% | 100% (6 of 6) |
+| Verdict | | **Too few to tell** |
+
+- **The share for Confirmed is below its limit,** so this is not a near pass. All four wrong warnings, from four models, were about the same thing: cats at one camera. (This test was run without dates.) The gap was real there too, but only 4 to 15 points on the other half. More than half of those cat photos came from a single day, and the check counted them as 77 separate tests.
+- **Changed because of this test:** with a `date` column, a day at one camera now counts once. On the same saved answers, that gives 15 warnings that can be judged, and all 15 are right. This is not proof, because the change was made after seeing these photos. It has not been tested on new ones.
+- **It says little about day and night.** Every warning was about a camera. No warning about the time of day was given, and no gap of 20 points or more was there to find, even for the models trained mostly on day photos.
+- The six models share the same photos, so their warnings are not independent. All photos are from one region.
 
 ### Compare a new model with the old one
 
@@ -160,7 +175,7 @@ Tested on five public Hugging Face models that recognise 101 kinds of food in ph
 - **The scan is better at being right than at finding everything.** It found only 60% to 63% of the real weaknesses of two of the transformers.
 - With 150 photos per class, the true drops are themselves only known to within several points. A second check of two models with separate code gave slightly different shares (ConvNeXt: 96.1% and 98.7%), within the same limits.
 
-**Limits of the scan:** it misses some weaknesses, so an empty report is not proof that a model is safe. It covers artificial changes, not unusual backgrounds or viewpoints. The labels were tested on satellite photos and food photos only.
+**Limits of the scan:** it misses some weaknesses, so an empty report is not proof that a model is safe. It covers artificial changes, not unusual backgrounds or viewpoints. The labels of the scan were tested on satellite photos and food photos only.
 
 ## The test bed
 
@@ -259,7 +274,7 @@ A fourth part, **neighbours**, shares evidence between related weaknesses. It lo
 
 ## Reproduce
 
-Needs Python 3.10+ and a copy of this repository. An NVIDIA GPU is strongly recommended, and `labels` needs one. CIFAR-10 (about 170 MB) and, for groups a and c, SVHN (about 250 MB) download automatically. SVHN is for non-commercial use only. The label test also downloads EuroSAT (about 90 MB) and a pretrained ResNet-34 (about 90 MB), and the test on public models downloads five models and the Food-101 test photos (about 2.5 GB). Those photos have no clear license, so none are included here.
+Needs Python 3.10+ and a copy of this repository. An NVIDIA GPU is strongly recommended, and `labels` needs one. CIFAR-10 (about 170 MB) and, for groups a and c, SVHN (about 250 MB) download automatically. SVHN is for non-commercial use only. The label test also downloads EuroSAT (about 90 MB) and a pretrained ResNet-34 (about 90 MB), and the test on public models downloads five models and the Food-101 test photos (about 2.5 GB). Those photos have no clear license, so none are included here. The wildlife test needs two files from [Caltech Camera Traps](https://lila.science/datasets/caltech-camera-traps) (Beery et al., 2018, Community Data License Agreement, permissive), put in place by hand: the CCT20 benchmark images (6.5 GB) as `data/wildlife/photos.tar.gz`, and the metadata files unpacked in `data/wildlife/labels/`. It takes about an hour and a half.
 
 ```bash
 pip install -e .
@@ -289,6 +304,9 @@ python -m falter labels
 
 # and on public models? stops if results/public.json already exists
 pip install transformers pyarrow && python -m falter.public
+
+# and falter.check on wildlife cameras? stops if results/wildlife.json already exists
+python -m falter.wildlife
 
 pip install pytest && python -m pytest
 ```

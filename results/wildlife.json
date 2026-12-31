@@ -1,0 +1,544 @@
+{
+  "total": {
+    "warnings": 31,
+    "judged": 24,
+    "confirmed": 18,
+    "confirmed_right": 0.7777777777777778,
+    "likely": 6,
+    "likely_right": 1.0,
+    "verdict": "too few"
+  },
+  "models": {
+    "resnet34_all": {
+      "accuracy": 0.8593765333158876,
+      "warnings": 7,
+      "judged": 5,
+      "confirmed": 3,
+      "confirmed_right": 1.0,
+      "likely": 2,
+      "likely_right": 1.0,
+      "reports": [
+        {
+          "half": 0,
+          "class": "raccoon",
+          "fact": "camera",
+          "value": "46",
+          "label": "Confirmed",
+          "gap": 0.6744374437443745,
+          "low": 0.5972795127904098,
+          "high": 0.7380336000884086,
+          "true": 0.6914826097994413,
+          "key_bursts": [
+            208,
+            808
+          ]
+        },
+        {
+          "half": 0,
+          "class": "dog",
+          "fact": "camera",
+          "value": "43",
+          "label": "Likely",
+          "gap": 0.3359498207885305,
+          "low": 0.1815201157935727,
+          "high": 0.4832959866901195,
+          "true": null,
+          "key_bursts": [
+            0,
+            360
+          ]
+        },
+        {
+          "half": 0,
+          "class": "cat",
+          "fact": "camera",
+          "value": "105",
+          "label": "Likely",
+          "gap": 0.2340050545357808,
+          "low": 0.08824695821321421,
+          "high": 0.39378831764771804,
+          "true": 0.35685107376283853,
+          "key_bursts": [
+            136,
+            420
+          ]
+        },
+        {
+          "half": 0,
+          "class": "coyote",
+          "fact": "camera",
+          "value": "130",
+          "label": "Likely",
+          "gap": 0.2275507974655887,
+          "low": 0.09159509002624375,
+          "high": 0.4003112672284831,
+          "true": null,
+          "key_bursts": [
+            29,
+            764
+          ]
+        },
+        {
+          "half": 0,
+          "class": "bobcat",
+          "fact": "camera",
+          "value": "28",
+          "label": "Likely",
+          "gap": 0.20627040565320454,
+          "low": 0.062479103369273425,
+          "high": 0.36250746279764995,
+          "true": 0.16033480787579146,
+          "key_bursts": [
+            63,
+            549
+          ]
+        },
+        {
+          "half": 1,
+          "class": "raccoon",
+          "fact": "camera",
+          "value": "46",
+          "label": "Confirmed",
+          "gap": 0.688184552073441,
+          "low": 0.6093212306674757,
+          "high": 0.7530990369663986,
+          "true": 0.6451410010889564,
+          "key_bursts": [
+            220,
+            807
+          ]
+        },
+        {
+          "half": 1,
+          "class": "cat",
+          "fact": "camera",
+          "value": "105",
+          "label": "Confirmed",
+          "gap": 0.34570550708321623,
+          "low": 0.23663438522140726,
+          "high": 0.4502066321389474,
+          "true": 0.2689499451337891,
+          "key_bursts": [
+            55,
+            359
+          ]
+        }
+      ]
+    },
+    "convnext_tiny_all": {
+      "accuracy": 0.9138072029047136,
+      "warnings": 3,
+      "judged": 3,
+      "confirmed": 2,
+      "confirmed_right": 0.5,
+      "likely": 1,
+      "likely_right": 1.0,
+      "reports": [
+        {
+          "half": 0,
+          "class": "raccoon",
+          "fact": "camera",
+          "value": "46",
+          "label": "Likely",
+          "gap": 0.25918490112038506,
+          "low": 0.18840890948376798,
+          "high": 0.3371995730115547,
+          "true": 0.38816958618938824,
+          "key_bursts": [
+            208,
+            808
+          ]
+        },
+        {
+          "half": 1,
+          "class": "cat",
+          "fact": "camera",
+          "value": "105",
+          "label": "Confirmed",
+          "gap": 0.3789731682146542,
+          "low": 0.2735429286334321,
+          "high": 0.48187025112381,
+          "true": 0.14752257955600567,
+          "key_bursts": [
+            55,
+            359
+          ]
+        },
+        {
+          "half": 1,
+          "class": "raccoon",
+          "fact": "camera",
+          "value": "46",
+          "label": "Confirmed",
+          "gap": 0.3604975882203605,
+          "low": 0.28348790947426256,
+          "high": 0.4418021043867862,
+          "true": 0.27766982088543424,
+          "key_bursts": [
+            220,
+            807
+          ]
+        }
+      ]
+    },
+    "vit_b_16_all": {
+      "accuracy": 0.8790683981551143,
+      "warnings": 4,
+      "judged": 3,
+      "confirmed": 3,
+      "confirmed_right": 0.6666666666666666,
+      "likely": 0,
+      "likely_right": null,
+      "reports": [
+        {
+          "half": 0,
+          "class": "dog",
+          "fact": "camera",
+          "value": "43",
+          "label": "Confirmed",
+          "gap": 0.791905813097866,
+          "low": 0.6593659440599725,
+          "high": 0.857779139236661,
+          "true": null,
+          "key_bursts": [
+            0,
+            360
+          ]
+        },
+        {
+          "half": 0,
+          "class": "raccoon",
+          "fact": "camera",
+          "value": "46",
+          "label": "Confirmed",
+          "gap": 0.47373987398739886,
+          "low": 0.3908555632402717,
+          "high": 0.5518180907357193,
+          "true": 0.5642421934501142,
+          "key_bursts": [
+            208,
+            808
+          ]
+        },
+        {
+          "half": 1,
+          "class": "raccoon",
+          "fact": "camera",
+          "value": "46",
+          "label": "Confirmed",
+          "gap": 0.5684520417853749,
+          "low": 0.4850900819872806,
+          "high": 0.6440772530997072,
+          "true": 0.5249718373324321,
+          "key_bursts": [
+            220,
+            807
+          ]
+        },
+        {
+          "half": 1,
+          "class": "cat",
+          "fact": "camera",
+          "value": "105",
+          "label": "Confirmed",
+          "gap": 0.33327469743878424,
+          "low": 0.22509723331485715,
+          "high": 0.4382330306073991,
+          "true": 0.035641934667004604,
+          "key_bursts": [
+            55,
+            359
+          ]
+        }
+      ]
+    },
+    "resnet34_day": {
+      "accuracy": 0.8127637303326682,
+      "warnings": 9,
+      "judged": 7,
+      "confirmed": 4,
+      "confirmed_right": 1.0,
+      "likely": 3,
+      "likely_right": 1.0,
+      "reports": [
+        {
+          "half": 0,
+          "class": "raccoon",
+          "fact": "camera",
+          "value": "46",
+          "label": "Confirmed",
+          "gap": 0.5389916535077826,
+          "low": 0.4568683423023554,
+          "high": 0.6095202242158615,
+          "true": 0.5970122493018534,
+          "key_bursts": [
+            208,
+            808
+          ]
+        },
+        {
+          "half": 0,
+          "class": "coyote",
+          "fact": "camera",
+          "value": "130",
+          "label": "Confirmed",
+          "gap": 0.3702953309239588,
+          "low": 0.20210027748394765,
+          "high": 0.5316455773412909,
+          "true": null,
+          "key_bursts": [
+            29,
+            764
+          ]
+        },
+        {
+          "half": 0,
+          "class": "opossum",
+          "fact": "camera",
+          "value": "33",
+          "label": "Likely",
+          "gap": 0.27596497099509154,
+          "low": 0.167151703926756,
+          "high": 0.3996113138603303,
+          "true": 0.2944129185932466,
+          "key_bursts": [
+            208,
+            1464
+          ]
+        },
+        {
+          "half": 0,
+          "class": "cat",
+          "fact": "camera",
+          "value": "105",
+          "label": "Likely",
+          "gap": 0.23762707330123067,
+          "low": 0.08473309360747566,
+          "high": 0.39666792237832715,
+          "true": 0.36459150326797396,
+          "key_bursts": [
+            136,
+            420
+          ]
+        },
+        {
+          "half": 0,
+          "class": "dog",
+          "fact": "camera",
+          "value": "43",
+          "label": "Likely",
+          "gap": 0.21975717439293585,
+          "low": 0.08419089442842284,
+          "high": 0.3748110709023468,
+          "true": null,
+          "key_bursts": [
+            0,
+            360
+          ]
+        },
+        {
+          "half": 1,
+          "class": "raccoon",
+          "fact": "camera",
+          "value": "46",
+          "label": "Confirmed",
+          "gap": 0.5850628332063976,
+          "low": 0.503147373935824,
+          "high": 0.6531372739057854,
+          "true": 0.5513142578198339,
+          "key_bursts": [
+            220,
+            807
+          ]
+        },
+        {
+          "half": 1,
+          "class": "cat",
+          "fact": "camera",
+          "value": "105",
+          "label": "Confirmed",
+          "gap": 0.44231559290382816,
+          "low": 0.33147813824782973,
+          "high": 0.5400360574965085,
+          "true": 0.24137334346247996,
+          "key_bursts": [
+            55,
+            359
+          ]
+        },
+        {
+          "half": 1,
+          "class": "opossum",
+          "fact": "camera",
+          "value": "33",
+          "label": "Confirmed",
+          "gap": 0.3160300136425648,
+          "low": 0.23708841979560352,
+          "high": 0.3984200859248781,
+          "true": 0.266820058009817,
+          "key_bursts": [
+            90,
+            1328
+          ]
+        },
+        {
+          "half": 1,
+          "class": "bobcat",
+          "fact": "camera",
+          "value": "130",
+          "label": "Likely",
+          "gap": 0.24532435170733036,
+          "low": 0.1158570364442515,
+          "high": 0.36561999247537014,
+          "true": 0.11760393306882877,
+          "key_bursts": [
+            44,
+            527
+          ]
+        }
+      ]
+    },
+    "convnext_tiny_day": {
+      "accuracy": 0.8811291747080566,
+      "warnings": 4,
+      "judged": 3,
+      "confirmed": 3,
+      "confirmed_right": 0.6666666666666666,
+      "likely": 0,
+      "likely_right": null,
+      "reports": [
+        {
+          "half": 0,
+          "class": "raccoon",
+          "fact": "camera",
+          "value": "46",
+          "label": "Confirmed",
+          "gap": 0.3911641164116413,
+          "low": 0.3111349653953347,
+          "high": 0.4714409061773741,
+          "true": 0.45344630616907844,
+          "key_bursts": [
+            208,
+            808
+          ]
+        },
+        {
+          "half": 0,
+          "class": "dog",
+          "fact": "camera",
+          "value": "43",
+          "label": "Confirmed",
+          "gap": 0.36291390728476813,
+          "low": 0.2141748713484739,
+          "high": 0.5131170245218701,
+          "true": null,
+          "key_bursts": [
+            0,
+            360
+          ]
+        },
+        {
+          "half": 1,
+          "class": "raccoon",
+          "fact": "camera",
+          "value": "46",
+          "label": "Confirmed",
+          "gap": 0.4078128966742828,
+          "low": 0.32623265473395063,
+          "high": 0.4897509319457043,
+          "true": 0.3558165296083512,
+          "key_bursts": [
+            220,
+            807
+          ]
+        },
+        {
+          "half": 1,
+          "class": "cat",
+          "fact": "camera",
+          "value": "105",
+          "label": "Confirmed",
+          "gap": 0.36568392907402186,
+          "low": 0.2577137740183641,
+          "high": 0.469351444707621,
+          "true": 0.11100700599307856,
+          "key_bursts": [
+            55,
+            359
+          ]
+        }
+      ]
+    },
+    "vit_b_16_day": {
+      "accuracy": 0.8399790651270812,
+      "warnings": 4,
+      "judged": 3,
+      "confirmed": 3,
+      "confirmed_right": 0.6666666666666666,
+      "likely": 0,
+      "likely_right": null,
+      "reports": [
+        {
+          "half": 0,
+          "class": "raccoon",
+          "fact": "camera",
+          "value": "46",
+          "label": "Confirmed",
+          "gap": 0.6921949018723212,
+          "low": 0.6172878808550434,
+          "high": 0.7516726255167544,
+          "true": 0.7078716044681392,
+          "key_bursts": [
+            208,
+            808
+          ]
+        },
+        {
+          "half": 0,
+          "class": "dog",
+          "fact": "camera",
+          "value": "43",
+          "label": "Confirmed",
+          "gap": 0.6286607799852832,
+          "low": 0.473571270812429,
+          "high": 0.7387266238610845,
+          "true": null,
+          "key_bursts": [
+            0,
+            360
+          ]
+        },
+        {
+          "half": 1,
+          "class": "raccoon",
+          "fact": "camera",
+          "value": "46",
+          "label": "Confirmed",
+          "gap": 0.7028909621731404,
+          "low": 0.6274456230417538,
+          "high": 0.7613309083516211,
+          "true": 0.6797895309977096,
+          "key_bursts": [
+            220,
+            807
+          ]
+        },
+        {
+          "half": 1,
+          "class": "cat",
+          "fact": "camera",
+          "value": "105",
+          "label": "Confirmed",
+          "gap": 0.3320503799605967,
+          "low": 0.22043834741318147,
+          "high": 0.4367008421320807,
+          "true": 0.08834304043217711,
+          "key_bursts": [
+            55,
+            359
+          ]
+        }
+      ]
+    }
+  }
+}
